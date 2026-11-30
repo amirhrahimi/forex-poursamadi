@@ -90,9 +90,30 @@ table.gloss td:nth-child(2) .en{white-space:normal}
  .tw{overflow:visible}
 }
 </style>
+<!-- handouts-nav:style:start -->
+<style>
+.hn-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:.8rem}
+.hn-pos{flex:1;color:var(--muted);min-width:140px}
+.hn-btn,.hn-read{font:inherit;font-size:.8rem;display:inline-block;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:1px 12px;cursor:pointer;line-height:1.8}
+.hn-btn:hover,.hn-read:hover{border-color:var(--accent)}
+.hn-read[aria-pressed="true"]{background:#1f8a55;border-color:#1f8a55;color:#fff}
+.hn-pager{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:40px 0 0}
+.hn-pager a.hn-card{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.hn-pager a.hn-card:hover{background:var(--soft);border-color:var(--accent)}
+.hn-lbl{display:block;font-size:.74rem;font-weight:700;color:var(--gold)}
+.hn-ttl{display:block;font-size:.86rem;line-height:1.6;color:var(--accent)}
+.hn-next{text-align:left}
+.hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
+@media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
+@media print{.hn-top,.hn-pager{display:none!important}}
+</style>
+<!-- handouts-nav:style:end -->
 </head>
 <body>
 <main class="wrap">
+<!-- handouts-nav:top:start -->
+<nav class="hn-top" aria-label="ناوبری جزوه‌ها"><a class="hn-btn" href="../index.html">→ فهرست جزوه‌ها</a><a class="hn-btn" href="../glossary.html">واژه‌نامه</a><span class="hn-pos">دوره جامع معامله‌گری، جلسه ۱۸</span><button class="hn-read" type="button" aria-pressed="false">علامت‌گذاری: خوانده‌شده</button></nav>
+<!-- handouts-nav:top:end -->
 <header>
 <div class="eyebrow">جزوه درسی · دوره آموزش فارکس</div>
 <h1>پرایس اکشن، قسمت ۴: روندها</h1>
@@ -299,6 +320,15 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 <tr><td>ری‌تست*</td><td><span class="en">Retest</span></td><td>برگشت قیمت به سطح شکسته‌شده (اصطلاح تکمیلی)</td></tr>
 </tbody></table></div>
 <p class="fn">* اصطلاح «ری‌تست» در ویدیو به کار نرفته و نکته تکمیلی است.</p>
+<!-- handouts-nav:bottom:start -->
+<nav class="hn-pager" aria-label="جزوه قبلی و بعدی"><a class="hn-card hn-prev" href="17-PriceAction%28Part3%29-Candlestick.html"><span class="hn-lbl">→ جزوه قبلی</span><span class="hn-ttl">جلسه ۱۷ — پرایس اکشن، قسمت ۳: کندل‌استیک</span></a><div class="hn-mid"><button class="hn-read" type="button" aria-pressed="false">علامت‌گذاری: خوانده‌شده</button><a class="hn-btn" href="../index.html">فهرست جزوه‌ها</a></div><a class="hn-card hn-next" href="19-PriceAction%28Part5%29-Support%20and%20Resistance.html"><span class="hn-lbl">جزوه بعدی ←</span><span class="hn-ttl">جلسه ۱۹ — پرایس اکشن، قسمت ۵: سطوح حمایت و مقاومت</span></a></nav>
+<script>(function(){var K="handouts.read.v1",id="course/18-PriceAction(Part4)-Trends",B=[].slice.call(document.querySelectorAll(".hn-read"));
+function g(){try{var a=JSON.parse(localStorage.getItem(K));return Array.isArray(a)?a:[];}catch(e){return [];}}
+function p(){var on=g().indexOf(id)>=0;B.forEach(function(b){b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"✓ خوانده‌شده":"علامت‌گذاری: خوانده‌شده";});}
+B.forEach(function(b){b.addEventListener("click",function(){var a=g(),i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);try{localStorage.setItem(K,JSON.stringify(a));}catch(e){}p();});});
+try{localStorage.setItem("handouts.last.v1",id);}catch(e){}
+window.addEventListener("storage",p);p();})();</script>
+<!-- handouts-nav:bottom:end -->
 <div class="foot">جزوه پرایس اکشن · قسمت ۴: روندها</div>
 
 </main>
