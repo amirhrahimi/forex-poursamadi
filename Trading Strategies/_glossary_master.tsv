@@ -1,0 +1,134 @@
+فارسی	English	video
+استراتژی معاملاتی	Trading Strategy	SP2L Strategy
+تایم‌فریم	Timeframe	SP2L Strategy
+سیستم معاملاتی	Trading System	SP2L Strategy
+تکرارپذیری	Repeatability	SP2L Strategy
+بک‌تست	Backtest	SP2L Strategy
+برگشت روند اصلی	MTR (Major Trend Reversal)	SP2L Strategy
+ریسک به ریوارد	Risk:Reward (R)	SP2L Strategy
+مدیریت سرمایه	Money Management	SP2L Strategy
+ندانم‌گرایی	"I don't know" mindset	SP2L Strategy
+تنظیم کن و فراموش کن	Set & Forget	SP2L Strategy
+سفارش لیمیت	Limit Order	SP2L Strategy
+سفارش استاپ	Stop Order	SP2L Strategy
+پرایس اکشن	Price Action	SP2L Strategy
+کندل	Candle (OHLC)	SP2L Strategy
+بریک‌اوت	Breakout (BO)	SP2L Strategy
+گپ	Gap	SP2L Strategy
+خط روند	Trendline	SP2L Strategy
+سقف پایین‌تر	Lower High	SP2L Strategy
+اسپایک	Spike	SP2L Strategy
+لگ	Leg	SP2L Strategy
+رنج	Range	SP2L Strategy
+اینگالف	Engulfing	SP2L Strategy
+کف بالاتر	Higher Low	SP2L Strategy
+همپوشانی	Overlap	SP2L Strategy
+کانال	Channel	SP2L Strategy
+کندل دنبال‌کننده	Follow-Through (FT)	SP2L Strategy
+کی‌بار	Key Bar	SP2L Strategy
+گپ فشار	P-GAP (Pressure Gap)	SP2L Strategy
+گپ E	E-GAP	SP2L Strategy
+گپ مشترک / صبحگاهی	Common Gap / Morning Gap	SP2L Strategy
+پولبک	Pullback	SP2L Strategy
+خرید با سفارش لیمیت	Buy Limit	SP2L Strategy
+حد ضرر	Stop Loss (SL)	SP2L Strategy
+حد سود	Take Profit (TP1 / TP2)	SP2L Strategy
+ورود دوم	2X Entry (2nd Position)	SP2L Strategy
+سیگنال‌بار	Signal Bar	SP2L Strategy
+روند دوست شماست	Trend is your friend	SP2L Strategy
+سطوح رُند	Round Levels	SP2L Strategy
+پوینت	Point	SP2L Strategy
+فست اسکلپ / اسکلپ / سویینگ	Fast Scalp / Scalp / Swing	SP2L Strategy
+میانگین متحرک ۶۰	EMA 60 (Moving Average)	SP2L Strategy
+قیمت تعادلی	Equilibrium Price	SP2L Strategy
+تحلیل زمانی	Time Analysis	SP2L Strategy
+سوگیری تأییدی	Confirmation Bias	SP2L Strategy
+بستن بخشی از پوزیشن	Partial Close	SP2L Strategy
+اکسپرت	Expert Advisor (EA)	PRO BTB Strategy
+درصد ریسک	Risk %	PRO BTB Strategy
+حجم معامله	Lots	PRO BTB Strategy
+سفارش پندینگ	Pending Order	PRO BTB Strategy
+خرید لیمیت / فروش لیمیت	Buy Limit / Sell Limit	PRO BTB Strategy
+خرید استاپ / فروش استاپ	Buy Stop / Sell Stop	PRO BTB Strategy
+ریسک‌فری	Risk Free	PRO BTB Strategy
+بستن نصف / چارت / همه	Half / Chart / Full Close	PRO BTB Strategy
+اسپرد	Spread	PRO BTB Strategy
+معامله‌گری خودکار	Auto Trading	PRO BTB Strategy
+اسکلپر / سویینگ تریدر	Scalper / Swing Trader	PRO BTB Strategy
+کال مارجین	Margin Call	PRO BTB Strategy
+فوروارد تست	Forward Test	PRO BTB Strategy
+سشن معاملاتی	Trading Session	PRO BTB Strategy
+ترید داینامیک / استاتیک	Dynamic / Static Trading (Trade Management)	PRO BTB Strategy
+بازگشت حرفه‌ای به نقطه سربه‌سر	Pro BTB (Professional Back To Breakeven)	PRO BTB Strategy
+روانشناسی معامله‌گری	Trading Psychology	PRO BTB Strategy
+اهرم	Leverage	PRO BTB Strategy
+کانتکست	Context	PRO BTB Strategy
+تریدینگ رنج	Trading Range	PRO BTB Strategy
+ناحیه بازگشت احتمالی	PRZ (Potential Reversal Zone)	PRO BTB Strategy
+منطقه راحتی	Comfort Zone	PRO BTB Strategy
+ناحیه کلوز تا سقف بریک	C to H of Break	PRO BTB Strategy
+لبه بریک	Edge of Break	PRO BTB Strategy
+کی‌بار / تأییدیه	Key Bar / Confirmation	PRO BTB Strategy
+ورود با قیمت بازار	Buy Market / Buy Close	PRO BTB Strategy
+جاماندگان مارکت	Latecomers	PRO BTB Strategy
+نرخ برد / نرخ باخت	Winning Rate / Losing Rate	PRO BTB Strategy
+اپراتور	Operator	PRO BTB Strategy
+تحلیل رفتار متقابل	Transactional Analysis (TA)	PRO BTB Strategy
+بالانس	Balance	MicroMap Strategy
+سطح تحمل روانی	Psychological Tolerance Level	MicroMap Strategy
+بایر / سلر	Buyer / Seller	MicroMap Strategy
+لنگر ذهنی	Anchoring	MicroMap Strategy
+کف پایین‌تر / کف بالاتر	Lower Low / Higher Low	MicroMap Strategy
+بازگشت به نقطه سربه‌سر	BTB (Back To Breakeven)	MicroMap Strategy
+تبدیل اسکلپ به سویینگ	Scalp-to-Swing	MicroMap Strategy
+میکرومپ	MicroMap	MicroMap Strategy
+میکروکانال	Micro Channel	MicroMap Strategy
+اسپایک – دو لگ	SP2L (Spike – 2 Leg)	MicroMap Strategy
+لجند	Legend	MicroMap Strategy
+تریگر	Trigger	MicroMap Strategy
+سقف / کف کندل	High (H) / Low (L)	MicroMap Strategy
+نقطه ورود	Entry (En)	MicroMap Strategy
+اینساید بار	Inside Bar	MicroMap Strategy
+مکث در روند	Pause	MicroMap Strategy
+ورود دوم و سوم (تلاش دوم و سوم)	Entry 2 / Entry 3 (Second / Third Attempt)	MicroMap Strategy
+وج نزولی	Falling Wedge	MicroMap Strategy
+ورود تأییدی H2 / H3	H2 / H3 Confirmation Entry	MicroMap Strategy
+لبه	Edge	MicroMap Strategy
+استیتمنت	Account Statement	MicroMap Strategy
+پورتفولیو منیجر	Portfolio Manager	MicroMap Strategy
+آربیتراژ / لیتنسی آربیتراژ	Arbitrage / Latency Arbitrage	MicroMap Strategy
+دوجی	Doji	MicroMap Strategy
+کف دوقلو	Double Bottom	MicroMap Strategy
+گزارش اشتغال غیرکشاورزی	NFP (Non-Farm Payrolls)	MicroMap Strategy
+شاخص مدیران خرید	PMI (Purchasing Managers' Index)	MicroMap Strategy
+تراز باز مثبت	Positive Open Balance	MicroMap Strategy
+ساختار مارکت	Market Structure	MicroMap Strategy
+هم‌زمانی	Synchronicity	Time Strategy
+فومو	FOMO (Fear Of Missing Out)	Time Strategy
+افق معاملاتی	Trading Horizon	Time Strategy
+دی‌تریدینگ	Day Trading	Time Strategy
+مالتی‌دی‌تریدینگ	Multi-Day Trading	Time Strategy
+اینوست	Invest	Time Strategy
+تخصیص سرمایه	Capital Allocation	Time Strategy
+پنجره زمانی	Time Window	Time Strategy
+تحلیل افقی	Horizontal Analysis	Time Strategy
+حافظه مارکت	Market Memory	Time Strategy
+مپ هفتگی	Weekly Map	Time Strategy
+سطوح عمومی روز قبل	Previous Day Levels	Time Strategy
+سطوح شخصی‌سازی‌شده	Customized Levels	Time Strategy
+تحلیل عمودی	Vertical Analysis	Time Strategy
+تایم‌پوینت	Time Point	Time Strategy
+سطح کلیدی	Key Level	Time Strategy
+رد / شکست / واکنش معنادار	Rejection / Breakout / Meaningful Reaction	Time Strategy
+ساختار درهم‌تنیده مارکت	Interwoven Market Structure	Time Strategy
+میجر موو	Major Move	Time Strategy
+اسکیل‌این	Scale-in	Time Strategy
+گپ خستگی	Exhaustion Gap	Time Strategy
+جورنال	Journal	Time Strategy
+سه پوش	Three Push Up / Down	Time Strategy
+لبه زمانی / لبه قیمتی	Time Edge / Price Edge	Time Strategy
+وج صعودی / وج نزولی	Rising / Falling Wedge	Time Strategy
+افت سرمایه	Drawdown	Time Strategy
+وزن زمانی رفتار قیمت	Time Weight of Price Behavior	Time Strategy
+اصل اولویت‌بندی زمانی	Time Prioritization Principle	Time Strategy
+کنترل کامل زمانی	Full Time Control	Time Strategy
