@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -381,5 +398,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["متاتریدر ۴","MetaTrader 4 (MT4)","پلتفرم معاملاتی مورد استفاده در دوره"],["متاتریدر ۵","MetaTrader 5 (MT5)","نسخه جدیدتر؛ از نظر مدرس مناسب برنامه‌نویسی"],["سایت MQL5","MQL5.com","سایت سازنده متاتریدر و مرجع معامله‌گرها"],["برنامه‌نویسی","Programming","نوشتن ربات، اندیکاتور و اسکریپت"],["فایروال","Firewall","دیوار بین سیستم و اینترنت برای جلوگیری از ورود ناخواسته"],["آنتی‌ویروس","Antivirus","نرم‌افزار محافظ؛ باید لایسنس‌دار و به‌روز باشد"],["لایسنس","License","مجوز قانونی استفاده از نرم‌افزار"],["توافق‌نامه مجوز","License Agreement","شرایط استفاده که هنگام نصب پذیرفته می‌شود"],["نصب","Installation / Setup",["اجرای ","mt4setup"," و دانلود فایل‌ها"]],["کارگزار","Broker","واسطه دسترسی به بازار"],["کابین کارگزار","Broker Cabinet / Client Area","پنل کاربری در سایت کارگزار"],["سرور معاملاتی","Trading Server","سرور کارگزار که نرم‌افزار به آن وصل می‌شود"],["شماره حساب","Login (Account Number)","شناسه حساب معاملاتی"],["رمز","Password","معمولاً همان رمز کابین کارگزار"],["حساب موجود","Existing Trade Account","ورود به حسابی که قبلاً ساخته شده"],["حساب دمو","Demo Account","حساب آزمایشی با پول مجازی"],["حساب واقعی","Real Account","حساب با پول واقعی"],["اضافه کردن کارگزار","Add New Broker / Scan","جستجوی سرورهای کارگزاری که در فهرست نیست"],["تأیید حساب","Account Approval","تأیید هویت در کابین کارگزار"],["غیرفعال","Disabled","نشانه ورود ناموفق یا حساب تأییدنشده"],["منوی فایل","File Menu","اولین منوی متاتریدر"],["نمودار جدید","New Chart","باز کردن نمودار یک نماد"],["دیده‌بان بازار","Market Watch","فهرست نمادهای کارگزار با قیمت‌ها"],["نماد","Symbol",["نام ابزار معاملاتی مثل ","EURUSD",""]],["قیمت خرید / فروش","Ask / Bid",["قیمت‌هایی که در ","Market Watch"," نمایش داده می‌شود"]],["شاخص‌ها","Indices","شاخص‌های بورس کشورها"],["شاخص بورس آلمان","DAX (GER30)","شاخص ۳۰ شرکت بزرگ آلمان"],["سهام","Shares (CFD)",["سهام شرکت‌هایی مثل ","Apple"," و ","Microsoft",""]],["کریپتوکارنسی","Cryptocurrencies","در صورت پشتیبانی کارگزار"],["نمودار آفلاین","Open Offline","باز کردن نمودار از داده‌های ذخیره‌شده"],["داده‌های تاریخی","History Data","قیمت‌های گذشته برای تحلیل یا برنامه‌نویسی"],["نمودارهای بسته‌شده","Open Deleted","بازکردن دوباره نمودارهای اخیراً بسته‌شده"],["پروفایل","Profile","مجموعه چیدمان نمودارها"],["ذخیره تصویر","Save As Picture",["عکس گرفتن از نمودار با فرمت ","PNG",""]],["سرور مجازی","VPS (Virtual Private Server)","سرور اجاره‌ای برای روشن ماندن دائمی نرم‌افزار"],["فریلنس","Freelance",["بخش سفارش برنامه‌نویسی در ","MQL5",""]],["تقویم اقتصادی","Economic Calendar","زمان‌بندی انتشار اخبار اقتصادی"],["پوشه داده‌ها","Data Folder","محل فایل‌های اصلی متاتریدر"],["تمپلیت","Template","قالب ذخیره‌شده تنظیمات نمودار"],["اندیکاتور","Indicator",["ابزار محاسباتی روی نمودار؛ در پوشه ","MQL4","\\","Indicators",""]],["اکسپرت (ربات معاملاتی)","Expert Advisor (EA)",["برنامه معامله خودکار؛ در پوشه ","Experts",""]],["معامله‌گر تحت وب","Web Trader","نسخه مرورگری متاتریدر"],["تنظیمات و پیش‌نمایش چاپ","Print Setup / Print Preview","آماده‌سازی چاپ نمودار"],["پنجره ترمینال","Terminal","پنجره پایین صفحه با موجودی و معاملات"],["موجودی حساب","Balance","مقدار پول حساب"],["مکث در روند","Pause","توقف کوتاه حرکت بدون شکستن سقف یا کف قبلی","استراتژی MicroMap","../Trading%20Strategies/MicroMap%20Strategy.html#glossary","استراتژی معاملاتی MicroMap (میکرومپ)"],["قیمت باز شدن","Open","اولین قیمت معامله در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["مدافع","Defender (ISFJ)","محافظ متعهد و گرم","جلسه ۲۶","26-Trading%20Psychology%28Part2%29-MBTI%20%28Part2%29.html#glossary","جلسه ۲۶ — روانشناسی معامله‌گری، قسمت ۲: تیپ‌های شخصیتی MBTI (بخش دوم)"],["چارت","Chart","نمودار قیمت","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["طلا","Gold (XAUUSD)","طلا در برابر دلار","جلسه ۱۹","19-PriceAction%28Part5%29-Support%20and%20Resistance.html#glossary","جلسه ۱۹ — پرایس اکشن، قسمت ۵: سطوح حمایت و مقاومت"],["شاخص","Index",["نمادی مثل ","US30"," با قرارداد حجم متفاوت"],"جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["سفارش جدید","New Order","پنجره ثبت سفارش در متاتریدر","جلسه ۵","5-Definitions%28Part3%29-Main%20Concepts.html#glossary","جلسه ۵ — تعاریف، قسمت ۳: مفاهیم اصلی"],["پنجره نمودار","Chart Window","باز کردن نماد در پنجره جداگانه","جلسه ۱۳","13-Softwares%28Part3%29-MT4%28Part2%29-Views%20and%20Insert.html#glossary","جلسه ۱۳ — نرم‌افزارها، قسمت ۳: متاتریدر ۴ (بخش ۲) – منوهای View و Insert"],["اسپرد","Spread","اختلاف قیمت خرید و فروش","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["سیگنال","Signal","پیشنهاد ورود به معامله از سوی دیگران","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["اسکریپت","Script","برنامه‌ای که روی نمودار اجرا می‌شود، مثلاً هشدار","جلسه ۱۳","13-Softwares%28Part3%29-MT4%28Part2%29-Views%20and%20Insert.html#glossary","جلسه ۱۳ — نرم‌افزارها، قسمت ۳: متاتریدر ۴ (بخش ۲) – منوهای View و Insert"]],"k":{"متاتریدر4":0,"metatrader4(mt4)":0,"metatrader4":0,"متاتریدر5":1,"metatrader5(mt5)":1,"metatrader5":1,"سایتmql5":2,"mql5.com":2,"برنامهنویسی":3,"programming":3,"فایروال":4,"firewall":4,"انتیویروس":5,"antivirus":5,"لایسنس":6,"license":6,"توافقنامهمجوز":7,"licenseagreement":7,"نصب":8,"installation/setup":8,"کارگزار":9,"broker":9,"کابینکارگزار":10,"brokercabinet/clientarea":10,"سرورمعاملاتی":11,"tradingserver":11,"شمارهحساب":12,"login(accountnumber)":12,"login":12,"رمز":13,"password":13,"حسابموجود":14,"existingtradeaccount":14,"حسابدمو":15,"demoaccount":15,"حسابواقعی":16,"realaccount":16,"اضافهکردنکارگزار":17,"addnewbroker/scan":17,"تاییدحساب":18,"accountapproval":18,"غیرفعال":19,"disabled":19,"منویفایل":20,"filemenu":20,"نمودارجدید":21,"newchart":21,"دیدهبانبازار":22,"marketwatch":22,"نماد":23,"symbol":23,"قیمتخرید/فروش":24,"ask/bid":24,"شاخصها":25,"indices":25,"شاخصبورسالمان":26,"dax(ger30)":-27,"dax":-27,"سهام":27,"shares(cfd)":27,"shares":27,"کریپتوکارنسی":28,"cryptocurrencies":28,"نمودارافلاین":29,"openoffline":29,"دادههایتاریخی":30,"historydata":30,"نمودارهایبستهشده":31,"opendeleted":31,"پروفایل":32,"profile":32,"ذخیرهتصویر":33,"saveaspicture":33,"سرورمجازی":34,"vps(virtualprivateserver)":34,"vps":-35,"فریلنس":35,"freelance":35,"تقویماقتصادی":36,"economiccalendar":36,"پوشهدادهها":37,"datafolder":37,"تمپلیت":38,"template":38,"اندیکاتور":39,"indicator":39,"اکسپرت(رباتمعاملاتی)":40,"اکسپرت":40,"expertadvisor(ea)":40,"expertadvisor":40,"معاملهگرتحتوب":41,"webtrader":41,"تنظیماتوپیشنمایشچاپ":42,"printsetup/printpreview":42,"پنجرهترمینال":43,"terminal":43,"موجودیحساب":44,"balance":44,"mt4":-1,"mt5":-2,"installation":8,"setup":8,"brokercabinet":10,"clientarea":10,"accountnumber":12,"addnewbroker":17,"قیمتخرید":24,"ask":24,"bid":24,"ger30":-27,"cfd":-28,"virtualprivateserver":34,"رباتمعاملاتی":40,"ea":-41,"printsetup":42,"printpreview":42,"pause":45,"open":46,"defender":47,"chart":48,"gold":49,"index":50,"neworder":51,"chartwindow":52,"spread":53,"signal":54,"script":55},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Broker\\s+Cabinet\\s+\\/\\s+Client\\s+Area|VPS\\s+\\(Virtual\\s+Private\\s+Server\\)|Print\\s+Setup\\s+\\/\\s+Print\\s+Preview|تنظ[یيى]مات[\\s\\u200c]*و[\\s\\u200c]*پ[یيى]ش[\\s\\u200c]*نما[یيى]ش[\\s\\u200c]*چاپ|Existing\\s+Trade\\s+Account|Login\\s+\\(Account\\s+Number\\)|Virtual\\s+Private\\s+Server|ا[کك]سپرت[\\s\\u200c]*\\(ربات[\\s\\u200c]*معاملات[یيى]\\)|Add\\s+New\\s+Broker\\s+\\/\\s+Scan|Installation\\s+\\/\\s+Setup|Expert\\s+Advisor\\s+\\(EA\\)|MetaTrader\\s+[4۴٤]\\s+\\(MT[4۴٤]\\)|MetaTrader\\s+[5۵٥]\\s+\\(MT[5۵٥]\\)|اضافه[\\s\\u200c]*[کك]ردن[\\s\\u200c]*[کك]ارگزار|نمودارها[یيى][\\s\\u200c]*بسته[\\s\\u200c]*شده|Economic\\s+Calendar|License\\s+Agreement|Account\\s+Approval|Cryptocurrencies|ق[یيى]مت[\\s\\u200c]*خر[یيى]د[\\s\\u200c]*\\/[\\s\\u200c]*فروش|معامله[\\s\\u200c]*گر[\\s\\u200c]*تحت[\\s\\u200c]*وب|Save\\s+As\\s+Picture|توافق[\\s\\u200c]*نامه[\\s\\u200c]*مجوز|داده[\\s\\u200c]*ها[یيى][\\s\\u200c]*تار[یيى]خ[یيى]|شاخص[\\s\\u200c]*بورس[\\s\\u200c]*آلمان|Account\\s+Number|Add\\s+New\\s+Broker|Broker\\s+Cabinet|Expert\\s+Advisor|Trading\\s+Server|د[یيى]ده[\\s\\u200c]*بان[\\s\\u200c]*بازار|Print\\s+Preview|تقو[یيى]م[\\s\\u200c]*اقتصاد[یيى]|ربات[\\s\\u200c]*معاملات[یيى]|سرور[\\s\\u200c]*معاملات[یيى]|نمودار[\\s\\u200c]*آفلا[یيى]ن|پنجره[\\s\\u200c]*ترم[یيى]نال|[کك]اب[یيى]ن[\\s\\u200c]*[کك]ارگزار|Chart\\s+Window|Demo\\s+Account|History\\s+Data|Installation|Market\\s+Watch|MetaTrader\\s+[4۴٤]|MetaTrader\\s+[5۵٥]|Open\\s+Deleted|Open\\s+Offline|Real\\s+Account|Shares\\s+\\(CFD\\)|برنامه[\\s\\u200c]*نو[یيى]س[یيى]|پوشه[\\s\\u200c]*داده[\\s\\u200c]*ها|[کك]ر[یيى]پتو[کك]ارنس[یيى]|Client\\s+Area|DAX\\s+\\(GER[3۳٣][0۰٠]\\)|Data\\s+Folder|Print\\s+Setup|Programming|ذخ[یيى]ره[\\s\\u200c]*تصو[یيى]ر|موجود[یيى][\\s\\u200c]*حساب|نمودار[\\s\\u200c]*جد[یيى]د|Web\\s+Trader|آنت[یيى][\\s\\u200c]*و[یيى]روس|تأ[یيى][یيى]د[\\s\\u200c]*حساب|حساب[\\s\\u200c]*موجود|حساب[\\s\\u200c]*واقع[یيى]|سرور[\\s\\u200c]*مجاز[یيى]|شماره[\\s\\u200c]*حساب|متاتر[یيى]در[\\s\\u200c]*[4۴٤]|متاتر[یيى]در[\\s\\u200c]*[5۵٥]|Antivirus|Ask\\s+\\/\\s+Bid|File\\s+Menu|Freelance|Indicator|New\\s+Chart|New\\s+Order|اند[یيى][کك]اتور|سا[یيى]ت[\\s\\u200c]*MQL[5۵٥]|ق[یيى]مت[\\s\\u200c]*خر[یيى]د|منو[یيى][\\s\\u200c]*فا[یيى]ل|Defender|Disabled|Firewall|MQL[5۵٥]\\.com|Password|Template|Terminal|حساب[\\s\\u200c]*دمو|Balance|Indices|License|Profile|شاخص[\\s\\u200c]*ها|غ[یيى]رفعال|فا[یيى]روال|پروفا[یيى]ل|[کك]ارگزار|Broker|Script|Shares|Signal|Spread|Symbol|ا[کك]سپرت|تمپل[یيى]ت|فر[یيى]لنس|لا[یيى]سنس|Chart|GER[3۳٣][0۰٠]|Index|Login|Pause|Setup|Gold|Open|سهام|نماد|Ask|Bid|CFD|DAX|MT[4۴٤]|MT[5۵٥]|VPS|رمز|نصب|EA)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

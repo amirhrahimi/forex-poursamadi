@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -327,5 +344,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["تحلیل زمانی","Time Analysis","تحلیل زمان پایان یا تغییر جهت حرکت"],["تحلیل قیمتی","Price Analysis","تعیین مقصد قیمتی حرکت بدون توجه به زمان"],["تارگت","Target","مقصد قیمتی پیش‌بینی‌شده"],["ابزارمحور","Tools Base","روش‌های مبتنی بر ابزار و اندیکاتور"],["تحلیل زمانی واقعی","Real Time Analysis","روش مبتنی بر داده واقعی بازار (جلسه بعد)"],["فیبوناچی","Fibonacci","ابزارهای مبتنی بر نسبت‌ها و دنباله فیبوناچی"],["ایچیموکو","Ichimoku Kinko Hyo","اندیکاتور ژاپنی روند با ابر و خطوط تعادل"],["گن","Gann","ابزارهای گن؛ در این دوره آموزش داده نمی‌شود"],["قله","Peak / High","سقف یک حرکت"],["دره / کف","Trough / Low","کف یک حرکت"],["تراز","Level","خط یا سطح رسم‌شده توسط ابزار فیبوناچی"],["تقاطع","Intersection","محل برخورد خطوط دو ابزار"],["نوار ابزار","Toolbars","نوار ابزار رسم در متاتریدر"],["سفارشی‌سازی","Customize","افزودن یا حذف ابزار از نوار ابزار"],["متاتریدر ۴","MetaTrader 4 (MT4)","پلتفرم معاملاتی مورد استفاده دوره"],["فیبوناچی تایم زون","Fibonacci Time Zones","خطوط عمودی زمانی در فواصل فیبوناچی"],["فیبوناچی فن","Fibonacci Fan","خطوط مورب بادبزنی با نسبت‌های فیبوناچی"],["فن معکوس","Reverse Fan","فن دوم از گوشه مقابل مستطیل"],["مستطیل","Rectangle","کادر بین شروع و انتهای حرکت"],["ناحیه زمانی","Time Zone","محدوده‌ای که ترازهای زمانی در آن جمع می‌شوند"],["محدوده رنج","Trading Range","حرکت خنثی و بدون روند قیمت"],["اسپایک","Spike","حرکت تند و ناگهانی قیمت"],["اصلاح","Correction","حرکت برگشتی کوتاه خلاف جهت اصلی"],["داوجونز","Dow Jones (US30)","شاخص سهام آمریکا؛ نماد مثال‌ها"],["کیجون‌سن","Kijun-sen","خط پایه ایچیموکو؛ در روش اول روی ۵۲"],["تنکان‌سن","Tenkan-sen","خط تبدیل ایچیموکو (پیش‌فرض ۹)"],["سنکو اسپن B","Senkou Span B","یکی از مرزهای ابر کومو (پیش‌فرض ۵۲)"],["چیکو اسپن","Chikou Span","خط تأخیری ایچیموکو"],["فلت","Flat","حالت افقی خط کیجون‌سن"],["اعداد زمانی","Time Numbers","تعداد کندل‌هایی که روی آن‌ها انتظار تغییر جهت داریم"],["ابر کومو","Kumo (Cloud)","ابر ایچیموکو که ۲۶ دوره جلوتر رسم می‌شود"],["ابر صعودی / نزولی","Up Kumo / Down Kumo","دو رنگ ابر کومو"],["شیفت ابر","Kumo Shift","تغییر رنگ و جهت ابر کومو"],["تغییر جهت روند","Trend Reversal","برگشت جهت حرکت قیمت"],["طلا","Gold (XAUUSD)","نماد مثال روش دوم ایچیموکو"],["مقاومت","Resistance","ناحیه‌ای که جلوی حرکت قیمت را می‌گیرد"],["پیش‌بینی","Forecast","حدس جهت یا زمان آینده؛ مدرس از آن پرهیز می‌کند"],["بک‌تست","Backtest","آزمودن روش روی داده گذشته"],["پرایس اکشن","Price Action","تحلیل رفتار خود قیمت"],["معامله‌گر شهودی","Intuitive Trader","معامله‌گری که با تسلط کامل، شهودی تصمیم می‌گیرد"],["ایچیموکو","Ichimoku","ابزاری که در جلسه قبل برای تحلیل زمانی به کار رفت","جلسه ۴۵","45-Time%20Analysis%28Part2%29-Real%20%28Part2%29.html#glossary","جلسه ۴۵ — تحلیل زمانی، قسمت ۲: تحلیل زمانی واقعی"],["قیمت بسته شدن","Close","آخرین قیمت معامله در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["گرید","Grid",["شبکه‌بندی پس‌زمینه چارت (","Ctrl+G",")"],"جلسه ۱۴","14-Softwares%28Part4%29-MT4%28Part3%29-Trade.html#glossary","جلسه ۱۴ — نرم‌افزارها، قسمت ۴: متاتریدر ۴ (بخش ۳) – منوی Charts، ابزارها و معامله"],["سی‌دقیقه‌ای","30 Minutes (M30)","هر کندل نیم ساعت","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["یک‌ساعته","1 Hour (H1)","هر کندل یک ساعت","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["اندیکاتور","Indicator","ابزار محاسباتی روی نمودار","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["روند","Trend","حرکت جهت‌دار قیمت با آغاز، کانال و پایان","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["پارامتر","Parameter","متغیر قابل تنظیم در استراتژی","جلسه ۲۵","25-Trading%20Psychology%28Part1%29-MBTI%20%28Part1%29.html#glossary","جلسه ۲۵ — روانشناسی معامله‌گری، قسمت ۱: تیپ‌های شخصیتی MBTI (بخش اول)"],["یک‌دقیقه‌ای","1 Minute (M1)","هر کندل یک دقیقه","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"]],"k":{"تحلیلزمانی":0,"timeanalysis":0,"تحلیلقیمتی":1,"priceanalysis":1,"تارگت":2,"target":2,"ابزارمحور":3,"toolsbase":3,"تحلیلزمانیواقعی":4,"realtimeanalysis":4,"فیبوناچی":5,"fibonacci":5,"ایچیموکو":6,"ichimokukinkohyo":6,"گن":7,"gann":7,"قله":8,"peak/high":8,"دره/کف":9,"trough/low":9,"تراز":10,"level":10,"تقاطع":11,"intersection":11,"نوارابزار":12,"toolbars":12,"سفارشیسازی":13,"customize":13,"متاتریدر4":14,"metatrader4(mt4)":14,"metatrader4":14,"فیبوناچیتایمزون":15,"fibonaccitimezones":15,"فیبوناچیفن":16,"fibonaccifan":16,"فنمعکوس":17,"reversefan":17,"مستطیل":18,"rectangle":18,"ناحیهزمانی":19,"timezone":19,"محدودهرنج":20,"tradingrange":20,"اسپایک":21,"spike":21,"اصلاح":22,"correction":22,"داوجونز":23,"dowjones(us30)":23,"dowjones":23,"کیجونسن":24,"kijun-sen":24,"تنکانسن":25,"tenkan-sen":25,"سنکواسپنb":26,"senkouspanb":26,"چیکواسپن":27,"chikouspan":27,"فلت":28,"flat":28,"اعدادزمانی":29,"timenumbers":29,"ابرکومو":30,"kumo(cloud)":30,"kumo":30,"ابرصعودی/نزولی":31,"upkumo/downkumo":31,"شیفتابر":32,"kumoshift":32,"تغییرجهتروند":33,"trendreversal":33,"طلا":34,"gold(xauusd)":34,"gold":34,"مقاومت":35,"resistance":35,"پیشبینی":36,"forecast":36,"بکتست":37,"backtest":37,"پرایساکشن":38,"priceaction":38,"معاملهگرشهودی":39,"intuitivetrader":39,"peak":8,"high":8,"دره":9,"کف":9,"trough":9,"low":9,"mt4":-15,"us30":-24,"cloud":30,"ابرصعودی":31,"upkumo":31,"downkumo":31,"xauusd":-35,"ichimoku":40,"close":41,"grid":42,"m30":-44,"h1":-45,"indicator":45,"trend":46,"parameter":47,"m1":-49},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Fibonacci\\s+Time\\s+Zones|Up\\s+Kumo\\s+\\/\\s+Down\\s+Kumo|Ichimoku\\s+Kinko\\s+Hyo|MetaTrader\\s+[4۴٤]\\s+\\(MT[4۴٤]\\)|Real\\s+Time\\s+Analysis|ابر[\\s\\u200c]*صعود[یيى][\\s\\u200c]*\\/[\\s\\u200c]*نزول[یيى]|تحل[یيى]ل[\\s\\u200c]*زمان[یيى][\\s\\u200c]*واقع[یيى]|ف[یيى]بوناچ[یيى][\\s\\u200c]*تا[یيى]م[\\s\\u200c]*زون|Dow\\s+Jones\\s+\\(US[3۳٣][0۰٠]\\)|Intuitive\\s+Trader|معامله[\\s\\u200c]*گر[\\s\\u200c]*شهود[یيى]|Price\\s+Analysis|Trend\\s+Reversal|تغ[یيى][یيى]ر[\\s\\u200c]*جهت[\\s\\u200c]*روند|Fibonacci\\s+Fan|Gold\\s+\\(XAUUSD\\)|Senkou\\s+Span\\s+B|Time\\s+Analysis|Trading\\s+Range|Intersection|Kumo\\s+\\(Cloud\\)|MetaTrader\\s+[4۴٤]|Price\\s+Action|Time\\s+Numbers|Trough\\s+\\/\\s+Low|Chikou\\s+Span|Peak\\s+\\/\\s+High|Reverse\\s+Fan|اعداد[\\s\\u200c]*زمان[یيى]|تحل[یيى]ل[\\s\\u200c]*زمان[یيى]|تحل[یيى]ل[\\s\\u200c]*ق[یيى]مت[یيى]|سفارش[یيى][\\s\\u200c]*ساز[یيى]|سن[کك]و[\\s\\u200c]*اسپن[\\s\\u200c]*B|ف[یيى]بوناچ[یيى][\\s\\u200c]*فن|ناح[یيى]ه[\\s\\u200c]*زمان[یيى]|Correction|Kumo\\s+Shift|Resistance|Tenkan-sen|Tools\\s+Base|متاتر[یيى]در[\\s\\u200c]*[4۴٤]|محدوده[\\s\\u200c]*رنج|نوار[\\s\\u200c]*ابزار|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|Customize|Dow\\s+Jones|Down\\s+Kumo|Fibonacci|Indicator|Kijun-sen|Parameter|Rectangle|Time\\s+Zone|ابر[\\s\\u200c]*صعود[یيى]|ابزارمحور|چ[یيى][کك]و[\\s\\u200c]*اسپن|Backtest|Forecast|Ichimoku|Toolbars|ابر[\\s\\u200c]*[کك]ومو|ا[یيى]چ[یيى]مو[کك]و|تن[کك]ان[\\s\\u200c]*سن|دره[\\s\\u200c]*\\/[\\s\\u200c]*[کك]ف|ش[یيى]فت[\\s\\u200c]*ابر|فن[\\s\\u200c]*مع[کك]وس|ف[یيى]بوناچ[یيى]|پ[یيى]ش[\\s\\u200c]*ب[یيى]ن[یيى]|[کك][یيى]جون[\\s\\u200c]*سن|Up\\s+Kumo|داوجونز|Target|Trough|XAUUSD|اسپا[یيى][کك]|ب[کك][\\s\\u200c]*تست|مستط[یيى]ل|مقاومت|Close|Cloud|Level|Spike|Trend|اصلاح|تارگت|تقاطع|Flat|Gann|Gold|Grid|High|Kumo|Peak|US[3۳٣][0۰٠]|تراز|Low|M[3۳٣][0۰٠]|MT[4۴٤]|دره|طلا|فلت|قله|H[1۱١]|M[1۱١]|[کك]ف|گن)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

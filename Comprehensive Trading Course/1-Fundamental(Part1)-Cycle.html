@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -345,5 +362,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["تحلیل فاندامنتال","Fundamental Analysis","تحلیل بر اساس وضعیت اقتصاد و داده‌های اقتصادی"],["چرخه اقتصادی","Economic Cycle","مدل جریان کالا، کار و پول بین بخش‌های اقتصاد"],["تحلیل تکنیکال","Technical Analysis","تحلیل بر اساس نمودار قیمت"],["پرایس اکشن","Price Action","تحلیل رفتار خود قیمت"],["مدیریت سرمایه","Money Management","کنترل ریسک و حجم معاملات"],["روانشناسی معامله‌گری","Trading Psychology","مدیریت احساسات در معامله"],["خانوار","Households","افراد جامعه؛ نیروی کار و مصرف‌کننده نهایی"],["بازار کار","Labor Market","محل عرضه نیروی کار متخصص"],["بنگاه اقتصادی","Firms / Businesses","هر واحد تولید کالا یا خدمات"],["بازار عرضه کالا و خدمات","Goods & Services Market","بستر عرضه و خرید محصولات"],["نیروی کار","Labor","افراد آماده به کار"],["استخدام","Employment","جذب نیروی کار توسط بنگاه"],["دستمزد","Wages","پرداخت بنگاه در ازای کار"],["درآمد","Income","پولی که به خانوار می‌رسد"],["مخارج","Expenditure","خرج خانوار برای کالا و خدمات"],["تولید ملی","National Production","حاصل چرخش کالا و خدمات در اقتصاد"],["پس‌انداز (مازاد مخارج)","Savings","بخشی از درآمد که خرج نمی‌شود"],["بازار پولی و مالی","Money & Financial Market","بانک‌ها، بورس و صندوق‌ها"],["بورس","Stock Market","بازار سرمایه‌گذاری در سهام"],["تسهیلات","Loans / Credit Facilities","وامی که بنگاه از بازار پولی می‌گیرد"],["سود","Return / Interest","بازده پس‌انداز برای خانوار"],["مخارج سرمایه‌گذاری","Investment Spending","خرید تجهیزات و دارایی توسط بنگاه"],["ارزش افزوده","Added Value","ارزشی که نیروی کار برای بنگاه ایجاد می‌کند"],["دولت","Government","ناظر چرخه، گیرنده مالیات"],["مالیات","Taxes","پرداخت خانوار و بنگاه به دولت"],["مخارج دولتی","Government Spending","خرج دولت در بازار کالا و خدمات"],["بخش خارجی","Foreign Sector","ارتباط اقتصاد با کشورهای دیگر"],["صادرات","Exports","فروش کالا و خدمات به خارج"],["واردات","Imports","خرید کالا و خدمات از خارج"],["تراز تجاری","Balance of Trade","صادرات منهای واردات"],["سرمایه خارجی","Foreign Capital","پول خارجی واردشده به بازار مالی"],["تعرفه","Tariff","عوارض بر کالای وارداتی"],["شاخص اقتصادی","Economic Indicator","دماسنج وضعیت یک بخش از اقتصاد"],["شاخص قیمت مصرف‌کننده","Consumer Price Index (CPI)","تغییر قیمت سبد خانوار"],["سبد خانوار","Consumer Basket","مجموعه کالا و خدمات مصرفی نمونه"],["تورم","Inflation","افزایش عمومی سطح قیمت‌ها"],["سیاست پولی","Monetary Policy","سیاست‌های بانک مرکزی"],["بانک مرکزی","Central Bank","نهاد تعیین‌کننده سیاست پولی"],["نرخ بهره","Interest Rate","ابزار اصلی سیاست پولی"],["سیاست مالی","Fiscal Policy","سیاست‌های دولت"],["یارانه","Subsidy","نمونه‌ای از سیاست مالی"],["تغییر اشتغال بخش غیرکشاورزی","Non-Farm Payrolls (NFP)","تغییر شاغلان غیرکشاورزی نسبت به ماه قبل"],["شاخص ISM","ISM","نظرسنجی از مدیران بخش صنعت"],["تولید ناخالص داخلی","Gross Domestic Product (GDP)","تولید داخل مرزهای کشور"],["تولید ناخالص ملی","Gross National Product (GNP)","تولید اتباع کشور در هرجای دنیا"],["دسته / زیرموضوع","Skill / Sub-skill","ستون‌های جدول دوره","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["صندوق سرمایه‌گذاری","Investment Fund","راه غیرمستقیم اتصال افراد به بازار","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["جنگ تجاری","Trade War","تنش تعرفه‌ای میان کشورها","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"],["بازار","Market","موضوع ویدیو ۲","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["استراتژی","Strategy","مجموعه قواعد ورود و خروج","جلسه ۲۵","25-Trading%20Psychology%28Part1%29-MBTI%20%28Part1%29.html#glossary","جلسه ۲۵ — روانشناسی معامله‌گری، قسمت ۱: تیپ‌های شخصیتی MBTI (بخش اول)"],["نرخ بیکاری","Unemployment Rate","درصد نیروی کار بیکار","جلسه ۱۰","10-%20Definitions%28Part6%29%20-%20Technical%20and%20Fundamental.html#glossary","جلسه ۱۰ — تعاریف، قسمت ۶: انواع روش‌های تحلیل بازار"],["شاخص مدیران خرید","PMI (Purchasing Managers' Index)","شاخص فعالیت بخش تولید/خدمات","جلسه ۴۹","49-Trading%20Psychology%28Part6%29-Greed.html#glossary","جلسه ۴۹ — روانشناسی معامله‌گری، قسمت ۶: طمع"]],"k":{"تحلیلفاندامنتال":0,"fundamentalanalysis":0,"چرخهاقتصادی":1,"economiccycle":1,"تحلیلتکنیکال":2,"technicalanalysis":2,"پرایساکشن":3,"priceaction":3,"مدیریتسرمایه":4,"moneymanagement":4,"روانشناسیمعاملهگری":5,"tradingpsychology":5,"خانوار":6,"households":6,"بازارکار":7,"labormarket":7,"بنگاهاقتصادی":8,"firms/businesses":8,"بازارعرضهکالاوخدمات":9,"goods&servicesmarket":9,"نیرویکار":10,"labor":10,"استخدام":11,"employment":11,"دستمزد":12,"wages":12,"درامد":13,"income":13,"مخارج":14,"expenditure":14,"تولیدملی":15,"nationalproduction":15,"پسانداز(مازادمخارج)":16,"پسانداز":16,"savings":16,"بازارپولیومالی":17,"money&financialmarket":17,"بورس":18,"stockmarket":18,"تسهیلات":19,"loans/creditfacilities":19,"سود":20,"return/interest":20,"مخارجسرمایهگذاری":21,"investmentspending":21,"ارزشافزوده":22,"addedvalue":22,"دولت":23,"government":23,"مالیات":24,"taxes":24,"مخارجدولتی":25,"governmentspending":25,"بخشخارجی":26,"foreignsector":26,"صادرات":27,"exports":27,"واردات":28,"imports":28,"ترازتجاری":29,"balanceoftrade":29,"سرمایهخارجی":30,"foreigncapital":30,"تعرفه":31,"tariff":31,"شاخصاقتصادی":32,"economicindicator":32,"شاخصقیمتمصرفکننده":33,"consumerpriceindex(cpi)":33,"consumerpriceindex":33,"سبدخانوار":34,"consumerbasket":34,"تورم":35,"inflation":35,"سیاستپولی":36,"monetarypolicy":36,"بانکمرکزی":37,"centralbank":37,"نرخبهره":38,"interestrate":38,"سیاستمالی":39,"fiscalpolicy":39,"یارانه":40,"subsidy":40,"تغییراشتغالبخشغیرکشاورزی":41,"non-farmpayrolls(nfp)":41,"non-farmpayrolls":41,"شاخصism":42,"ism":-43,"تولیدناخالصداخلی":43,"grossdomesticproduct(gdp)":43,"grossdomesticproduct":43,"تولیدناخالصملی":44,"grossnationalproduct(gnp)":44,"grossnationalproduct":44,"firms":8,"businesses":8,"مازادمخارج":16,"creditfacilities":19,"return":20,"interest":20,"cpi":-34,"nfp":-42,"gdp":-44,"gnp":-45,"skill":45,"investmentfund":46,"tradewar":47,"market":48,"strategy":49,"unemploymentrate":50,"pmi":-52},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Gross\\s+Domestic\\s+Product\\s+\\(GDP\\)|Gross\\s+National\\s+Product\\s+\\(GNP\\)|تغ[یيى][یيى]ر[\\s\\u200c]*اشتغال[\\s\\u200c]*بخش[\\s\\u200c]*غ[یيى]ر[کك]شاورز[یيى]|Consumer\\s+Price\\s+Index\\s+\\(CPI\\)|Loans\\s+\\/\\s+Credit\\s+Facilities|Money\\s+&\\s+Financial\\s+Market|Goods\\s+&\\s+Services\\s+Market|Non-Farm\\s+Payrolls\\s+\\(NFP\\)|بازار[\\s\\u200c]*عرضه[\\s\\u200c]*[کك]الا[\\s\\u200c]*و[\\s\\u200c]*خدمات|Gross\\s+Domestic\\s+Product|Gross\\s+National\\s+Product|پس[\\s\\u200c]*انداز[\\s\\u200c]*\\(مازاد[\\s\\u200c]*مخارج\\)|Consumer\\s+Price\\s+Index|Fundamental\\s+Analysis|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|شاخص[\\s\\u200c]*ق[یيى]مت[\\s\\u200c]*مصرف[\\s\\u200c]*[کك]ننده|Government\\s+Spending|Investment\\s+Spending|National\\s+Production|Economic\\s+Indicator|Firms\\s+\\/\\s+Businesses|Technical\\s+Analysis|Trading\\s+Psychology|تول[یيى]د[\\s\\u200c]*ناخالص[\\s\\u200c]*داخل[یيى]|مخارج[\\s\\u200c]*سرما[یيى]ه[\\s\\u200c]*گذار[یيى]|Credit\\s+Facilities|Non-Farm\\s+Payrolls|Return\\s+\\/\\s+Interest|Unemployment\\s+Rate|بازار[\\s\\u200c]*پول[یيى][\\s\\u200c]*و[\\s\\u200c]*مال[یيى]|Balance\\s+of\\s+Trade|Money\\s+Management|تحل[یيى]ل[\\s\\u200c]*فاندامنتال|تول[یيى]د[\\s\\u200c]*ناخالص[\\s\\u200c]*مل[یيى]|Consumer\\s+Basket|Foreign\\s+Capital|Investment\\s+Fund|Monetary\\s+Policy|Economic\\s+Cycle|Foreign\\s+Sector|Fiscal\\s+Policy|Interest\\s+Rate|بنگاه[\\s\\u200c]*اقتصاد[یيى]|تحل[یيى]ل[\\s\\u200c]*ت[کك]ن[یيى][کك]ال|مد[یيى]ر[یيى]ت[\\s\\u200c]*سرما[یيى]ه|Central\\s+Bank|Labor\\s+Market|Price\\s+Action|Stock\\s+Market|سرما[یيى]ه[\\s\\u200c]*خارج[یيى]|شاخص[\\s\\u200c]*اقتصاد[یيى]|چرخه[\\s\\u200c]*اقتصاد[یيى]|Added\\s+Value|Expenditure|ارزش[\\s\\u200c]*افزوده|مازاد[\\s\\u200c]*مخارج|مخارج[\\s\\u200c]*دولت[یيى]|Businesses|Employment|Government|Households|بان[کك][\\s\\u200c]*مر[کك]ز[یيى]|تراز[\\s\\u200c]*تجار[یيى]|سبد[\\s\\u200c]*خانوار|س[یيى]است[\\s\\u200c]*مال[یيى]|س[یيى]است[\\s\\u200c]*پول[یيى]|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|Inflation|Trade\\s+War|بازار[\\s\\u200c]*[کك]ار|بخش[\\s\\u200c]*خارج[یيى]|تول[یيى]د[\\s\\u200c]*مل[یيى]|ن[یيى]رو[یيى][\\s\\u200c]*[کك]ار|Interest|Strategy|شاخص[\\s\\u200c]*ISM|نرخ[\\s\\u200c]*بهره|پس[\\s\\u200c]*انداز|Exports|Imports|Savings|Subsidy|استخدام|تسه[یيى]لات|Income|Market|Return|Tariff|خانوار|دستمزد|صادرات|مال[یيى]ات|واردات|[یيى]ارانه|Firms|Labor|Skill|Taxes|Wages|تعرفه|درآمد|مخارج|بورس|تورم|دولت|CPI|GDP|GNP|ISM|NFP|PMI|سود)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

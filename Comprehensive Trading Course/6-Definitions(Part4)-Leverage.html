@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -317,5 +334,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["لوریج / اهرم","Leverage","ضریبی که کارگزاری روی موجودی اعمال می‌کند"],["اعتبار","Credit","حجمی که با لوریج اجازه معامله دارید؛ پول شما نیست"],["اعتبار معاملاتی","Trading Credit / Buying Power","موجودی × لوریج"],["کارگزاری / بروکر","Broker","واسطه‌ای که حساب و اعتبار معاملاتی می‌دهد"],["حساب واقعی","Real Account","حسابی که پول واقعی در آن واریز شده"],["موجودی","Balance","پول واقعی حساب"],["سرمایه","Capital","کل پولی که برای معامله در نظر گرفته‌اید"],["حد ضرر","Stop Loss","قیمتی که معامله در آن با ضرر بسته می‌شود"],["جفت‌ارز","Currency Pair",["مثل ","USD/CAD","؛ ارز اول در برابر ارز دوم"]],["خرید","Buy","معامله با انتظار بالا رفتن قیمت"],["فروش","Sell","معامله با انتظار پایین آمدن قیمت"],["سود","Profit","افزایش موجودی در اثر معامله"],["ضرر / زیان","Loss","کاهش موجودی در اثر معامله"],["شمشیر دولبه","Double-edged Sword","بزرگ شدن هم‌زمان سود و ضرر"],["ریسک","Risk","مقدار پولی که در یک معامله در معرض ضرر است"],["ریوارد","Reward","سود هدف معامله"],["ریسک به ریوارد","Risk:Reward Ratio","نسبت ضرر احتمالی به سود هدف؛ مثلاً ۱:۱"],["قانون ۲٪","2% Rule","حداکثر ریسک هر معامله ۲٪ کل سرمایه"],["بیشترین ریسک قابل قبول","Maximum Acceptable Risk","سقف ضرر مجاز هر معامله"],["لات","Lot","واحد حجم؛ ۱ لات = ۱۰۰٬۰۰۰ دلار در جفت‌ارزها"],["لات استاندارد","Standard Lot","۱ لات *"],["مینی لات","Mini Lot","۰٫۱ لات *"],["میکرو لات","Micro Lot","۰٫۰۱ لات *"],["حجم معامله","Volume / Lot Size","تعداد لات در یک معامله"],["ارزش معامله","Position Value","لات × ۱۰۰٬۰۰۰ دلار"],["استاپ اوت","Stop Out","بسته شدن خودکار معاملات با رسیدن ضرر به حد موجودی"],["شاخص","Index",["نمادی مثل ","US30"," با قرارداد حجم متفاوت"]],["پیپ","Pip",["واحد تغییر قیمت؛ در ","USD/CAD"," برابر ","0.0001",""]],["پوینت","Point","یک‌دهم پیپ در متاتریدر"],["ارزش هر پیپ","Pip Value","سود/زیان هر پیپ برای حجم مشخص"],["سود/زیان","Profit/Loss (P/L)","پیپ × ارزش پیپ × لات"],["مدیریت سرمایه","Money Management","قوانین تعیین ریسک و حجم معاملات"],["حساب دمو","Demo Account","حساب آزمایشی با پول مجازی برای تمرین"],["متاتریدر","MetaTrader","نرم‌افزار معاملاتی مورد استفاده دوره"],["اندیکاتور","Indicator","ابزاری که روی چارت اطلاعات محاسبه‌شده نمایش می‌دهد"],["ارز اول / پایه","Base Currency",["ارز سمت چپ جفت‌ارز (","USD"," در ","USDCAD",")"]],["ارز دوم / مظنه","Quote Currency",["ارز سمت راست جفت‌ارز (","USD"," در ","EURUSD",")"]],["اونس جهانی طلا","XAUUSD","طلا به دلار؛ ارزش پیپ ۱ لات حدود ۱ دلار"],["معامله‌گری","Trading","کسب سود از خرید و فروش در بازار","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["ریسک به ریوارد","Risk:Reward","نسبت ضرر احتمالی به سود هدف","جلسه ۴۰","40-PriceAction%28Part21%29-Gaps.html#glossary","جلسه ۴۰ — پرایس اکشن، قسمت ۲۱: گپ‌ها (شکاف‌های قیمتی)"],["شاخص‌ها","Indices","موضوع ویدیو ۵۰","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["حجم معامله","Lots","اندازه پوزیشن، که از درصد ریسک و فاصله تا استاپ حساب می‌شود","استراتژی Pro BTB","../Trading%20Strategies/PRO%20BTB%20Strategy.html#glossary","استراتژی معاملاتی Pro BTB (بازگشت حرفه‌ای به نقطه سربه‌سر)"],["مارجین کال","Margin Call","هشدار کمبود وثیقه","جلسه ۵","5-Definitions%28Part3%29-Main%20Concepts.html#glossary","جلسه ۵ — تعاریف، قسمت ۳: مفاهیم اصلی"],["درصد ریسک","Risk %","درصدی از حساب که اگر حد ضرر بخورد از دست می‌رود","استراتژی Pro BTB","../Trading%20Strategies/PRO%20BTB%20Strategy.html#glossary","استراتژی معاملاتی Pro BTB (بازگشت حرفه‌ای به نقطه سربه‌سر)"],["نماد","Symbol",["ابزار معاملاتی، مثل ","EURUSD",""],"جلسه ۵","5-Definitions%28Part3%29-Main%20Concepts.html#glossary","جلسه ۵ — تعاریف، قسمت ۳: مفاهیم اصلی"],["طلا","Gold (XAUUSD)","طلا در برابر دلار","جلسه ۱۹","19-PriceAction%28Part5%29-Support%20and%20Resistance.html#glossary","جلسه ۱۹ — پرایس اکشن، قسمت ۵: سطوح حمایت و مقاومت"]],"k":{"لوریج/اهرم":0,"leverage":0,"اعتبار":1,"credit":1,"اعتبارمعاملاتی":2,"tradingcredit/buyingpower":2,"کارگزاری/بروکر":3,"broker":3,"حسابواقعی":4,"realaccount":4,"موجودی":5,"balance":5,"سرمایه":6,"capital":6,"حدضرر":7,"stoploss":7,"جفتارز":8,"currencypair":8,"خرید":9,"buy":9,"فروش":10,"sell":10,"سود":11,"profit":11,"ضرر/زیان":12,"loss":12,"شمشیردولبه":13,"double-edgedsword":13,"ریسک":14,"risk":14,"ریوارد":15,"reward":15,"ریسکبهریوارد":16,"risk:rewardratio":16,"قانون2٪":17,"2%rule":17,"بیشترینریسکقابلقبول":18,"maximumacceptablerisk":18,"لات":19,"lot":19,"لاتاستاندارد":20,"standardlot":20,"مینیلات":21,"minilot":21,"میکرولات":22,"microlot":22,"حجممعامله":23,"volume/lotsize":23,"ارزشمعامله":24,"positionvalue":24,"استاپاوت":25,"stopout":25,"شاخص":26,"index":26,"پیپ":27,"pip":27,"پوینت":28,"point":28,"ارزشهرپیپ":29,"pipvalue":29,"سود/زیان":30,"profit/loss(p/l)":30,"profit/loss":30,"مدیریتسرمایه":31,"moneymanagement":31,"حسابدمو":32,"demoaccount":32,"متاتریدر":33,"metatrader":33,"اندیکاتور":34,"indicator":34,"ارزاول/پایه":35,"basecurrency":35,"ارزدوم/مظنه":36,"quotecurrency":36,"اونسجهانیطلا":37,"xauusd":-38,"لوریج":0,"اهرم":0,"tradingcredit":2,"buyingpower":2,"کارگزاری":3,"بروکر":3,"ضرر":12,"زیان":12,"lotsize":23,"p/l":-31,"ارزاول":35,"ارزدوم":36,"trading":38,"risk:reward":39,"indices":40,"lots":41,"margincall":42,"risk%":43,"symbol":44,"gold":45},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Trading\\s+Credit\\s+\\/\\s+Buying\\s+Power|Maximum\\s+Acceptable\\s+Risk|ب[یيى]شتر[یيى]ن[\\s\\u200c]*ر[یيى]س[کك][\\s\\u200c]*قابل[\\s\\u200c]*قبول|Double-edged\\s+Sword|Profit\\/Loss\\s+\\(P\\/L\\)|Risk:Reward\\s+Ratio|Volume\\s+\\/\\s+Lot\\s+Size|Money\\s+Management|[کك]ارگزار[یيى][\\s\\u200c]*\\/[\\s\\u200c]*برو[کك]ر|اعتبار[\\s\\u200c]*معاملات[یيى]|Position\\s+Value|Quote\\s+Currency|Trading\\s+Credit|ارز[\\s\\u200c]*اول[\\s\\u200c]*\\/[\\s\\u200c]*پا[یيى]ه|ارز[\\s\\u200c]*دوم[\\s\\u200c]*\\/[\\s\\u200c]*مظنه|اونس[\\s\\u200c]*جهان[یيى][\\s\\u200c]*طلا|ر[یيى]س[کك][\\s\\u200c]*به[\\s\\u200c]*ر[یيى]وارد|Base\\s+Currency|Currency\\s+Pair|لات[\\s\\u200c]*استاندارد|مد[یيى]ر[یيى]ت[\\s\\u200c]*سرما[یيى]ه|Buying\\s+Power|Demo\\s+Account|Real\\s+Account|Standard\\s+Lot|لور[یيى]ج[\\s\\u200c]*\\/[\\s\\u200c]*اهرم|Margin\\s+Call|Profit\\/Loss|Risk:Reward|ارزش[\\s\\u200c]*معامله|ارزش[\\s\\u200c]*هر[\\s\\u200c]*پ[یيى]پ|شمش[یيى]ر[\\s\\u200c]*دولبه|MetaTrader|حجم[\\s\\u200c]*معامله|حساب[\\s\\u200c]*واقع[یيى]|ضرر[\\s\\u200c]*\\/[\\s\\u200c]*ز[یيى]ان|Indicator|Micro\\s+Lot|Pip\\s+Value|Stop\\s+Loss|استاپ[\\s\\u200c]*اوت|اند[یيى][کك]اتور|م[یيى][کك]رو[\\s\\u200c]*لات|Leverage|Lot\\s+Size|Mini\\s+Lot|Stop\\s+Out|حساب[\\s\\u200c]*دمو|سود\\/ز[یيى]ان|قانون[\\s\\u200c]*[2۲٢]٪|متاتر[یيى]در|م[یيى]ن[یيى][\\s\\u200c]*لات|[کك]ارگزار[یيى]|[2۲٢]%\\s+Rule|Balance|Capital|Indices|Trading|ارز[\\s\\u200c]*اول|ارز[\\s\\u200c]*دوم|جفت[\\s\\u200c]*ارز|Broker|Credit|Profit|Reward|Risk\\s+%|Symbol|XAUUSD|اعتبار|حد[\\s\\u200c]*ضرر|ر[یيى]وارد|سرما[یيى]ه|موجود[یيى]|Index|Point|برو[کك]ر|لور[یيى]ج|پو[یيى]نت|Gold|Loss|Lots|Risk|Sell|اهرم|خر[یيى]د|ر[یيى]س[کك]|ز[یيى]ان|شاخص|فروش|Buy|Lot|P\\/L|Pip|سود|ضرر|لات|پ[یيى]پ)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

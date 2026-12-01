@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -338,5 +355,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["راه‌های کسب درآمد","Make Money Solutions","موضوع این جلسه: ۱۲ راه در ۴ دسته"],["بازار مالی","Financial Market","بازاری که مستقیم با پول سروکار دارد"],["معامله‌گری","Trading","کسب سود از خرید و فروش در بازار"],["معامله‌گر","Trader","کسی که در بازار معامله می‌کند"],["سود ماهانه","Monthly Return","انتظار منطقی: ۱۰ تا ۲۰ درصد"],["حساب متصل‌شده","Connected Account","حساب سرمایه‌گذار که به حساب معامله‌گر وصل می‌شود"],["سرمایه‌گذار","Investor","صاحب پولی که حسابش را متصل می‌کند"],["جذب سرمایه","Investor Funding","گرفتن سرمایه دیگران برای مدیریت"],["بروکر / کارگزاری","Broker","واسطه اجرای معاملات"],["پلتفرم","Platform","سامانه کارگزاری برای اتصال حساب‌ها"],["سود مرکب","Compounding","محاسبه سود هر دوره روی موجودی جدید"],["سود ساده (بدون سود مرکب)","Simple (Non-compounded) Return","سود ثابت روی سرمایه اولیه"],["اصل سرمایه","Principal / Initial Capital","پول اولیه حساب"],["سود بانکی","Bank Interest","معیار مقایسه؛ حدود ۱٫۵ درصد ماهانه در ویدیو"],["مدیریت احساسات","Emotion Management","کنترل هیجان هنگام کار با پول زیاد"],["سهم سود معامله‌گر","Profit Share","۳۰ تا ۵۰ درصد سود حساب متصل"],["حساب مدیریت‌شده *","PAMM / MAM / Copy Trading","نام‌های رایج ساختار حساب متصل"],["کارمزد عملکرد *","Performance Fee","سهم مدیر حساب از سود"],["کمیسیون","Commission","کارمزدی که کارگزاری از معاملات می‌گیرد"],["حجم معاملات","Trading Volume","مقدار پولی که معامله می‌شود"],["معرفی‌کننده *","Introducing Broker (IB) / Affiliate","کسی که مشتری به کارگزاری معرفی می‌کند"],["کمیسیون برگشتی *","Rebate","سهم معرفی‌کننده از کمیسیون"],["لات","Lot","واحد حجم معامله؛ در جلسه‌های بعد"],["تحلیل‌گری","Market Analysis","پیش‌بینی بازار و فروش آن"],["تحلیلگر","Analyst","کسی که بازار را پیش‌بینی می‌کند"],["صرافی","Exchange Office","مشتری تحلیل در راه ۲-۱"],["مؤسسات مالی","Financial Institutions","کارفرمای احتمالی تحلیلگر"],["نمودار سودآوری","Track Record","سابقه سود قابل ارائه به‌عنوان رزومه"],["سابقه معاملات","Trading History","تاریخچه معاملات حساب"],["ریوارد","Reward","سود معامله نسبت به ریسک؛ بعداً توضیح داده می‌شود"],["امواج الیوت","Elliott Waves","از نظر مدرس منسوخ"],["هارمونیک تریدینگ","Harmonic Trading","از نظر مدرس منسوخ"],["اندیکاتور","Indicator","ابزار محاسباتی روی نمودار"],["اسیلاتور","Oscillator","نوعی اندیکاتور نوسانی"],["کندل‌استیک","Candlestick","الگوهای کتابی کندل؛ از نظر مدرس منسوخ"],["پرایس اکشن","Price Action","روش اصلی این دوره"],["اکانت اشتراکی","Paid Subscription","فروش دسترسی به تحلیل یا سیگنال"],["تبلیغات کارگزاری","Broker Advertising","درآمد از تبلیغ در سایت یا صفحه"],["آموزش","Teaching / Education","دسته سوم راه‌های درآمد"],["سیگنال‌دهی","Signal Providing","دادن نقطه ورود و خروج به دیگران"],["سیگنال معاملاتی","Trading Signal","پیشنهاد آماده خرید یا فروش"],["نقطه ورود / خروج","Entry / Exit","قیمت باز و بسته کردن معامله"],["روانشناسی معامله‌گری","Trading Psychology","حدود ۷۰ درصد کار در بازار"],["آزادی مالی","Financial Freedom","اولویت شخصی مدرس، همراه آزادی زمانی"],["سود","Profit","افزایش موجودی در اثر معامله","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["حساب‌ها","Accounts","حساب‌های واقعی و دموی واردشده","جلسه ۱۳","13-Softwares%28Part3%29-MT4%28Part2%29-Views%20and%20Insert.html#glossary","جلسه ۱۳ — نرم‌افزارها، قسمت ۳: متاتریدر ۴ (بخش ۲) – منوهای View و Insert"],["استخدام","Employment","جذب نیروی کار توسط بنگاه","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["سیگنال","Signal","پیشنهاد ورود به معامله از سوی دیگران","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"]],"k":{"راههایکسبدرامد":0,"makemoneysolutions":0,"بازارمالی":1,"financialmarket":1,"معاملهگری":2,"trading":2,"معاملهگر":3,"trader":3,"سودماهانه":4,"monthlyreturn":4,"حسابمتصلشده":5,"connectedaccount":5,"سرمایهگذار":6,"investor":6,"جذبسرمایه":7,"investorfunding":7,"بروکر/کارگزاری":8,"broker":8,"پلتفرم":9,"platform":9,"سودمرکب":10,"compounding":10,"سودساده(بدونسودمرکب)":11,"سودساده":11,"simple(non-compounded)return":11,"simplereturn":11,"اصلسرمایه":12,"principal/initialcapital":12,"سودبانکی":13,"bankinterest":13,"مدیریتاحساسات":14,"emotionmanagement":14,"سهمسودمعاملهگر":15,"profitshare":15,"حسابمدیریتشده":16,"pamm/mam/copytrading":16,"کارمزدعملکرد":17,"performancefee":17,"کمیسیون":18,"commission":18,"حجممعاملات":19,"tradingvolume":19,"معرفیکننده":20,"introducingbroker(ib)/affiliate":20,"introducingbroker/affiliate":20,"کمیسیونبرگشتی":21,"rebate":21,"لات":22,"lot":22,"تحلیلگری":23,"marketanalysis":23,"تحلیلگر":24,"analyst":24,"صرافی":25,"exchangeoffice":25,"مؤسساتمالی":26,"financialinstitutions":26,"نمودارسوداوری":27,"trackrecord":27,"سابقهمعاملات":28,"tradinghistory":28,"ریوارد":29,"reward":29,"امواجالیوت":30,"elliottwaves":30,"هارمونیکتریدینگ":31,"harmonictrading":31,"اندیکاتور":32,"indicator":32,"اسیلاتور":33,"oscillator":33,"کندلاستیک":34,"candlestick":34,"پرایساکشن":35,"priceaction":35,"اکانتاشتراکی":36,"paidsubscription":36,"تبلیغاتکارگزاری":37,"brokeradvertising":37,"اموزش":38,"teaching/education":38,"سیگنالدهی":39,"signalproviding":39,"سیگنالمعاملاتی":40,"tradingsignal":40,"نقطهورود/خروج":41,"entry/exit":41,"روانشناسیمعاملهگری":42,"tradingpsychology":42,"ازادیمالی":43,"financialfreedom":43,"بروکر":8,"کارگزاری":8,"بدونسودمرکب":11,"initialcapital":12,"pamm":-17,"mam":-17,"copytrading":16,"ib":-21,"introducingbroker":20,"teaching":38,"education":38,"نقطهورود":41,"entry":41,"exit":41,"profit":44,"accounts":45,"employment":46,"signal":47},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Introducing\\s+Broker\\s+\\(IB\\)\\s+\\/\\s+Affiliate|Introducing\\s+Broker\\s+\\/\\s+Affiliate|Simple\\s+\\(Non-compounded\\)\\s+Return|Principal\\s+\\/\\s+Initial\\s+Capital|PAMM\\s+\\/\\s+MAM\\s+\\/\\s+Copy\\s+Trading|سود[\\s\\u200c]*ساده[\\s\\u200c]*\\(بدون[\\s\\u200c]*سود[\\s\\u200c]*مر[کك]ب\\)|Financial\\s+Institutions|Make\\s+Money\\s+Solutions|Teaching\\s+\\/\\s+Education|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|Broker\\s+Advertising|Emotion\\s+Management|Introducing\\s+Broker|Trading\\s+Psychology|Connected\\s+Account|Financial\\s+Freedom|Paid\\s+Subscription|راه[\\s\\u200c]*ها[یيى][\\s\\u200c]*[کك]سب[\\s\\u200c]*درآمد|سهم[\\s\\u200c]*سود[\\s\\u200c]*معامله[\\s\\u200c]*گر|Financial\\s+Market|Harmonic\\s+Trading|Investor\\s+Funding|Signal\\s+Providing|برو[کك]ر[\\s\\u200c]*\\/[\\s\\u200c]*[کك]ارگزار[یيى]|تبل[یيى]غات[\\s\\u200c]*[کك]ارگزار[یيى]|نقطه[\\s\\u200c]*ورود[\\s\\u200c]*\\/[\\s\\u200c]*خروج|هارمون[یيى][کك][\\s\\u200c]*تر[یيى]د[یيى]نگ|Exchange\\s+Office|Initial\\s+Capital|Market\\s+Analysis|Performance\\s+Fee|Trading\\s+History|حساب[\\s\\u200c]*مد[یيى]ر[یيى]ت[\\s\\u200c]*شده|س[یيى]گنال[\\s\\u200c]*معاملات[یيى]|Monthly\\s+Return|Trading\\s+Signal|Trading\\s+Volume|مد[یيى]ر[یيى]ت[\\s\\u200c]*احساسات|نمودار[\\s\\u200c]*سودآور[یيى]|[کك]م[یيى]س[یيى]ون[\\s\\u200c]*برگشت[یيى]|Bank\\s+Interest|Elliott\\s+Waves|Simple\\s+Return|ا[کك]انت[\\s\\u200c]*اشترا[کك][یيى]|بدون[\\s\\u200c]*سود[\\s\\u200c]*مر[کك]ب|حساب[\\s\\u200c]*متصل[\\s\\u200c]*شده|سابقه[\\s\\u200c]*معاملات|[کك]ارمزد[\\s\\u200c]*عمل[کك]رد|Copy\\s+Trading|Entry\\s+\\/\\s+Exit|Price\\s+Action|Profit\\s+Share|Track\\s+Record|Candlestick|Compounding|امواج[\\s\\u200c]*ال[یيى]وت|حجم[\\s\\u200c]*معاملات|سرما[یيى]ه[\\s\\u200c]*گذار|مؤسسات[\\s\\u200c]*مال[یيى]|معرف[یيى][\\s\\u200c]*[کك]ننده|Commission|Employment|Oscillator|آزاد[یيى][\\s\\u200c]*مال[یيى]|اصل[\\s\\u200c]*سرما[یيى]ه|بازار[\\s\\u200c]*مال[یيى]|جذب[\\s\\u200c]*سرما[یيى]ه|سود[\\s\\u200c]*ماهانه|س[یيى]گنال[\\s\\u200c]*ده[یيى]|معامله[\\s\\u200c]*گر[یيى]|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|[کك]ندل[\\s\\u200c]*است[یيى][کك]|Education|Indicator|اند[یيى][کك]اتور|تحل[یيى]ل[\\s\\u200c]*گر[یيى]|سود[\\s\\u200c]*بان[کك][یيى]|معامله[\\s\\u200c]*گر|نقطه[\\s\\u200c]*ورود|Accounts|Investor|Platform|Teaching|اس[یيى]لاتور|سود[\\s\\u200c]*ساده|سود[\\s\\u200c]*مر[کك]ب|[کك]ارگزار[یيى]|Analyst|Trading|تحل[یيى]لگر|[کك]م[یيى]س[یيى]ون|Broker|Profit|Rebate|Reward|Signal|Trader|ر[یيى]وارد|پلتفرم|Entry|آموزش|برو[کك]ر|صراف[یيى]|Exit|PAMM|Lot|MAM|لات|IB)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -354,5 +371,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["اخبار اقتصادی","Economic News","انتشار نرخ‌ها و شاخص‌های اقتصادی در تقویم"],["پرایس اکشن","Price Action","تحلیل رفتار خالص قیمت و کندل‌ها"],["تحلیل فاندامنتال","Fundamental Analysis","تحلیل بر اساس داده‌های اقتصادی"],["فاندامنتالیست","Fundamentalist","معامله‌گری که بر اساس اخبار معامله می‌کند"],["ریسک‌پذیری","Risk-On","فضای تمایل بازار به دارایی‌های پرریسک"],["ریسک‌گریزی","Risk-Off","فرار بازار به سمت دارایی‌های امن"],["جنگ تجاری","Trade War","تقابل تعرفه‌ای کشورها، مثل آمریکا و چین"],["سیگنال معاملاتی","Trading Signal","پیشنهاد آماده خرید یا فروش"],["فارکس‌فکتوری","Forex Factory","مهم‌ترین سایت تقویم اخبار اقتصادی"],["اهمیت بالا","High Impact Expected","خبر قرمز با اثر شدید"],["اهمیت متوسط","Medium Impact Expected","خبر نارنجی، بیشتر ایجاد نوسان"],["اهمیت کم","Low Impact Expected","خبر زرد، اثر کم"],["غیراقتصادی","Non-Economic","رویدادهایی مثل تعطیلی بانک‌ها"],["راهنمای تقویم","Legend","توضیح نمادها و رنگ‌های تقویم"],["پیش‌بینی","Forecast","عدد مورد انتظار قبل از انتشار"],["ماه به ماه","Month over Month (m/m)","مقایسه با ماه قبل"],["فصل به فصل","Quarter over Quarter (q/q)","مقایسه با فصل قبل"],["سال به سال","Year over Year (y/y)","مقایسه با سال قبل"],["تولید ناخالص داخلی","Gross Domestic Product (GDP)","ارزش کل تولید داخل کشور؛ معیار رشد اقتصادی"],["GDP مقدماتی","Advance GDP","اولین برآورد؛ بیشترین اثر بر بازار"],["GDP اولیه (تجدیدنظرشده)","Prelim GDP","برآورد اصلاح‌شده، معمولاً با تغییر کم"],["GDP نهایی","Final GDP","قطعی‌ترین برآورد"],["رکود","Recession","دوره کاهش فعالیت اقتصادی"],["رونق","Boom","دوره رشد قوی اقتصادی"],["نرخ بهره فدرال","Federal Funds Rate","نرخ بهره سیاستی آمریکا"],["نرخ بهره بانک‌های مرکزی","Central Bank Rates","جدول نرخ بهره ارزهای اصلی در تقویم"],["فدرال رزرو","Federal Reserve (Fed)","بانک مرکزی آمریکا"],["سیاست پولی","Monetary Policy","تصمیم‌های بانک مرکزی درباره نرخ بهره و حجم پول"],["سیاست انبساطی","Expansionary Policy","کاهش نرخ بهره و تحریک اقتصاد"],["سیاست انقباضی","Contractionary Policy","افزایش نرخ بهره و مهار تورم"],["بیانیه FOMC","FOMC Statement","گزارش همراه اعلام نرخ بهره"],["کنفرانس خبری FOMC","FOMC Press Conference","سخنرانی و پرسش‌وپاسخ رئیس فدرال رزرو"],["پیش‌خور شدن خبر","Priced In","اعمال اثر خبر در قیمت قبل از انتشار"],["تحلیل انتظارات بازار","Market Expectations","پیش‌بینی رفتار آینده بانک مرکزی از روی داده‌ها و لحن"],["رانت اطلاعاتی","Insider Information","دسترسی غیرقانونی به اطلاعات؛ در بازار جهانی بی‌معنی"],["اسپایک","Spike","حرکت ناگهانی و شدید قیمت هنگام خبر"],["میانگین متحرک","Moving Average","میانگین قیمت؛ فاصله زیاد از آن نشانه کشیدگی"],["پین‌بار","Pin Bar","کندل با سایه بلند و بدنه کوچک"],["کندل سیگنال / کندل کلیدی","Signal Bar / Key Bar","کندل‌های تأیید ورود در پرایس‌اکشن"],["الگوی V","V Pattern","بازگشت سریع قیمت پس از حرکت شدید"],["ریوارد","Reward",["سود معامله بر حسب مضرب ریسک (","R",")"]],["تراز تجاری","Balance of Trade","تفاوت صادرات و واردات کالا"],["تعرفه","Tariff","مالیات بر کالای وارداتی"],["تراز حساب جاری","Current Account","سنجش کل جریان پول ورودی و خروجی کشور"],["جریان سرمایه","Capital Flow","حرکت سرمایه بین کشورها، مثلاً به دنبال نرخ بهره بالاتر"],["بیشترین قیمت","High","بالاترین قیمت دیده‌شده در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["کمترین قیمت","Low","پایین‌ترین قیمت دیده‌شده در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["پرایس‌اکشن‌کار","Price Action Trader","معامله‌گری که بر رفتار قیمت تکیه دارد","جلسه ۴۱","41-Fundamental%28Part6%29-Economic%20News%20%28Part2%29.html#glossary","جلسه ۴۱ — تحلیل فاندامنتال، قسمت ۶: اخبار اقتصادی (بخش ۲)"],["شاخص قیمت مصرف‌کننده","Consumer Price Index (CPI)","تغییر قیمت سبد خانوار","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["ضریب اطمینان مصرف‌کننده","Consumer Confidence Index (CCI)","رضایت و انتظار مصرف‌کننده از اقتصاد","جلسه ۴۱","41-Fundamental%28Part6%29-Economic%20News%20%28Part2%29.html#glossary","جلسه ۴۱ — تحلیل فاندامنتال، قسمت ۶: اخبار اقتصادی (بخش ۲)"],["نرخ بهره","Interest Rate","ابزار اصلی سیاست پولی","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["سیگنال","Signal","پیشنهاد ورود به معامله از سوی دیگران","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["بروکر","Broker","کارگزار واسط بین معامله‌گر و بازار","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["پنج‌دقیقه‌ای","5 Minutes (M5)","هر کندل پنج دقیقه","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["اهمیت خبر","Impact","قرمز، نارنجی، زرد، سفید","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"],["سطح","Level","قیمتی که بازار به آن واکنش نشان داده است","جلسه ۱۶","16-PriceAction%28Part2%29-Intro.html#glossary","جلسه ۱۶ — پرایس اکشن، قسمت ۲: مقدمه"],["تعطیلی بانکی","Bank Holiday","رویداد غیراقتصادی، فقط اطلاع‌رسانی","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"],["شاخص مدیران خرید شیکاگو","Chicago PMI",["","PMI"," منطقه شیکاگو"],"جلسه ۴۱","41-Fundamental%28Part6%29-Economic%20News%20%28Part2%29.html#glossary","جلسه ۴۱ — تحلیل فاندامنتال، قسمت ۶: اخبار اقتصادی (بخش ۲)"],["شاخص ISM","ISM","نظرسنجی از مدیران بخش صنعت","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["استخدام","Employment","جذب نیروی کار توسط بنگاه","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["میانگین درآمد ساعتی","Average Hourly Earnings","تغییر دستمزد ساعتی؛ معیار رفاه","جلسه ۴۱","41-Fundamental%28Part6%29-Economic%20News%20%28Part2%29.html#glossary","جلسه ۴۱ — تحلیل فاندامنتال، قسمت ۶: اخبار اقتصادی (بخش ۲)"],["نرخ بیکاری","Unemployment Rate","درصد نیروی کار بیکار","جلسه ۱۰","10-%20Definitions%28Part6%29%20-%20Technical%20and%20Fundamental.html#glossary","جلسه ۱۰ — تعاریف، قسمت ۶: انواع روش‌های تحلیل بازار"],["عدد سبز / عدد قرمز","Green / Red Number","بهتر / بدتر از پیش‌بینی","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"],["تورم","Inflation","افزایش عمومی سطح قیمت‌ها","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["ین ژاپن","Japanese Yen (JPY)","ارز ژاپن؛ موضوع مثال کاهش نرخ بهره","جلسه ۳","3-Fundamental%28Part2%29-Actors.html#glossary","جلسه ۳ — تحلیل فاندامنتال، قسمت ۲: بازیگران بازار"],["اونس جهانی طلا","XAUUSD","قیمت هر اونس طلا به دلار","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["نقطه ورود","Entry","قیمت باز کردن معامله","جلسه ۲۴","24-PriceAction%28Part10%29-%20Classic%20Patterns%28Part%203%29.html#glossary","جلسه ۲۴ — پرایس اکشن، قسمت ۱۰: الگوهای کلاسیک (بخش ۳) — شکست و برگشت روند اصلی"],["حد محافظ پرایس اکشنی","Price Action Stop","حد محافظ بر اساس ساختار کندل‌ها","جلسه ۴۲","42-Money%20Management%28Part3%29-%20Protective%20stops%20%28Part1%29.html#glossary","جلسه ۴۲ — مدیریت سرمایه، قسمت ۳: حد محافظ (بخش ۱)"],["بالانس","Balance","از اصطلاحات پایه حساب معاملاتی","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"]],"k":{"اخباراقتصادی":0,"economicnews":0,"پرایساکشن":1,"priceaction":1,"تحلیلفاندامنتال":2,"fundamentalanalysis":2,"فاندامنتالیست":3,"fundamentalist":3,"ریسکپذیری":4,"risk-on":4,"ریسکگریزی":5,"risk-off":5,"جنگتجاری":6,"tradewar":6,"سیگنالمعاملاتی":7,"tradingsignal":7,"فارکسفکتوری":8,"forexfactory":8,"اهمیتبالا":9,"highimpactexpected":9,"اهمیتمتوسط":10,"mediumimpactexpected":10,"اهمیتکم":11,"lowimpactexpected":11,"غیراقتصادی":12,"non-economic":12,"راهنمایتقویم":13,"legend":13,"پیشبینی":14,"forecast":14,"ماهبهماه":15,"monthovermonth(m/m)":15,"monthovermonth":15,"فصلبهفصل":16,"quarteroverquarter(q/q)":16,"quarteroverquarter":16,"سالبهسال":17,"yearoveryear(y/y)":17,"yearoveryear":17,"تولیدناخالصداخلی":18,"grossdomesticproduct(gdp)":18,"grossdomesticproduct":18,"gdpمقدماتی":19,"advancegdp":19,"gdpاولیه(تجدیدنظرشده)":20,"gdpاولیه":20,"prelimgdp":20,"gdpنهایی":21,"finalgdp":21,"رکود":22,"recession":22,"رونق":23,"boom":23,"نرخبهرهفدرال":24,"federalfundsrate":24,"نرخبهرهبانکهایمرکزی":25,"centralbankrates":25,"فدرالرزرو":26,"federalreserve(fed)":26,"federalreserve":26,"سیاستپولی":27,"monetarypolicy":27,"سیاستانبساطی":28,"expansionarypolicy":28,"سیاستانقباضی":29,"contractionarypolicy":29,"بیانیهfomc":30,"fomcstatement":30,"کنفرانسخبریfomc":31,"fomcpressconference":31,"پیشخورشدنخبر":32,"pricedin":32,"تحلیلانتظاراتبازار":33,"marketexpectations":33,"رانتاطلاعاتی":34,"insiderinformation":34,"اسپایک":35,"spike":35,"میانگینمتحرک":36,"movingaverage":36,"پینبار":37,"pinbar":37,"کندلسیگنال/کندلکلیدی":38,"signalbar/keybar":38,"الگویv":39,"vpattern":39,"ریوارد":40,"reward":40,"ترازتجاری":41,"balanceoftrade":41,"تعرفه":42,"tariff":42,"ترازحسابجاری":43,"currentaccount":43,"جریانسرمایه":44,"capitalflow":44,"m/m":15,"q/q":16,"y/y":17,"gdp":-19,"تجدیدنظرشده":20,"fed":26,"کندلسیگنال":38,"کندلکلیدی":38,"signalbar":38,"keybar":38,"high":45,"low":46,"priceactiontrader":47,"cpi":-49,"cci":-50,"interestrate":50,"signal":51,"broker":52,"m5":-54,"impact":54,"level":55,"bankholiday":56,"chicagopmi":57,"ism":-59,"employment":59,"averagehourlyearnings":60,"unemploymentrate":61,"rednumber":62,"inflation":63,"jpy":-65,"xauusd":-66,"entry":66,"priceactionstop":67,"balance":68},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Gross\\s+Domestic\\s+Product\\s+\\(GDP\\)|Quarter\\s+over\\s+Quarter\\s+\\(q\\/q\\)|[کك]ندل[\\s\\u200c]*س[یيى]گنال[\\s\\u200c]*\\/[\\s\\u200c]*[کك]ندل[\\s\\u200c]*[کك]ل[یيى]د[یيى]|Average\\s+Hourly\\s+Earnings|GDP[\\s\\u200c]*اول[یيى]ه[\\s\\u200c]*\\(تجد[یيى]دنظرشده\\)|نرخ[\\s\\u200c]*بهره[\\s\\u200c]*بان[کك][\\s\\u200c]*ها[یيى][\\s\\u200c]*مر[کك]ز[یيى]|Gross\\s+Domestic\\s+Product|Medium\\s+Impact\\s+Expected|Month\\s+over\\s+Month\\s+\\(m\\/m\\)|Contractionary\\s+Policy|FOMC\\s+Press\\s+Conference|Federal\\s+Reserve\\s+\\(Fed\\)|Fundamental\\s+Analysis|High\\s+Impact\\s+Expected|Quarter\\s+over\\s+Quarter|Signal\\s+Bar\\s+\\/\\s+Key\\s+Bar|Year\\s+over\\s+Year\\s+\\(y\\/y\\)|تحل[یيى]ل[\\s\\u200c]*انتظارات[\\s\\u200c]*بازار|Expansionary\\s+Policy|Insider\\s+Information|Low\\s+Impact\\s+Expected|Market\\s+Expectations|Price\\s+Action\\s+Trader|Central\\s+Bank\\s+Rates|Federal\\s+Funds\\s+Rate|تول[یيى]د[\\s\\u200c]*ناخالص[\\s\\u200c]*داخل[یيى]|Price\\s+Action\\s+Stop|Unemployment\\s+Rate|[کك]نفرانس[\\s\\u200c]*خبر[یيى][\\s\\u200c]*FOMC|Balance\\s+of\\s+Trade|Month\\s+over\\s+Month|تحل[یيى]ل[\\s\\u200c]*فاندامنتال|Current\\s+Account|Federal\\s+Reserve|Monetary\\s+Policy|س[یيى]گنال[\\s\\u200c]*معاملات[یيى]|پ[یيى]ش[\\s\\u200c]*خور[\\s\\u200c]*شدن[\\s\\u200c]*خبر|FOMC\\s+Statement|Fundamentalist|Moving\\s+Average|Trading\\s+Signal|Year\\s+over\\s+Year|تراز[\\s\\u200c]*حساب[\\s\\u200c]*جار[یيى]|نرخ[\\s\\u200c]*بهره[\\s\\u200c]*فدرال|Economic\\s+News|Forex\\s+Factory|Interest\\s+Rate|اخبار[\\s\\u200c]*اقتصاد[یيى]|رانت[\\s\\u200c]*اطلاعات[یيى]|راهنما[یيى][\\s\\u200c]*تقو[یيى]م|س[یيى]است[\\s\\u200c]*انبساط[یيى]|س[یيى]است[\\s\\u200c]*انقباض[یيى]|فاندامنتال[یيى]ست|م[یيى]انگ[یيى]ن[\\s\\u200c]*متحر[کك]|Bank\\s+Holiday|Capital\\s+Flow|Non-Economic|Price\\s+Action|جر[یيى]ان[\\s\\u200c]*سرما[یيى]ه|فار[کك]س[\\s\\u200c]*ف[کك]تور[یيى]|Advance\\s+GDP|Chicago\\s+PMI|GDP[\\s\\u200c]*مقدمات[یيى]|اهم[یيى]ت[\\s\\u200c]*متوسط|ب[یيى]ان[یيى]ه[\\s\\u200c]*FOMC|تجد[یيى]دنظرشده|[کك]ندل[\\s\\u200c]*س[یيى]گنال|Employment|Prelim\\s+GDP|Red\\s+Number|Signal\\s+Bar|اهم[یيى]ت[\\s\\u200c]*بالا|تراز[\\s\\u200c]*تجار[یيى]|ر[یيى]س[کك][\\s\\u200c]*پذ[یيى]ر[یيى]|ر[یيى]س[کك][\\s\\u200c]*گر[یيى]ز[یيى]|سال[\\s\\u200c]*به[\\s\\u200c]*سال|س[یيى]است[\\s\\u200c]*پول[یيى]|غ[یيى]راقتصاد[یيى]|فدرال[\\s\\u200c]*رزرو|فصل[\\s\\u200c]*به[\\s\\u200c]*فصل|ماه[\\s\\u200c]*به[\\s\\u200c]*ماه|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|[کك]ندل[\\s\\u200c]*[کك]ل[یيى]د[یيى]|Final\\s+GDP|GDP[\\s\\u200c]*اول[یيى]ه|GDP[\\s\\u200c]*نها[یيى][یيى]|Inflation|Priced\\s+In|Recession|Trade\\s+War|V\\s+Pattern|جنگ[\\s\\u200c]*تجار[یيى]|Forecast|Risk-Off|اهم[یيى]ت[\\s\\u200c]*[کك]م|پ[یيى]ش[\\s\\u200c]*ب[یيى]ن[یيى]|Balance|Key\\s+Bar|Pin\\s+Bar|Risk-On|الگو[یيى][\\s\\u200c]*V|پ[یيى]ن[\\s\\u200c]*بار|Broker|Impact|Legend|Reward|Signal|Tariff|XAUUSD|اسپا[یيى][کك]|ر[یيى]وارد|Entry|Level|Spike|تعرفه|Boom|High|رونق|ر[کك]ود|CCI|CPI|Fed|GDP|ISM|JPY|Low|m\\/m|q\\/q|y\\/y|M[5۵٥])([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

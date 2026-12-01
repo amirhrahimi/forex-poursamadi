@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -351,5 +368,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["تحلیل زمانی","Time Analysis","پیش‌بینی زمان حرکت‌های مهم قیمت"],["تحلیل زمانی واقعی","Real Time Analysis","تحلیل زمانی بر اساس ساعت اخبار و سشن‌ها"],["ایچیموکو","Ichimoku","ابزاری که در جلسه قبل برای تحلیل زمانی به کار رفت"],["فیبوناچی","Fibonacci","ابزار نسبت‌محور؛ نسخه زمانی آن در جلسه قبل آمد"],["تحلیل فاندامنتال","Fundamental Analysis","تحلیل بر اساس اخبار و داده‌های اقتصادی"],["سشن معاملاتی","Trading Session","بازه کاری یک مرکز مالی بزرگ"],["فارکس‌فکتوری","Forex Factory","سایت تقویم اقتصادی و اخبار فارکس"],["تقویم اقتصادی","Economic Calendar","فهرست زمان‌بندی انتشار اخبار اقتصادی"],["ساعت بروکر","Broker Time","ساعت سرور بروکر که روی چارت نمایش داده می‌شود"],["منطقه زمانی","Time Zone",["اختلاف ساعت نسبت به ","GMT",""]],["اهمیت خبر","Impact","میزان اثر احتمالی خبر؛ قرمز یعنی زیاد"],["اهمیت بالا","High Impact Expected","اخبار قرمز تقویم؛ تنها اخبار مهم این روش"],["نوع رویداد","Event Types","دسته‌بندی خبر: تورم، اشتغال، رشد و …"],["بک‌تست","Backtest","آزمودن روش روی داده‌های گذشته بازار"],["شاخص مدیران خرید","Purchasing Managers' Index (PMI)","نظرسنجی از مدیران خرید درباره وضعیت کسب‌وکار"],["PMI مقدماتی تولید","Flash Manufacturing PMI",["برآورد اولیه ","PMI"," بخش تولید"]],["PMI مقدماتی خدمات","Flash Services PMI",["برآورد اولیه ","PMI"," بخش خدمات"]],["مقدار واقعی","Actual","عدد منتشرشده خبر"],["پیش‌بینی","Forecast","عدد مورد انتظار پیش از انتشار"],["مقدار قبلی","Previous","عدد دوره قبل"],["پیپ","Pip","واحد کوچک تغییر قیمت در جفت‌ارزها"],["طلا","Gold (XAUUSD)","نماد اونس طلا در برابر دلار"],["خط روند","Trend Line","خطی که کف‌ها یا سقف‌های روند را به هم وصل می‌کند"],["شکست","Breakout","عبور قاطع قیمت از سطح یا خط"],["پولبک","Pullback","برگشت قیمت به سطح شکسته‌شده؛ نقطه ورود"],["حد ضرر","Stop Loss","سفارش بستن معامله در زیان مشخص"],["حد سود","Take Profit","سفارش بستن معامله در سود مشخص"],["نقطه ورود","Entry Point","قیمتی که معامله در آن باز می‌شود"],["حوزه یورو","Eurozone","کشورهای استفاده‌کننده از یورو"],["شاخص داوجونز","Dow Jones",["شاخص ۳۰ شرکت بزرگ آمریکا (","US30",")"]],["جنگ تجاری","Trade War","تنش تعرفه‌ای آمریکا و چین"],["محدوده معاملاتی","Trading Range","حرکت خنثی قیمت بین یک سقف و یک کف"],["چرخه اقتصادی","Economic Cycle","گردش پول و اثر متقابل بخش‌های اقتصاد"],["پین‌بار","Pin Bar","کندل با سایه بلند که برگشت را نشان می‌دهد"],["پرایس اکشن","Price Action","تحلیل بر اساس رفتار خود قیمت"],["روانشناسی معامله‌گری","Trading Psychology","کنترل احساسات و رفتار در معامله"],["نماد","Symbol",["ابزار قابل معامله مثل ","EURUSD"," یا ","US30",""]],["سشن توکیو","Tokyo Session","نماینده بازارهای آسیا"],["سشن لندن","London Session",["نماینده بازارهای اروپا؛ ","10:00"," بروکر"]],["سشن نیویورک","New York Session",["بازار آمریکا؛ ","16:30"," بروکر"]],["سشن آسیا","Asian Session","سشنی که مدرس توصیه به کنار گذاشتنش می‌کند"],["ساعت ۲۴ساعته بازار","Market24hClock","سایت نمایش ساعت کار بازارهای جهانی"],["سیگنال بار","Signal Bar","کندلی که تریگر ورود را می‌دهد"],["کف","Low","پایین‌ترین نقطه یک حرکت"],["سایه","Shadow","بخش باریک کندل بیرون از بدنه"],["پوینت","Point","واحد تغییر قیمت در شاخص‌ها"],["ساعت تابستانی","Daylight Saving Time (DST)","جابه‌جایی فصلی ساعت؛ اختلاف ساعت‌ها را تغییر می‌دهد"],["فاندامنتال","Fundamental","عوامل اقتصادی و خبری مؤثر بر قیمت","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["تحلیل قیمت","Price Analysis","پیش‌بینی حرکت بعدی قیمت","جلسه ۱۶","16-PriceAction%28Part2%29-Intro.html#glossary","جلسه ۱۶ — پرایس اکشن، قسمت ۲: مقدمه"],["تورم","Inflation","افزایش عمومی سطح قیمت‌ها","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["استخدام","Employment","جذب نیروی کار توسط بنگاه","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["بانک مرکزی","Central Bank","نهاد تعیین‌کننده سیاست پولی","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["اوراق قرضه","Bonds","اوراق بدهی دولت‌ها و شرکت‌ها","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"],["بخش مسکن","Housing","بازار ساخت و خرید خانه","جلسه ۴۱","41-Fundamental%28Part6%29-Economic%20News%20%28Part2%29.html#glossary","جلسه ۴۱ — تحلیل فاندامنتال، قسمت ۶: اخبار اقتصادی (بخش ۲)"],["سخنرانی‌ها","Speeches","اظهارات مقامات بانک مرکزی که بازار را جابه‌جا می‌کند","جلسه ۳","3-Fundamental%28Part2%29-Actors.html#glossary","جلسه ۳ — تحلیل فاندامنتال، قسمت ۲: بازیگران بازار"],["ارزها","Currencies","جفت‌ارزهای فارکس","جلسه ۵۲","52-%20How%20To%20Trade%28Part3%29-MultiTimeFrame.html#glossary","جلسه ۵۲ — چگونه معامله کنیم، قسمت ۳: معامله چندتایم‌فریمی"],["پنج‌دقیقه‌ای","5 Minutes (M5)","هر کندل پنج دقیقه","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["شاخص داوجونز","US30 (Dow Jones)","شاخص سهام آمریکا؛ نماد مثال‌های جلسه","جلسه ۵۲","52-%20How%20To%20Trade%28Part3%29-MultiTimeFrame.html#glossary","جلسه ۵۲ — چگونه معامله کنیم، قسمت ۳: معامله چندتایم‌فریمی"],["سی‌اف‌دی","CFD (Contract for Difference)","قرارداد مابه‌التفاوت روی دارایی","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["بازار","Market","موضوع ویدیو ۲","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["قیمت باز شدن","Open","اولین قیمت معامله در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["چارت","Chart","نمودار قیمت","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["پانزده‌دقیقه‌ای","15 Minutes (M15)","هر کندل پانزده دقیقه","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["روند","Trend","حرکت جهت‌دار قیمت با آغاز، کانال و پایان","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["خرید","Buy","معامله با انتظار بالا رفتن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["گن","Gann","روش تحلیل زمانی–قیمتی گن","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"]],"k":{"تحلیلزمانی":0,"timeanalysis":0,"تحلیلزمانیواقعی":1,"realtimeanalysis":1,"ایچیموکو":2,"ichimoku":2,"فیبوناچی":3,"fibonacci":3,"تحلیلفاندامنتال":4,"fundamentalanalysis":4,"سشنمعاملاتی":5,"tradingsession":5,"فارکسفکتوری":6,"forexfactory":6,"تقویماقتصادی":7,"economiccalendar":7,"ساعتبروکر":8,"brokertime":8,"منطقهزمانی":9,"timezone":9,"اهمیتخبر":10,"impact":10,"اهمیتبالا":11,"highimpactexpected":11,"نوعرویداد":12,"eventtypes":12,"بکتست":13,"backtest":13,"شاخصمدیرانخرید":14,"purchasingmanagers'index(pmi)":14,"purchasingmanagers'index":14,"pmiمقدماتیتولید":15,"flashmanufacturingpmi":15,"pmiمقدماتیخدمات":16,"flashservicespmi":16,"مقدارواقعی":17,"actual":17,"پیشبینی":18,"forecast":18,"مقدارقبلی":19,"previous":19,"پیپ":20,"pip":20,"طلا":21,"gold(xauusd)":21,"gold":21,"خطروند":22,"trendline":22,"شکست":23,"breakout":23,"پولبک":24,"pullback":24,"حدضرر":25,"stoploss":25,"حدسود":26,"takeprofit":26,"نقطهورود":27,"entrypoint":27,"حوزهیورو":28,"eurozone":28,"شاخصداوجونز":29,"dowjones":29,"جنگتجاری":30,"tradewar":30,"محدودهمعاملاتی":31,"tradingrange":31,"چرخهاقتصادی":32,"economiccycle":32,"پینبار":33,"pinbar":33,"پرایساکشن":34,"priceaction":34,"روانشناسیمعاملهگری":35,"tradingpsychology":35,"نماد":36,"symbol":36,"سشنتوکیو":37,"tokyosession":37,"سشنلندن":38,"londonsession":38,"سشننیویورک":39,"newyorksession":39,"سشناسیا":40,"asiansession":40,"ساعت24ساعتهبازار":41,"market24hclock":41,"سیگنالبار":42,"signalbar":42,"کف":43,"low":43,"سایه":44,"shadow":44,"پوینت":45,"point":45,"ساعتتابستانی":46,"daylightsavingtime(dst)":46,"daylightsavingtime":46,"pmi":-15,"xauusd":-22,"dst":-47,"fundamental":47,"priceanalysis":48,"inflation":49,"employment":50,"centralbank":51,"bonds":52,"housing":53,"speeches":54,"currencies":55,"m5":-57,"us30":-58,"cfd":-59,"market":59,"open":60,"chart":61,"m15":-63,"trend":63,"buy":64,"gann":65},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Purchasing\\s+Managers'\\s+Index\\s+\\(PMI\\)|Daylight\\s+Saving\\s+Time\\s+\\(DST\\)|Purchasing\\s+Managers'\\s+Index|Flash\\s+Manufacturing\\s+PMI|Daylight\\s+Saving\\s+Time|Fundamental\\s+Analysis|High\\s+Impact\\s+Expected|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|Flash\\s+Services\\s+PMI|Real\\s+Time\\s+Analysis|Trading\\s+Psychology|ساعت[\\s\\u200c]*[2۲٢][4۴٤]ساعته[\\s\\u200c]*بازار|Economic\\s+Calendar|PMI[\\s\\u200c]*مقدمات[یيى][\\s\\u200c]*تول[یيى]د|PMI[\\s\\u200c]*مقدمات[یيى][\\s\\u200c]*خدمات|تحل[یيى]ل[\\s\\u200c]*زمان[یيى][\\s\\u200c]*واقع[یيى]|New\\s+York\\s+Session|تحل[یيى]ل[\\s\\u200c]*فاندامنتال|شاخص[\\s\\u200c]*مد[یيى]ران[\\s\\u200c]*خر[یيى]د|Trading\\s+Session|محدوده[\\s\\u200c]*معاملات[یيى]|Economic\\s+Cycle|London\\s+Session|Market[2۲٢][4۴٤]hClock|Price\\s+Analysis|Asian\\s+Session|Forex\\s+Factory|Gold\\s+\\(XAUUSD\\)|Time\\s+Analysis|Tokyo\\s+Session|Trading\\s+Range|تقو[یيى]م[\\s\\u200c]*اقتصاد[یيى]|ساعت[\\s\\u200c]*تابستان[یيى]|Central\\s+Bank|Price\\s+Action|سشن[\\s\\u200c]*معاملات[یيى]|شاخص[\\s\\u200c]*داوجونز|فار[کك]س[\\s\\u200c]*ف[کك]تور[یيى]|چرخه[\\s\\u200c]*اقتصاد[یيى]|Broker\\s+Time|Entry\\s+Point|Event\\s+Types|Fundamental|Take\\s+Profit|تحل[یيى]ل[\\s\\u200c]*زمان[یيى]|سشن[\\s\\u200c]*ن[یيى]و[یيى]ور[کك]|مقدار[\\s\\u200c]*واقع[یيى]|منطقه[\\s\\u200c]*زمان[یيى]|Currencies|Employment|Signal\\s+Bar|Trend\\s+Line|اهم[یيى]ت[\\s\\u200c]*بالا|ساعت[\\s\\u200c]*برو[کك]ر|س[یيى]گنال[\\s\\u200c]*بار|مقدار[\\s\\u200c]*قبل[یيى]|نوع[\\s\\u200c]*رو[یيى]داد|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|Dow\\s+Jones|Fibonacci|Inflation|Stop\\s+Loss|Time\\s+Zone|Trade\\s+War|اهم[یيى]ت[\\s\\u200c]*خبر|جنگ[\\s\\u200c]*تجار[یيى]|حوزه[\\s\\u200c]*[یيى]ورو|سشن[\\s\\u200c]*تو[کك][یيى]و|نقطه[\\s\\u200c]*ورود|Backtest|Breakout|Eurozone|Forecast|Ichimoku|Previous|Pullback|Speeches|ا[یيى]چ[یيى]مو[کك]و|سشن[\\s\\u200c]*آس[یيى]ا|سشن[\\s\\u200c]*لندن|ف[یيى]بوناچ[یيى]|پ[یيى]ش[\\s\\u200c]*ب[یيى]ن[یيى]|Housing|Pin\\s+Bar|خط[\\s\\u200c]*روند|پ[یيى]ن[\\s\\u200c]*بار|Actual|Impact|Market|Shadow|Symbol|XAUUSD|ب[کك][\\s\\u200c]*تست|حد[\\s\\u200c]*سود|حد[\\s\\u200c]*ضرر|Bonds|Chart|Point|Trend|پولب[کك]|پو[یيى]نت|Gann|Gold|Open|US[3۳٣][0۰٠]|سا[یيى]ه|ش[کك]ست|نماد|Buy|CFD|DST|Low|M[1۱١][5۵٥]|PMI|Pip|طلا|پ[یيى]پ|M[5۵٥]|[کك]ف)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

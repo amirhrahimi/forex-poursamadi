@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -376,5 +393,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["اخبار اقتصادی","Economic News","داده‌های اقتصادی منتشرشده در تقویم"],["تغییر اشتغال بخش غیرکشاورزی","Non-Farm Payrolls (NFP)","تغییر خالص شاغلان در یک ماه"],["اهمیت بالا","High Impact Expected","خبر با بیشترین اثر بر بازار"],["اهمیت متوسط","Medium Impact Expected","خبر با اثر متوسط"],["مقدار واقعی","Actual","عدد منتشرشده خبر"],["پیش‌بینی","Forecast","عدد مورد انتظار بازار"],["مقدار قبلی","Previous","عدد دوره قبل (گاهی بازبینی‌شده)"],["تورم","Inflation","افزایش عمومی سطح قیمت‌ها"],["رکود","Recession","افت فعالیت اقتصادی"],["چرخه اقتصادی","Economic Cycle","جریان پول بین خانوار، بنگاه، دولت و بانک"],["پرایس‌اکشن‌کار","Price Action Trader","معامله‌گری که بر رفتار قیمت تکیه دارد"],["نرخ بیکاری","Unemployment Rate","درصد نیروی کار بیکار"],["مدعیان بیکاری","Unemployment Claims","تعداد درخواست‌های ثبت‌شده بیکاری"],["کمبود نیروی کار","Labor Shortage","بیکاری بیش از حد پایین و نبود نیروی مناسب"],["میانگین درآمد ساعتی","Average Hourly Earnings","تغییر دستمزد ساعتی؛ معیار رفاه"],["حداقل دستمزد ایالتی","State Minimum Wages","کمترین دستمزد قانونی هر ایالت"],["ضریب اطمینان مصرف‌کننده","Consumer Confidence Index (CCI)","رضایت و انتظار مصرف‌کننده از اقتصاد"],["احساسات مصرف‌کننده","Consumer Sentiment",["شاخص مشابه ","CCI"," با اهمیت کمتر"]],["فدرال رزرو","Federal Reserve (Fed)","بانک مرکزی آمریکا"],["نرخ بهره","Interest Rate","هزینه پول؛ ابزار کنترل تورم"],["بازار سرمایه","Capital Market","بازار سهام و اوراق"],["شاخص قیمت مصرف‌کننده","Consumer Price Index (CPI)","تورم سبد حدود ۲۰۰ کالای مصرفی"],["CPI هسته","Core CPI",["","CPI"," بدون انرژی و خوراک"]],["قدرت خرید","Purchasing Power","توان خرید مردم با درآمدشان"],["خرده‌فروشی","Retail Sales","فروش کالا به مصرف‌کننده نهایی"],["خرده‌فروشی هسته","Core Retail Sales","خرده‌فروشی بدون اقلام پرنوسان"],["تولید ناخالص داخلی","Gross Domestic Product (GDP)","ارزش کل تولید یک کشور"],["تعادل","Equilibrium","حرکت متعادل اقتصاد، نه افراطی"],["شاخص مدیران خرید","Purchasing Managers' Index (PMI)","نظرسنجی از مدیران؛ مرز ۵۰"],["شاخص صنعتی مدیران ISM","ISM Manufacturing PMI",["","PMI"," بخش تولیدی آمریکا"]],["شاخص ISM غیرتولیدی","ISM Non-Manufacturing PMI",["","PMI"," بخش خدمات"]],["شاخص مدیران خرید شیکاگو","Chicago PMI",["","PMI"," منطقه شیکاگو"]],["شاخص قیمت تولیدکننده","Producer Price Index (PPI)","تغییر هزینه‌های تولید"],["PPI هسته","Core PPI",["","PPI"," با اثر کمتر در تقویم"]],["سفارش کالاهای بادوام","Durable Goods Orders","سفارش کالاهای با عمر بیش از ۳ سال"],["سفارش کالاهای بادوام هسته","Core Durable Goods Orders","بدون سفارش‌های بزرگ مثل هواپیما"],["کالای بادوام","Durable Goods","مثل یخچال، تلویزیون، لباسشویی"],["اعتبار","Credit","امکان خرید قسطی و وام"],["پروانه ساخت خانه‌های نوساز","Building Permits","مجوزهای ساخت صادرشده؛ شاخص پیشرو"],["بخش مسکن","Housing","بازار ساخت و خرید خانه"],["اسپایک","Spike","حرکت تند و ناگهانی قیمت پس از خبر"],["حد ضرر","Stop Loss","نقطه خروج با ضرر"],["شاخص ISM","ISM","نظرسنجی از مدیران بخش صنعت","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["فارکس‌فکتوری","Forex Factory","سایت اخبار و تقویم اقتصادی فارکس","جلسه ۸","8-Fundamental%28Part3%29-Brokers%20and%20Banks.html#glossary","جلسه ۸ — تحلیل فاندامنتال، قسمت ۳: کارگزاری‌ها و بانک‌های مرکزی"],["استخدام","Employment","جذب نیروی کار توسط بنگاه","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["ماه به ماه","Month over Month (m/m)","مقایسه با ماه قبل","جلسه ۳۱","31-Fundamental%28Part5%29-Economic%20News%20%28Part1%29.html#glossary","جلسه ۳۱ — تحلیل فاندامنتال، قسمت ۵: اخبار اقتصادی (بخش ۱)"],["نیروی کار","Labor","افراد آماده به کار","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["آموزش","Teaching / Education","دسته سوم راه‌های درآمد","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["عرضه","Supply","فشار فروش در بازار","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["بیشترین قیمت","High","بالاترین قیمت دیده‌شده در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["اهمیت خبر","Impact","قرمز، نارنجی، زرد، سفید","جلسه ۹","9-Softwares%28Part1%29-Sites.html#glossary","جلسه ۹ — نرم‌افزارها، قسمت ۱: سایت‌های کاربردی معامله‌گر"],["پرایس اکشن","Price Action","تحلیل رفتار قیمت برای شناخت رفتار معامله‌گران","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"]],"k":{"اخباراقتصادی":0,"economicnews":0,"تغییراشتغالبخشغیرکشاورزی":1,"non-farmpayrolls(nfp)":1,"non-farmpayrolls":1,"اهمیتبالا":2,"highimpactexpected":2,"اهمیتمتوسط":3,"mediumimpactexpected":3,"مقدارواقعی":4,"actual":4,"پیشبینی":5,"forecast":5,"مقدارقبلی":6,"previous":6,"تورم":7,"inflation":7,"رکود":8,"recession":8,"چرخهاقتصادی":9,"economiccycle":9,"پرایساکشنکار":10,"priceactiontrader":10,"نرخبیکاری":11,"unemploymentrate":11,"مدعیانبیکاری":12,"unemploymentclaims":12,"کمبودنیرویکار":13,"laborshortage":13,"میانگیندرامدساعتی":14,"averagehourlyearnings":14,"حداقلدستمزدایالتی":15,"stateminimumwages":15,"ضریباطمینانمصرفکننده":16,"consumerconfidenceindex(cci)":16,"consumerconfidenceindex":16,"احساساتمصرفکننده":17,"consumersentiment":17,"فدرالرزرو":18,"federalreserve(fed)":18,"federalreserve":18,"نرخبهره":19,"interestrate":19,"بازارسرمایه":20,"capitalmarket":20,"شاخصقیمتمصرفکننده":21,"consumerpriceindex(cpi)":21,"consumerpriceindex":21,"cpiهسته":22,"corecpi":22,"قدرتخرید":23,"purchasingpower":23,"خردهفروشی":24,"retailsales":24,"خردهفروشیهسته":25,"coreretailsales":25,"تولیدناخالصداخلی":26,"grossdomesticproduct(gdp)":26,"grossdomesticproduct":26,"تعادل":27,"equilibrium":27,"شاخصمدیرانخرید":28,"purchasingmanagers'index(pmi)":28,"purchasingmanagers'index":28,"شاخصصنعتیمدیرانism":29,"ismmanufacturingpmi":29,"شاخصismغیرتولیدی":30,"ismnon-manufacturingpmi":30,"شاخصمدیرانخریدشیکاگو":31,"chicagopmi":31,"شاخصقیمتتولیدکننده":32,"producerpriceindex(ppi)":32,"producerpriceindex":32,"ppiهسته":33,"coreppi":33,"سفارشکالاهایبادوام":34,"durablegoodsorders":34,"سفارشکالاهایبادوامهسته":35,"coredurablegoodsorders":35,"کالایبادوام":36,"durablegoods":36,"اعتبار":37,"credit":37,"پروانهساختخانههاینوساز":38,"buildingpermits":38,"بخشمسکن":39,"housing":39,"اسپایک":40,"spike":40,"حدضرر":41,"stoploss":41,"nfp":-2,"cci":-17,"fed":18,"cpi":-22,"gdp":-27,"pmi":-29,"ppi":-33,"ism":-43,"forexfactory":43,"employment":44,"m/m":45,"labor":46,"education":47,"supply":48,"high":49,"impact":50,"priceaction":51},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Purchasing\\s+Managers'\\s+Index\\s+\\(PMI\\)|Consumer\\s+Confidence\\s+Index\\s+\\(CCI\\)|Gross\\s+Domestic\\s+Product\\s+\\(GDP\\)|تغ[یيى][یيى]ر[\\s\\u200c]*اشتغال[\\s\\u200c]*بخش[\\s\\u200c]*غ[یيى]ر[کك]شاورز[یيى]|Consumer\\s+Price\\s+Index\\s+\\(CPI\\)|Producer\\s+Price\\s+Index\\s+\\(PPI\\)|Purchasing\\s+Managers'\\s+Index|پروانه[\\s\\u200c]*ساخت[\\s\\u200c]*خانه[\\s\\u200c]*ها[یيى][\\s\\u200c]*نوساز|Consumer\\s+Confidence\\s+Index|Core\\s+Durable\\s+Goods\\s+Orders|ISM\\s+Non-Manufacturing\\s+PMI|سفارش[\\s\\u200c]*[کك]الاها[یيى][\\s\\u200c]*بادوام[\\s\\u200c]*هسته|Average\\s+Hourly\\s+Earnings|Non-Farm\\s+Payrolls\\s+\\(NFP\\)|شاخص[\\s\\u200c]*مد[یيى]ران[\\s\\u200c]*خر[یيى]د[\\s\\u200c]*ش[یيى][کك]اگو|ضر[یيى]ب[\\s\\u200c]*اطم[یيى]نان[\\s\\u200c]*مصرف[\\s\\u200c]*[کك]ننده|Gross\\s+Domestic\\s+Product|Medium\\s+Impact\\s+Expected|Federal\\s+Reserve\\s+\\(Fed\\)|ISM\\s+Manufacturing\\s+PMI|شاخص[\\s\\u200c]*صنعت[یيى][\\s\\u200c]*مد[یيى]ران[\\s\\u200c]*ISM|Consumer\\s+Price\\s+Index|Durable\\s+Goods\\s+Orders|High\\s+Impact\\s+Expected|Producer\\s+Price\\s+Index|سفارش[\\s\\u200c]*[کك]الاها[یيى][\\s\\u200c]*بادوام|شاخص[\\s\\u200c]*ق[یيى]مت[\\s\\u200c]*تول[یيى]د[کك]ننده|شاخص[\\s\\u200c]*ق[یيى]مت[\\s\\u200c]*مصرف[\\s\\u200c]*[کك]ننده|Price\\s+Action\\s+Trader|State\\s+Minimum\\s+Wages|Unemployment\\s+Claims|حداقل[\\s\\u200c]*دستمزد[\\s\\u200c]*ا[یيى]الت[یيى]|م[یيى]انگ[یيى]ن[\\s\\u200c]*درآمد[\\s\\u200c]*ساعت[یيى]|Consumer\\s+Sentiment|احساسات[\\s\\u200c]*مصرف[\\s\\u200c]*[کك]ننده|تول[یيى]د[\\s\\u200c]*ناخالص[\\s\\u200c]*داخل[یيى]|شاخص[\\s\\u200c]*ISM[\\s\\u200c]*غ[یيى]رتول[یيى]د[یيى]|Core\\s+Retail\\s+Sales|Non-Farm\\s+Payrolls|Unemployment\\s+Rate|Building\\s+Permits|Purchasing\\s+Power|شاخص[\\s\\u200c]*مد[یيى]ران[\\s\\u200c]*خر[یيى]د|Federal\\s+Reserve|خرده[\\s\\u200c]*فروش[یيى][\\s\\u200c]*هسته|[کك]مبود[\\s\\u200c]*ن[یيى]رو[یيى][\\s\\u200c]*[کك]ار|Capital\\s+Market|Economic\\s+Cycle|Labor\\s+Shortage|پرا[یيى]س[\\s\\u200c]*ا[کك]شن[\\s\\u200c]*[کك]ار|Durable\\s+Goods|Economic\\s+News|Forex\\s+Factory|Interest\\s+Rate|اخبار[\\s\\u200c]*اقتصاد[یيى]|مدع[یيى]ان[\\s\\u200c]*ب[یيى][کك]ار[یيى]|Price\\s+Action|Retail\\s+Sales|بازار[\\s\\u200c]*سرما[یيى]ه|چرخه[\\s\\u200c]*اقتصاد[یيى]|[کك]الا[یيى][\\s\\u200c]*بادوام|Chicago\\s+PMI|Equilibrium|اهم[یيى]ت[\\s\\u200c]*متوسط|مقدار[\\s\\u200c]*واقع[یيى]|Employment|اهم[یيى]ت[\\s\\u200c]*بالا|خرده[\\s\\u200c]*فروش[یيى]|فدرال[\\s\\u200c]*رزرو|مقدار[\\s\\u200c]*قبل[یيى]|نرخ[\\s\\u200c]*ب[یيى][کك]ار[یيى]|Education|Inflation|Recession|Stop\\s+Loss|قدرت[\\s\\u200c]*خر[یيى]د|CPI[\\s\\u200c]*هسته|Core\\s+CPI|Core\\s+PPI|Forecast|PPI[\\s\\u200c]*هسته|Previous|بخش[\\s\\u200c]*مس[کك]ن|نرخ[\\s\\u200c]*بهره|پ[یيى]ش[\\s\\u200c]*ب[یيى]ن[یيى]|Housing|Actual|Credit|Impact|Supply|اسپا[یيى][کك]|اعتبار|حد[\\s\\u200c]*ضرر|Labor|Spike|تعادل|High|تورم|ر[کك]ود|CCI|CPI|Fed|GDP|ISM|NFP|PMI|PPI|m\\/m)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

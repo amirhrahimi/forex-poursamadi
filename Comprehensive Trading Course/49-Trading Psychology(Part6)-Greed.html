@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -390,5 +407,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["طمع","Greed","میل به سود بیشتر که اگر مهار نشود به تصمیمات غلط می‌انجامد"],["روانشناسی معامله‌گری","Trading Psychology","بررسی احساسات و رفتار معامله‌گر"],["ترس","Fear","احساس موضوع جلسه‌ی قبل"],["خشم","Anger","احساس موضوع جلسه‌ی قبل"],["اهداف غیرواقع‌بینانه","Unrealistic Goals","انتظار سودی خارج از واقعیت بازار یا حساب"],["حد سود","Take Profit","سطح از پیش تعیین‌شده‌ی بستن معامله با سود"],["پوزیشن فروش","Sell Position","معامله‌ای که از ریزش قیمت سود می‌برد"],["شاخص داوجونز","Dow Jones","شاخص سهام آمریکا که در بلندمدت عمدتاً صعودی بوده"],["مقاومت","Resistance","سطحی که مانع ادامه‌ی صعود قیمت می‌شود"],["چرخه بازار","Market Cycle","تغییر فازهای بازار در دوره‌های مختلف"],["سود درصدی","Percentage Return","بازده به نسبت سرمایه، معیار درست هدف‌گذاری"],["مدیریت سرمایه","Money Management","قوانین کنترل ریسک و حجم معاملات"],["ریسک","Risk","میزان سرمایه‌ای که در یک معامله در معرض ضرر است"],["سرگرمی","Hobby","نگاه غیرجدی به معامله که به خروج از بازار می‌انجامد"],["بار روانی","Psychological Pressure","فشار ذهنی ناشی از معامله"],["خودکنترلی","Self-Control","توان مهار احساسات و پایبندی به قوانین"],["سرمایه‌گذار","Investor","کسی که سرمایه‌اش را به مدیر حساب می‌سپارد"],["مدیر سرمایه‌گذاری","Fund Manager","مدیر حساب‌های سرمایه‌گذاری دیگران"],["روند","Trend","جهت کلی حرکت قیمت"],["هدف","Target","محدوده‌ی پیش‌بینی‌شده برای پایان حرکت"],["اخبار اقتصادی","Economic News","گزارش‌های اقتصادی که بازار را جابه‌جا می‌کنند"],["گزارش اشتغال غیرکشاورزی","NFP (Non-Farm Payrolls)","خبر مهم ماهانه‌ی اشتغال آمریکا"],["شاخص مدیران خرید","PMI (Purchasing Managers' Index)","شاخص فعالیت بخش تولید/خدمات"],["نرخ بهره","Interest Rate","نرخ تعیین‌شده توسط بانک مرکزی"],["چرخه اقتصادی","Economic Cycle","فازهای رونق و رکود اقتصاد"],["حرکت تند","Sharp Move","تغییر شدید قیمت در زمانی کوتاه"],["حجم معاملات","Trading Volume","اندازه‌ی هر معامله یا حجم کل بازار"],["پلن معاملاتی","Trading Plan","برنامه‌ی مکتوب معامله‌گری"],["نماد","Symbol","ابزار یا جفت‌ارز قابل معامله"],["اسپایک","Spike","حرکت قوی و سریع قیمت در یک جهت"],["محدوده معاملاتی","Trading Range","بازه‌ی خنثی و رنج قیمت"],["کانال","Channel","حرکت روندی منظم بین دو خط موازی"],["سبک معاملاتی","Trading Style","روش یا سیستم معامله"],["حجم پایین بازار","Low Market Volume","ساعات کم‌فعالیت پس از بسته شدن بازارهای اصلی"],["متاتریدر","MetaTrader","نرم‌افزار معاملاتی"],["آزادی عمل","Freedom of Action","نبود قانون و نظارت بیرونی در بازار مالی"],["قوانین معاملاتی","Trading Rules","قوانین مکتوب و شخصی معامله‌گر"],["بروکر","Broker","کارگزار واسط معاملات"],["اهرم","Leverage","امکان معامله با حجمی بیش از سرمایه"],["اعتبار","Credit","سرمایه‌ی قرضی که بروکر در اختیار می‌گذارد"],["کمیسیون","Commission","کارمزد بروکر برای هر معامله"],["اسپرد","Spread","فاصله‌ی قیمت خرید و فروش؛ درآمد بروکر"],["نظم","Discipline","پایبندی مداوم به قوانین"],["ساعات معامله‌گری","Trading Hours","بازه‌ی زمانی مشخص و شخصی برای معامله"],["مربی","Mentor","راهنمای باتجربه‌تر"],["معامله‌گری","Trading","کسب سود از خرید و فروش در بازار","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["حجم","Volume","حجم معاملات کارگزار در یک کندل","جلسه ۱۳","13-Softwares%28Part3%29-MT4%28Part2%29-Views%20and%20Insert.html#glossary","جلسه ۱۳ — نرم‌افزارها، قسمت ۳: متاتریدر ۴ (بخش ۲) – منوهای View و Insert"],["بازار","Market","موضوع ویدیو ۲","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["دام معاملاتی","Trap","گیر افتادن در سمت اشتباه بازار","جلسه ۱۶","16-PriceAction%28Part2%29-Intro.html#glossary","جلسه ۱۶ — پرایس اکشن، قسمت ۲: مقدمه"]],"k":{"طمع":0,"greed":0,"روانشناسیمعاملهگری":1,"tradingpsychology":1,"ترس":2,"fear":2,"خشم":3,"anger":3,"اهدافغیرواقعبینانه":4,"unrealisticgoals":4,"حدسود":5,"takeprofit":5,"پوزیشنفروش":6,"sellposition":6,"شاخصداوجونز":7,"dowjones":7,"مقاومت":8,"resistance":8,"چرخهبازار":9,"marketcycle":9,"سوددرصدی":10,"percentagereturn":10,"مدیریتسرمایه":11,"moneymanagement":11,"ریسک":12,"risk":12,"سرگرمی":13,"hobby":13,"بارروانی":14,"psychologicalpressure":14,"خودکنترلی":15,"self-control":15,"سرمایهگذار":16,"investor":16,"مدیرسرمایهگذاری":17,"fundmanager":17,"روند":18,"trend":18,"target":19,"اخباراقتصادی":20,"economicnews":20,"گزارشاشتغالغیرکشاورزی":21,"nfp(non-farmpayrolls)":21,"nfp":-22,"شاخصمدیرانخرید":22,"pmi(purchasingmanagers'index)":22,"pmi":-23,"نرخبهره":23,"interestrate":23,"چرخهاقتصادی":24,"economiccycle":24,"حرکتتند":25,"sharpmove":25,"حجممعاملات":26,"tradingvolume":26,"پلنمعاملاتی":27,"tradingplan":27,"نماد":28,"symbol":28,"اسپایک":29,"spike":29,"محدودهمعاملاتی":30,"tradingrange":30,"کانال":31,"channel":31,"سبکمعاملاتی":32,"tradingstyle":32,"حجمپایینبازار":33,"lowmarketvolume":33,"متاتریدر":34,"metatrader":34,"ازادیعمل":35,"freedomofaction":35,"قوانینمعاملاتی":36,"tradingrules":36,"بروکر":37,"broker":37,"اهرم":38,"leverage":38,"اعتبار":39,"credit":39,"کمیسیون":40,"commission":40,"اسپرد":41,"spread":41,"نظم":42,"discipline":42,"ساعاتمعاملهگری":43,"tradinghours":43,"مربی":44,"mentor":44,"non-farmpayrolls":21,"purchasingmanagers'index":22,"trading":45,"volume":46,"market":47,"trap":48},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(PMI\\s+\\(Purchasing\\s+Managers'\\s+Index\\)|Purchasing\\s+Managers'\\s+Index|NFP\\s+\\(Non-Farm\\s+Payrolls\\)|گزارش[\\s\\u200c]*اشتغال[\\s\\u200c]*غ[یيى]ر[کك]شاورز[یيى]|Psychological\\s+Pressure|اهداف[\\s\\u200c]*غ[یيى]رواقع[\\s\\u200c]*ب[یيى]نانه|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|Trading\\s+Psychology|Freedom\\s+of\\s+Action|Low\\s+Market\\s+Volume|Non-Farm\\s+Payrolls|Percentage\\s+Return|Unrealistic\\s+Goals|مد[یيى]ر[\\s\\u200c]*سرما[یيى]ه[\\s\\u200c]*گذار[یيى]|Money\\s+Management|ساعات[\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|شاخص[\\s\\u200c]*مد[یيى]ران[\\s\\u200c]*خر[یيى]د|حجم[\\s\\u200c]*پا[یيى][یيى]ن[\\s\\u200c]*بازار|قوان[یيى]ن[\\s\\u200c]*معاملات[یيى]|محدوده[\\s\\u200c]*معاملات[یيى]|Economic\\s+Cycle|Trading\\s+Volume|Economic\\s+News|Interest\\s+Rate|Sell\\s+Position|Trading\\s+Hours|Trading\\s+Range|Trading\\s+Rules|Trading\\s+Style|اخبار[\\s\\u200c]*اقتصاد[یيى]|مد[یيى]ر[یيى]ت[\\s\\u200c]*سرما[یيى]ه|Fund\\s+Manager|Market\\s+Cycle|Self-Control|Trading\\s+Plan|سب[کك][\\s\\u200c]*معاملات[یيى]|شاخص[\\s\\u200c]*داوجونز|پلن[\\s\\u200c]*معاملات[یيى]|چرخه[\\s\\u200c]*اقتصاد[یيى]|Take\\s+Profit|حجم[\\s\\u200c]*معاملات|سرما[یيى]ه[\\s\\u200c]*گذار|پوز[یيى]شن[\\s\\u200c]*فروش|Commission|Discipline|MetaTrader|Resistance|Sharp\\s+Move|چرخه[\\s\\u200c]*بازار|Dow\\s+Jones|آزاد[یيى][\\s\\u200c]*عمل|بار[\\s\\u200c]*روان[یيى]|خود[کك]نترل[یيى]|سود[\\s\\u200c]*درصد[یيى]|Investor|Leverage|حر[کك]ت[\\s\\u200c]*تند|متاتر[یيى]در|نرخ[\\s\\u200c]*بهره|Channel|Trading|[کك]م[یيى]س[یيى]ون|Broker|Credit|Market|Mentor|Spread|Symbol|Target|Volume|اسپا[یيى][کك]|اعتبار|حد[\\s\\u200c]*سود|سرگرم[یيى]|مقاومت|Anger|Greed|Hobby|Spike|Trend|اسپرد|برو[کك]ر|[کك]انال|Fear|Risk|Trap|اهرم|روند|ر[یيى]س[کك]|مرب[یيى]|نماد|NFP|PMI|ترس|خشم|طمع|نظم)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

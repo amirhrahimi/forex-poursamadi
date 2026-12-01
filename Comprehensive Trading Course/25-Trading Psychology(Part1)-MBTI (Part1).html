@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -350,5 +367,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["روانشناسی معامله‌گری","Trading Psychology","مدیریت ذهن و رفتار معامله‌گر؛ یکی از چهار پایه"],["تحلیل تکنیکال","Technical Analysis","تحلیل بر اساس نمودار قیمت"],["تحلیل فاندامنتال","Fundamental Analysis","تحلیل بر اساس اقتصاد و اخبار"],["سنتیمنتال","Sentiment Analysis","تحلیل احساسات و انتظارات بازار"],["پرایس اکشن","Price Action","روش اصلی تکنیکال این دوره"],["مدیریت سرمایه","Money Management","کنترل ریسک و حجم معاملات"],["MBTI","Myers–Briggs Type Indicator","روش دسته‌بندی شخصیت در چهار محور"],["تست شخصیت","Personality Test","آزمون تعیین تیپ شخصیتی"],["تیپ شخصیتی","Personality Type","ترکیب چهار قطب انتخاب‌شده فرد"],["برون‌گرا","Extraverted (E)","پرانرژی در جمع، پرحرف، اول عمل بعد فکر"],["درون‌گرا","Introverted (I)","آرام، تودار، اول فکر بعد حرف"],["شهودی","Intuition (N)","کلی‌نگر، خیال‌پرداز و آینده‌نگر"],["حسی","Sensing (S)","واقع‌بین، جزئی‌نگر و عمل‌گرا"],["احساسی","Feeling (F)","یکی از قطب‌های محور تصمیم‌گیری؛ قسمت بعد"],["منطقی","Thinking (T)","قطب مقابل احساسی؛ قسمت بعد"],["قضاوت‌گر","Judging (J)","یکی از قطب‌های محور چهارم؛ به معنی قضاوت دیگران نیست"],["دریافت‌گر","Perceiving (P)","قطب مقابل قضاوت‌گر؛ قسمت بعد"],["خودشناسی","Self-knowledge","شناخت تیپ و نقاط ضعف و قوت خود"],["حجم","Volume","اندازه معامله"],["حساب واقعی","Real Account","حساب با پول واقعی"],["حساب دمو","Demo Account","حساب آزمایشی با پول مجازی"],["سابقه معاملات","Trading History","گزارش معاملات انجام‌شده"],["سرمایه‌گذار","Investor","کسی که حسابش را به معامله‌گر می‌سپارد"],["حد سود","Take Profit (TP)","سطح بستن خودکار پوزیشن در سود"],["حد ضرر","Stop Loss","سطح بستن خودکار پوزیشن در ضرر"],["پوزیشن","Position","معامله باز"],["میکروکانال","Micro Channel","کانال کوتاه و فشرده قیمتی"],["کانال","Channel","ساختار پایه قیمت؛ «همه چیز کانال است»"],["کار تیمی","Teamwork","پشتیبانی روانی گروهی در معامله‌گری"],["شکست کاذب","Fake Breakout","شکستی که ادامه پیدا نمی‌کند و برمی‌گردد"],["زبان بدن","Body Language","بیان با حرکات بدن و دست"],["بهینه‌سازی سیستم","System Optimization","بهبود خلاقانه یک سیستم معاملاتی"],["تحلیل زمانی","Time Analysis","تحلیل بر پایه زمان؛ قابل ترکیب با پرایس اکشن"],["استراتژی","Strategy","مجموعه قواعد ورود و خروج"],["کلان‌نگری","Macro View","توجه به تصویر کلی به جای جزئیات"],["کندل استاپ‌زن","Stop Hunt Candle","کندلی که فقط برای زدن حد ضررها می‌آید"],["اثر مرکب","The Compound Effect","کتاب دارن هاردی؛ رشد انباشته روزانه"],["رشد نمایی","Exponential Growth","انباشت بهبودهای کوچک روزانه"],["ایچیموکو","Ichimoku Kinko Hyo","سیستمی که مدرس در سال‌های اول با آن کار کرد"],["سیگنال بار / کی بار","Signal Bar / Key Bar","کندل‌های کلیدی ورود در پرایس اکشن"],["روند","Trend","جهت کلی حرکت قیمت"],["بیش‌تحلیلی","Over-analysis","زیاده‌روی در جزئیات تحلیل"],["ژورنال معاملاتی","Trading Journal","دفتر ثبت معاملات و درس‌ها"],["اندیکاتور","Indicator","ابزار محاسباتی روی نمودار"],["پارامتر","Parameter","متغیر قابل تنظیم در استراتژی"],["فاندامنتال","Fundamental","عوامل اقتصادی و خبری مؤثر بر قیمت","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["سنتیمنت","Sentiment","انتظارات و جو بازار","جلسه ۳۷","37-PriceAction%28Part18%29-Breakout%20%28Part1%29.html#glossary","جلسه ۳۷ — پرایس اکشن، قسمت ۱۸: بریک‌اوت (بخش ۱)"],["پیکارگر","Campaigner (ENFP)","روح آزاد، خلاق و خوش‌مشرب","جلسه ۲۶","26-Trading%20Psychology%28Part2%29-MBTI%20%28Part2%29.html#glossary","جلسه ۲۶ — روانشناسی معامله‌گری، قسمت ۲: تیپ‌های شخصیتی MBTI (بخش دوم)"],["فروش","Sell","معامله با انتظار پایین آمدن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"]],"k":{"روانشناسیمعاملهگری":0,"tradingpsychology":0,"تحلیلتکنیکال":1,"technicalanalysis":1,"تحلیلفاندامنتال":2,"fundamentalanalysis":2,"سنتیمنتال":3,"sentimentanalysis":3,"پرایساکشن":4,"priceaction":4,"مدیریتسرمایه":5,"moneymanagement":5,"mbti":-7,"myers–briggstypeindicator":6,"تستشخصیت":7,"personalitytest":7,"تیپشخصیتی":8,"personalitytype":8,"برونگرا":9,"extraverted(e)":9,"extraverted":9,"درونگرا":10,"introverted(i)":10,"introverted":10,"شهودی":11,"intuition(n)":11,"intuition":11,"حسی":12,"sensing(s)":12,"sensing":12,"احساسی":13,"feeling(f)":13,"feeling":13,"منطقی":14,"thinking(t)":14,"thinking":14,"قضاوتگر":15,"judging(j)":15,"judging":15,"دریافتگر":16,"perceiving(p)":16,"perceiving":16,"خودشناسی":17,"self-knowledge":17,"حجم":18,"volume":18,"حسابواقعی":19,"realaccount":19,"حسابدمو":20,"demoaccount":20,"سابقهمعاملات":21,"tradinghistory":21,"سرمایهگذار":22,"investor":22,"حدسود":23,"takeprofit(tp)":23,"takeprofit":23,"حدضرر":24,"stoploss":24,"پوزیشن":25,"position":25,"میکروکانال":26,"microchannel":26,"کانال":27,"channel":27,"کارتیمی":28,"teamwork":28,"شکستکاذب":29,"fakebreakout":29,"زبانبدن":30,"bodylanguage":30,"بهینهسازیسیستم":31,"systemoptimization":31,"تحلیلزمانی":32,"timeanalysis":32,"استراتژی":33,"strategy":33,"کلاننگری":34,"macroview":34,"کندلاستاپزن":35,"stophuntcandle":35,"اثرمرکب":36,"thecompoundeffect":36,"رشدنمایی":37,"exponentialgrowth":37,"ایچیموکو":38,"ichimokukinkohyo":38,"سیگنالبار/کیبار":39,"signalbar/keybar":39,"روند":40,"trend":40,"بیشتحلیلی":41,"over-analysis":41,"ژورنالمعاملاتی":42,"tradingjournal":42,"اندیکاتور":43,"indicator":43,"پارامتر":44,"parameter":44,"tp":-24,"سیگنالبار":39,"کیبار":39,"signalbar":39,"keybar":39,"fundamental":45,"sentiment":46,"enfp":-48,"sell":48},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Myers–Briggs\\s+Type\\s+Indicator|Fundamental\\s+Analysis|Signal\\s+Bar\\s+\\/\\s+Key\\s+Bar|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|System\\s+Optimization|The\\s+Compound\\s+Effect|س[یيى]گنال[\\s\\u200c]*بار[\\s\\u200c]*\\/[\\s\\u200c]*[کك][یيى][\\s\\u200c]*بار|Exponential\\s+Growth|Ichimoku\\s+Kinko\\s+Hyo|Sentiment\\s+Analysis|Technical\\s+Analysis|Trading\\s+Psychology|Money\\s+Management|Personality\\s+Test|Personality\\s+Type|Stop\\s+Hunt\\s+Candle|Take\\s+Profit\\s+\\(TP\\)|به[یيى]نه[\\s\\u200c]*ساز[یيى][\\s\\u200c]*س[یيى]ستم|تحل[یيى]ل[\\s\\u200c]*فاندامنتال|Extraverted\\s+\\(E\\)|Introverted\\s+\\(I\\)|Trading\\s+History|Trading\\s+Journal|ژورنال[\\s\\u200c]*معاملات[یيى]|Perceiving\\s+\\(P\\)|Self-knowledge|Body\\s+Language|Fake\\s+Breakout|Intuition\\s+\\(N\\)|Micro\\s+Channel|Over-analysis|Time\\s+Analysis|تحل[یيى]ل[\\s\\u200c]*ت[کك]ن[یيى][کك]ال|سابقه[\\s\\u200c]*معاملات|مد[یيى]ر[یيى]ت[\\s\\u200c]*سرما[یيى]ه|[کك]ندل[\\s\\u200c]*استاپ[\\s\\u200c]*زن|Demo\\s+Account|Price\\s+Action|Real\\s+Account|Thinking\\s+\\(T\\)|Extraverted|Feeling\\s+\\(F\\)|Fundamental|Introverted|Judging\\s+\\(J\\)|Sensing\\s+\\(S\\)|Take\\s+Profit|تحل[یيى]ل[\\s\\u200c]*زمان[یيى]|سرما[یيى]ه[\\s\\u200c]*گذار|Macro\\s+View|Perceiving|Signal\\s+Bar|ب[یيى]ش[\\s\\u200c]*تحل[یيى]ل[یيى]|ت[یيى]پ[\\s\\u200c]*شخص[یيى]ت[یيى]|حساب[\\s\\u200c]*واقع[یيى]|س[یيى]گنال[\\s\\u200c]*بار|م[یيى][کك]رو[کك]انال|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|Indicator|Intuition|Parameter|Sentiment|Stop\\s+Loss|اند[یيى][کك]اتور|تست[\\s\\u200c]*شخص[یيى]ت|در[یيى]افت[\\s\\u200c]*گر|رشد[\\s\\u200c]*نما[یيى][یيى]|سنت[یيى]منتال|ش[کك]ست[\\s\\u200c]*[کك]اذب|[کك]لان[\\s\\u200c]*نگر[یيى]|Investor|Position|Strategy|Teamwork|Thinking|اثر[\\s\\u200c]*مر[کك]ب|استراتژ[یيى]|ا[یيى]چ[یيى]مو[کك]و|برون[\\s\\u200c]*گرا|حساب[\\s\\u200c]*دمو|خودشناس[یيى]|درون[\\s\\u200c]*گرا|زبان[\\s\\u200c]*بدن|قضاوت[\\s\\u200c]*گر|[کك]ار[\\s\\u200c]*ت[یيى]م[یيى]|Channel|Feeling|Judging|Key\\s+Bar|Sensing|پارامتر|Volume|احساس[یيى]|حد[\\s\\u200c]*سود|حد[\\s\\u200c]*ضرر|پوز[یيى]شن|[کك][یيى][\\s\\u200c]*بار|Trend|شهود[یيى]|منطق[یيى]|[کك]انال|ENFP|MBTI|Sell|روند|حجم|حس[یيى]|TP)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

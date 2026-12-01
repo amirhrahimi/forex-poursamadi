@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -404,5 +421,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["مقدمه","Intro","ویدیوی آشنایی با دوره و مسیر آن"],["نقشه راه","Roadmap","ترتیب و دسته‌بندی ویدیوهای دوره"],["دسته / زیرموضوع","Skill / Sub-skill","ستون‌های جدول دوره"],["پرایس اکشن","Price Action","تحلیل رفتار قیمت برای شناخت رفتار معامله‌گران"],["چرخه اقتصادی","Economic Cycle","نحوه کار کلی اقتصاد"],["بازار","Market","موضوع ویدیو ۲"],["بازیگران بازار","Market Actors","نهادها و افراد فعال در بازار"],["راه‌های کسب درآمد","Make Money Solutions","روش‌های درآمدزایی از بازار مالی غیر از معامله"],["مفاهیم اصلی","Main Concepts","اصطلاحات پایه نرم‌افزار معاملاتی"],["مارجین","Margin","از اصطلاحات پایه حساب معاملاتی"],["بالانس","Balance","از اصطلاحات پایه حساب معاملاتی"],["اهرم","Leverage","موضوع ویدیو ۶"],["سفارش","Order","دستور خرید یا فروش در نرم‌افزار"],["بروکر","Broker","کارگزار واسط بین معامله‌گر و بازار"],["تحلیل تکنیکال","Technical Analysis","تحلیل بر اساس نمودار قیمت"],["تحلیل فاندامنتال","Fundamental Analysis","تحلیل بر اساس عوامل و داده‌های اقتصادی"],["سوگیری شناختی","Cognitive Bias","خطای ذهنی؛ مثلاً درست پنداشتن کار غلطی که سود داده"],["کندل","Candle","واحد نمایش قیمت در یک بازه زمانی"],["تایم‌فریم","Time Frame","بازه زمانی هر کندل"],["متاتریدر ۴","MetaTrader 4 (MT4)","نرم‌افزار معاملاتی"],["هشدار","Alert",["اعلان قیمتی در ","MT4",""]],["تمپلیت","Template","قالب ذخیره‌شده تنظیمات چارت"],["معاملات فرکانس بالا","High-Frequency Trading (HFT)","معاملات با حجم و سرعت بالای بانک‌ها"],["کندل‌استیک","Candlestick","الگوهای کندلی؛ در دوره ۳ تا ۴ الگوی ساده"],["روند","Trend","حرکت جهت‌دار قیمت با آغاز، کانال و پایان"],["میانگین متحرک","Moving Average","اندیکاتور میانگین قیمت؛ معیار کافی برای روند نیست"],["حمایت و مقاومت","Support & Resistance","سطوح مهم قیمتی"],["پیوت","Pivot","سطح محاسبه‌شده که لزوماً مهم نیست"],["کانال","Channel","بخشی از روند؛ بیش از وصل کردن دو نقطه"],["الگوهای کلاسیک","Classic Patterns","الگوهای نموداری با دید پرایس اکشن"],["کندل سیگنال / کندل کلیدی","Signal Bar / Key Bar","موضوع ویدیو ۲۳"],["روانشناسی معامله‌گری","Trading Psychology","مدیریت ذهن و احساسات در معامله"],["MBTI","Myers–Briggs Type Indicator","متد تیپ‌شناسی شخصیت"],["چرخه‌های بازار","Market Cycles","شروع بحث اصلی پرایس اکشن"],["اخبار اقتصادی","Economic News","۱۵ نرخ اقتصادی مهم در دو ویدیو"],["محدوده معاملاتی","Trading Range","مهم‌ترین بخش پرایس اکشن"],["میکروکانال","Micro Channel","کانال کوچک؛ محک سطح پرایس اکشن‌کار"],["شکست","Breakout","معادل یک چرخه، نه فقط شکستن سطح"],["گپ","Gap","اغلب نشانه انتهای روند"],["مدیریت سرمایه","Money Management","ریسک، محاسبه آن و حد ضرر"],["ریسک","Risk","احتمال و میزان زیان"],["حد ضرر محافظ","Protective Stop / Stop Loss","سطح خروج برای محدود کردن ضرر"],["تحلیل زمانی","Time Analysis",["در دو روش ","Technical"," و ","Real",""]],["اضطراب، ترس، غرور و خشم، طمع","Anxiety, Fear, Pride & Anger, Greed","هیجان‌های بررسی‌شده در روانشناسی"],["شاخص‌ها","Indices","موضوع ویدیو ۵۰"],["معامله چندتایم‌فریمی","Multi-Timeframe","بررسی هم‌زمان چند تایم‌فریم"],["فلزات / طلا","Metals / Gold","طلا به نمایندگی از فلزات"],["هوش هیجانی","Emotional Intelligence (EQ)",["مهم‌تر از ","IQ"," در معامله‌گری"]],["فاندامنتال","Fundamental","عوامل اقتصادی و خبری مؤثر بر قیمت","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["نحوه ترید","How to Trade","بخش آموزش عملی ترید در دوره","جلسه ۴۳","43-Money%20Management%28Part4%29-%20Protective%20stops%20%28Part2%29.html#glossary","جلسه ۴۳ — مدیریت سرمایه، قسمت ۴: حد محافظ (بخش ۲)"],["معامله‌گری","Trading","کسب سود از خرید و فروش در بازار","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["سیگنال","Signal","پیشنهاد ورود به معامله از سوی دیگران","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["اضطراب","Anxiety","حالتی که ذهن را پر می‌کند و به منطق جواب نمی‌دهد","جلسه ۴۶","46-Trading%20Psychology%28Part3%29-Anxiety.html#glossary","جلسه ۴۶ — روانشناسی معامله‌گری، قسمت ۳: اضطراب"],["ترس","Fear","عامل اصلی ایجاد اضطراب","جلسه ۴۶","46-Trading%20Psychology%28Part3%29-Anxiety.html#glossary","جلسه ۴۶ — روانشناسی معامله‌گری، قسمت ۳: اضطراب"],["غرور","Pride","یکی از احساسات مخرب؛ در ریشه به ترس برمی‌گردد","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["طمع","Greed","یکی از احساسات مخرب؛ در ریشه به ترس برمی‌گردد","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["متاتریدر","MetaTrader","نرم‌افزار معاملاتی دوره","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["پروفایل","Profile","مجموعه چیدمان نمودارها","جلسه ۱۲","12-Softwares%28Part2%29-MT4%28Part1%29-Install%20and%20%20Files.html#glossary","جلسه ۱۲ — نرم‌افزارها، قسمت ۲ — متاتریدر ۴ (بخش ۱): نصب و منوی File"],["خشم","Anger","یکی از احساسات مخرب؛ در ریشه به ترس برمی‌گردد","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"],["ارزها","Currencies","جفت‌ارزهای فارکس","جلسه ۵۲","52-%20How%20To%20Trade%28Part3%29-MultiTimeFrame.html#glossary","جلسه ۵۲ — چگونه معامله کنیم، قسمت ۳: معامله چندتایم‌فریمی"]],"k":{"مقدمه":0,"intro":0,"نقشهراه":1,"roadmap":1,"دسته/زیرموضوع":2,"skill/sub-skill":2,"پرایساکشن":3,"priceaction":3,"چرخهاقتصادی":4,"economiccycle":4,"بازار":5,"market":5,"بازیگرانبازار":6,"marketactors":6,"راههایکسبدرامد":7,"makemoneysolutions":7,"مفاهیماصلی":8,"mainconcepts":8,"مارجین":9,"margin":9,"بالانس":10,"balance":10,"اهرم":11,"leverage":11,"سفارش":12,"order":12,"بروکر":13,"broker":13,"تحلیلتکنیکال":14,"technicalanalysis":14,"تحلیلفاندامنتال":15,"fundamentalanalysis":15,"سوگیریشناختی":16,"cognitivebias":16,"کندل":17,"candle":17,"تایمفریم":18,"timeframe":18,"متاتریدر4":19,"metatrader4(mt4)":19,"metatrader4":19,"هشدار":20,"alert":20,"تمپلیت":21,"template":21,"معاملاتفرکانسبالا":22,"high-frequencytrading(hft)":22,"high-frequencytrading":22,"کندلاستیک":23,"candlestick":23,"روند":24,"trend":24,"میانگینمتحرک":25,"movingaverage":25,"حمایتومقاومت":26,"support&resistance":26,"پیوت":27,"pivot":27,"کانال":28,"channel":28,"الگوهایکلاسیک":29,"classicpatterns":29,"کندلسیگنال/کندلکلیدی":30,"signalbar/keybar":30,"روانشناسیمعاملهگری":31,"tradingpsychology":31,"mbti":-33,"myers–briggstypeindicator":32,"چرخههایبازار":33,"marketcycles":33,"اخباراقتصادی":34,"economicnews":34,"محدودهمعاملاتی":35,"tradingrange":35,"میکروکانال":36,"microchannel":36,"شکست":37,"breakout":37,"گپ":38,"gap":38,"مدیریتسرمایه":39,"moneymanagement":39,"ریسک":40,"risk":40,"حدضررمحافظ":41,"protectivestop/stoploss":41,"تحلیلزمانی":42,"timeanalysis":42,"اضطراب،ترس،غروروخشم،طمع":43,"anxiety,fear,pride&anger,greed":43,"شاخصها":44,"indices":44,"معاملهچندتایمفریمی":45,"multi-timeframe":45,"فلزات/طلا":46,"metals/gold":46,"هوشهیجانی":47,"emotionalintelligence(eq)":47,"emotionalintelligence":47,"دسته":2,"زیرموضوع":2,"skill":2,"sub-skill":2,"mt4":-20,"hft":-23,"کندلسیگنال":30,"کندلکلیدی":30,"signalbar":30,"keybar":30,"protectivestop":41,"stoploss":41,"فلزات":46,"طلا":46,"metals":46,"gold":46,"eq":-48,"fundamental":48,"howtotrade":49,"trading":50,"signal":51,"anxiety":52,"fear":53,"pride":54,"greed":55,"metatrader":56,"profile":57,"anger":58,"currencies":59},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Anxiety,\\s+Fear,\\s+Pride\\s+&\\s+Anger,\\s+Greed|High-Frequency\\s+Trading\\s+\\(HFT\\)|اضطراب،[\\s\\u200c]*ترس،[\\s\\u200c]*غرور[\\s\\u200c]*و[\\s\\u200c]*خشم،[\\s\\u200c]*طمع|Emotional\\s+Intelligence\\s+\\(EQ\\)|Myers–Briggs\\s+Type\\s+Indicator|Protective\\s+Stop\\s+\\/\\s+Stop\\s+Loss|[کك]ندل[\\s\\u200c]*س[یيى]گنال[\\s\\u200c]*\\/[\\s\\u200c]*[کك]ندل[\\s\\u200c]*[کك]ل[یيى]د[یيى]|Emotional\\s+Intelligence|High-Frequency\\s+Trading|Fundamental\\s+Analysis|Make\\s+Money\\s+Solutions|Signal\\s+Bar\\s+\\/\\s+Key\\s+Bar|Support\\s+&\\s+Resistance|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|معامله[\\s\\u200c]*چندتا[یيى]م[\\s\\u200c]*فر[یيى]م[یيى]|معاملات[\\s\\u200c]*فر[کك]انس[\\s\\u200c]*بالا|MetaTrader\\s+[4۴٤]\\s+\\(MT[4۴٤]\\)|Technical\\s+Analysis|Trading\\s+Psychology|Skill\\s+\\/\\s+Sub-skill|راه[\\s\\u200c]*ها[یيى][\\s\\u200c]*[کك]سب[\\s\\u200c]*درآمد|Classic\\s+Patterns|Money\\s+Management|تحل[یيى]ل[\\s\\u200c]*فاندامنتال|Multi-Timeframe|Protective\\s+Stop|دسته[\\s\\u200c]*\\/[\\s\\u200c]*ز[یيى]رموضوع|محدوده[\\s\\u200c]*معاملات[یيى]|Cognitive\\s+Bias|Economic\\s+Cycle|Moving\\s+Average|الگوها[یيى][\\s\\u200c]*[کك]لاس[یيى][کك]|باز[یيى]گران[\\s\\u200c]*بازار|حما[یيى]ت[\\s\\u200c]*و[\\s\\u200c]*مقاومت|چرخه[\\s\\u200c]*ها[یيى][\\s\\u200c]*بازار|Economic\\s+News|Main\\s+Concepts|Market\\s+Actors|Market\\s+Cycles|Metals\\s+\\/\\s+Gold|Micro\\s+Channel|Time\\s+Analysis|Trading\\s+Range|اخبار[\\s\\u200c]*اقتصاد[یيى]|تحل[یيى]ل[\\s\\u200c]*ت[کك]ن[یيى][کك]ال|سوگ[یيى]ر[یيى][\\s\\u200c]*شناخت[یيى]|مد[یيى]ر[یيى]ت[\\s\\u200c]*سرما[یيى]ه|م[یيى]انگ[یيى]ن[\\s\\u200c]*متحر[کك]|How\\s+to\\s+Trade|MetaTrader\\s+[4۴٤]|Price\\s+Action|حد[\\s\\u200c]*ضرر[\\s\\u200c]*محافظ|چرخه[\\s\\u200c]*اقتصاد[یيى]|Candlestick|Fundamental|تحل[یيى]ل[\\s\\u200c]*زمان[یيى]|فلزات[\\s\\u200c]*\\/[\\s\\u200c]*طلا|مفاه[یيى]م[\\s\\u200c]*اصل[یيى]|[کك]ندل[\\s\\u200c]*س[یيى]گنال|Currencies|MetaTrader|Signal\\s+Bar|Time\\s+Frame|متاتر[یيى]در[\\s\\u200c]*[4۴٤]|م[یيى][کك]رو[کك]انال|هوش[\\s\\u200c]*ه[یيى]جان[یيى]|پرا[یيى]س[\\s\\u200c]*ا[کك]شن|[کك]ندل[\\s\\u200c]*[کك]ل[یيى]د[یيى]|[کك]ندل[\\s\\u200c]*است[یيى][کك]|Stop\\s+Loss|Sub-skill|تا[یيى]م[\\s\\u200c]*فر[یيى]م|Breakout|Leverage|Template|ز[یيى]رموضوع|نقشه[\\s\\u200c]*راه|Anxiety|Balance|Channel|Indices|Key\\s+Bar|Profile|Roadmap|Trading|شاخص[\\s\\u200c]*ها|Broker|Candle|Margin|Market|Metals|Signal|بالانس|تمپل[یيى]ت|مارج[یيى]ن|Alert|Anger|Greed|Intro|Order|Pivot|Pride|Skill|Trend|بازار|برو[کك]ر|سفارش|فلزات|مقدمه|هشدار|[کك]انال|Fear|Gold|MBTI|Risk|اهرم|دسته|روند|ر[یيى]س[کك]|ش[کك]ست|پ[یيى]وت|[کك]ندل|Gap|HFT|MT[4۴٤]|طلا|EQ|گپ)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

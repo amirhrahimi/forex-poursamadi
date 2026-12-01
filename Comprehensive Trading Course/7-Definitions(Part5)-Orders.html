@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -329,5 +346,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["سفارش‌گذاری","Order Placement","ثبت دستور خرید یا فروش در پلتفرم"],["اجرا با قیمت بازار","Market Execution","باز شدن فوری پوزیشن با قیمت جاری"],["خرید / فروش با قیمت بازار","Buy by Market / Sell by Market","دکمه‌های اجرای فوری در پنجره سفارش"],["سفارش جدید","New Order",["پنجره ثبت سفارش در ","MT4",""]],["معامله با یک کلیک","One-Click Trading",["دکمه‌های ","Buy/Sell"," بالای چارت"]],["حجم معامله","Volume / Lot Size","اندازه پوزیشن بر حسب لات"],["حد ضرر","Stop Loss","سطحی که پوزیشن با زیان بسته می‌شود"],["حد سود","Take Profit","سطحی که پوزیشن با سود بسته می‌شود"],["قیمت فروش","Bid","قیمتی که فروش روی آن انجام می‌شود"],["قیمت خرید","Ask","قیمتی که خرید روی آن انجام می‌شود"],["اسپرد","Spread","فاصله قیمت خرید و فروش"],["قیمت زنده بازار","Live / Current Price","قیمت لحظه‌ای که بازار در آن معامله می‌شود"],["عرضه و تقاضا","Supply & Demand","عامل حرکت لحظه‌ای قیمت‌ها"],["لغزش قیمت","Slippage","اجرای سفارش در قیمتی متفاوت با قیمت درخواستی"],["اسپرد ثابت","Fixed Spread","حسابی که اسپرد آن تغییر نمی‌کند"],["کمیسیون","Commission","کارمزد کارگزاری برای هر معامله"],["حساب ECN / استاندارد","ECN / Standard Account","انواع حساب معاملاتی کارگزاری"],["کارگزاری","Broker","واسطه دسترسی به بازار"],["تایم‌فریم","Time Frame",["بازه زمانی هر کندل؛ مثلاً ","M5"," = پنج دقیقه"]],["ریوارد","Reward","سود هدف‌گذاری‌شده یک معامله"],["سفارش معلق","Pending Order","سفارشی که با رسیدن قیمت به سطح معین فعال می‌شود"],["بای استاپ","Buy Stop","خرید بالاتر از قیمت زنده (ادامه صعود)"],["بای لیمیت","Buy Limit","خرید پایین‌تر از قیمت زنده (برگشت از کف)"],["سل لیمیت","Sell Limit","فروش بالاتر از قیمت زنده (برگشت از سقف)"],["سل استاپ","Sell Stop","فروش پایین‌تر از قیمت زنده (ادامه ریزش)"],["قیمت اجرا","At Price","سطح قیمتی سفارش معلق"],["انقضا","Expiry","زمان حذف خودکار سفارش معلق فعال‌نشده"],["ثبت سفارش","Place","دکمه ثبت سفارش معلق"],["پوینت","Point","کوچک‌ترین واحد تغییر قیمت در پلتفرم"],["پوزیشن","Position","معامله باز"],["سقف / کف","High / Low","بالاترین و پایین‌ترین نقطه یک حرکت قیمت"],["برگشت قیمت","Reversal",["تغییر جهت حرکت قیمت؛ هدف سفارش‌های ","Limit",""]],["ادامه روند","Continuation",["ادامه حرکت در همان جهت؛ هدف سفارش‌های ","Stop",""]],["گپ","Gap","شکاف و جهش ناگهانی قیمت"],["تراز سود و زیان","Net P/L","مجموع سود و زیان همه معاملات"],["حساب دمو","Demo Account","حساب آزمایشی با پول مجازی"],["متاتریدر ۴","MetaTrader 4 (MT4)","پلتفرم معاملاتی مورد استفاده در دوره"],["اونس جهانی طلا","XAUUSD","نماد طلا در برابر دلار، نماد مثال‌های این جلسه"],["حجم","Volume","حجم معاملات کارگزار در یک کندل","جلسه ۱۳","13-Softwares%28Part3%29-MT4%28Part2%29-Views%20and%20Insert.html#glossary","جلسه ۱۳ — نرم‌افزارها، قسمت ۳: متاتریدر ۴ (بخش ۲) – منوهای View و Insert"],["خرید","Buy","معامله با انتظار بالا رفتن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["فروش","Sell","معامله با انتظار پایین آمدن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["پنج‌دقیقه‌ای","5 Minutes (M5)","هر کندل پنج دقیقه","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["معامله‌گری","Trading","کسب سود از خرید و فروش در بازار","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["پرایس اکشن","Price Action","تحلیل رفتار قیمت برای شناخت رفتار معامله‌گران","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["بازار","Market","موضوع ویدیو ۲","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["متاتریدر","MetaTrader","نرم‌افزار معاملاتی دوره","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"]],"k":{"سفارشگذاری":0,"orderplacement":0,"اجراباقیمتبازار":1,"marketexecution":1,"خرید/فروشباقیمتبازار":2,"buybymarket/sellbymarket":2,"سفارشجدید":3,"neworder":3,"معاملهبایککلیک":4,"one-clicktrading":4,"حجممعامله":5,"volume/lotsize":5,"حدضرر":6,"stoploss":6,"حدسود":7,"takeprofit":7,"قیمتفروش":8,"bid":8,"قیمتخرید":9,"ask":9,"اسپرد":10,"spread":10,"قیمتزندهبازار":11,"live/currentprice":11,"عرضهوتقاضا":12,"supply&demand":12,"لغزشقیمت":13,"slippage":13,"اسپردثابت":14,"fixedspread":14,"کمیسیون":15,"commission":15,"حسابecn/استاندارد":16,"ecn/standardaccount":16,"کارگزاری":17,"broker":17,"تایمفریم":18,"timeframe":18,"ریوارد":19,"reward":19,"سفارشمعلق":20,"pendingorder":20,"بایاستاپ":21,"buystop":21,"بایلیمیت":22,"buylimit":22,"سللیمیت":23,"selllimit":23,"سلاستاپ":24,"sellstop":24,"قیمتاجرا":25,"atprice":25,"انقضا":26,"expiry":26,"ثبتسفارش":27,"place":27,"پوینت":28,"point":28,"پوزیشن":29,"position":29,"سقف/کف":30,"high/low":30,"برگشتقیمت":31,"reversal":31,"ادامهروند":32,"continuation":32,"گپ":33,"gap":33,"ترازسودوزیان":34,"netp/l":34,"حسابدمو":35,"demoaccount":35,"متاتریدر4":36,"metatrader4(mt4)":36,"metatrader4":36,"اونسجهانیطلا":37,"xauusd":-38,"فروشباقیمتبازار":2,"buybymarket":2,"sellbymarket":2,"lotsize":5,"currentprice":11,"حسابecn":16,"ecn":-17,"standardaccount":16,"سقف":30,"کف":30,"high":30,"low":30,"mt4":-37,"volume":38,"buy":39,"sell":40,"m5":-42,"trading":42,"priceaction":43,"market":44,"metatrader":45},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Buy\\s+by\\s+Market\\s+\\/\\s+Sell\\s+by\\s+Market|خر[یيى]د[\\s\\u200c]*\\/[\\s\\u200c]*فروش[\\s\\u200c]*با[\\s\\u200c]*ق[یيى]مت[\\s\\u200c]*بازار|ECN\\s+\\/\\s+Standard\\s+Account|Live\\s+\\/\\s+Current\\s+Price|حساب[\\s\\u200c]*ECN[\\s\\u200c]*\\/[\\s\\u200c]*استاندارد|MetaTrader\\s+[4۴٤]\\s+\\(MT[4۴٤]\\)|اجرا[\\s\\u200c]*با[\\s\\u200c]*ق[یيى]مت[\\s\\u200c]*بازار|فروش[\\s\\u200c]*با[\\s\\u200c]*ق[یيى]مت[\\s\\u200c]*بازار|One-Click\\s+Trading|Volume\\s+\\/\\s+Lot\\s+Size|معامله[\\s\\u200c]*با[\\s\\u200c]*[یيى][کك][\\s\\u200c]*[کك]ل[یيى][کك]|Market\\s+Execution|Standard\\s+Account|Order\\s+Placement|Supply\\s+&\\s+Demand|تراز[\\s\\u200c]*سود[\\s\\u200c]*و[\\s\\u200c]*ز[یيى]ان|ق[یيى]مت[\\s\\u200c]*زنده[\\s\\u200c]*بازار|Sell\\s+by\\s+Market|اونس[\\s\\u200c]*جهان[یيى][\\s\\u200c]*طلا|Buy\\s+by\\s+Market|Current\\s+Price|Pending\\s+Order|Continuation|Demo\\s+Account|Fixed\\s+Spread|MetaTrader\\s+[4۴٤]|Price\\s+Action|عرضه[\\s\\u200c]*و[\\s\\u200c]*تقاضا|Take\\s+Profit|سفارش[\\s\\u200c]*گذار[یيى]|Commission|High\\s+\\/\\s+Low|MetaTrader|Sell\\s+Limit|Time\\s+Frame|ادامه[\\s\\u200c]*روند|اسپرد[\\s\\u200c]*ثابت|برگشت[\\s\\u200c]*ق[یيى]مت|حجم[\\s\\u200c]*معامله|سفارش[\\s\\u200c]*جد[یيى]د|سفارش[\\s\\u200c]*معلق|متاتر[یيى]در[\\s\\u200c]*[4۴٤]|Buy\\s+Limit|New\\s+Order|Sell\\s+Stop|Stop\\s+Loss|با[یيى][\\s\\u200c]*استاپ|با[یيى][\\s\\u200c]*ل[یيى]م[یيى]ت|تا[یيى]م[\\s\\u200c]*فر[یيى]م|ثبت[\\s\\u200c]*سفارش|ق[یيى]مت[\\s\\u200c]*اجرا|ق[یيى]مت[\\s\\u200c]*خر[یيى]د|ق[یيى]مت[\\s\\u200c]*فروش|لغزش[\\s\\u200c]*ق[یيى]مت|At\\s+Price|Buy\\s+Stop|Lot\\s+Size|Position|Reversal|Slippage|حساب[\\s\\u200c]*ECN|حساب[\\s\\u200c]*دمو|سقف[\\s\\u200c]*\\/[\\s\\u200c]*[کك]ف|سل[\\s\\u200c]*استاپ|سل[\\s\\u200c]*ل[یيى]م[یيى]ت|[کك]ارگزار[یيى]|Net\\s+P\\/L|Trading|[کك]م[یيى]س[یيى]ون|Broker|Expiry|Market|Reward|Spread|Volume|XAUUSD|حد[\\s\\u200c]*سود|حد[\\s\\u200c]*ضرر|ر[یيى]وارد|پوز[یيى]شن|Place|Point|اسپرد|انقضا|پو[یيى]نت|High|Sell|Ask|Bid|Buy|ECN|Gap|Low|MT[4۴٤]|سقف|M[5۵٥]|[کك]ف|گپ)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -288,5 +305,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["بازیگران بازار","Market Actors","گروه‌هایی که در بازار ارز معامله می‌کنند"],["بروکر","Broker","کارگزاری که دسترسی به بازار را فراهم می‌کند"],["شاخص‌ها","Indices","شاخص‌های بورسی قابل معامله"],["بیت‌کوین","Bitcoin (BTC)","رمزارزی که بعضی بروکرها ارائه می‌دهند"],["بانک مرکزی","Central Bank","نهاد ناظر بر پول و ارز ملی؛ بزرگ‌ترین بازیگر"],["اهرم سیاستی","Policy Tool","ابزاری که بانک مرکزی با آن جهت اقتصاد را تغییر می‌دهد"],["نرخ بهره","Interest Rate","مهم‌ترین ابزار بانک مرکزی"],["سخنرانی‌ها","Speeches","اظهارات مقامات بانک مرکزی که بازار را جابه‌جا می‌کند"],["محدود نگه داشتن قیمت","Price Capping","کنترل دامنه حرکت نرخ ارز با فشار بانک مرکزی"],["کاهش کمی / تسهیل کمّی","Quantitative Easing (QE)","تزریق نقدینگی با خرید اوراق*"],["سیاست پولی","Monetary Policy","تصمیم‌های بانک مرکزی درباره پول و نرخ بهره"],["ین ژاپن","Japanese Yen (JPY)","ارز ژاپن؛ موضوع مثال کاهش نرخ بهره"],["بانک‌های بزرگ","Major Banks","شبکه اصلی معاملات بازار ارز"],["بازار بین‌بانکی","Interbank Market","شبکه بانک‌های متصل به هم"],["مؤسسات مالی","Financial Institutions","نهادهایی که برای کسب سود معامله‌گری می‌کنند"],["سود انباشته","Retained Earnings","سود جمع‌شده یک شرکت یا بانک"],["صورت مالی","Financial Statement","گزارش مالی رسمی شرکت"],["نتیجه مبادلات ارزی","FX Trading Result","سود یا زیان معاملات ارزی بانک در فارکس"],["شرکت‌های تجاری","Commercial Companies","شرکت‌های واردات و صادرات و تجارت"],["هج کردن / پوشش ریسک","Hedging","گرفتن موقعیت مخالف برای خنثی کردن ریسک ارزی"],["حوزه یورو","Eurozone","کشورهایی که یورو پول رسمی آن‌هاست"],["حاشیه سود","Profit Margin","سود باقی‌مانده پس از کسر هزینه‌ها"],["اهرم","Leverage","معامله با حجمی بیش از سرمایه واقعی"],["لات","Lot","واحد حجم معامله"],["اسپرد","Spread","فاصله قیمت خرید و فروش"],["معامله‌گران و سرمایه‌گذاران","Traders & Investors","افراد با سرمایه‌های میلیون‌دلاری"],["مردم عادی","Retail Traders","معامله‌گران خرد با حساب کوچک"],["حجم معاملات","Trading Volume","مقدار پولی که معامله می‌شود"],["بورس ایران","Tehran Stock Exchange","بازار کوچک داخلی؛ مقایسه با بازار جهانی"],["تمرکز","Focus","مهم‌ترین لازمه معامله","جلسه ۱۶","16-PriceAction%28Part2%29-Intro.html#glossary","جلسه ۱۶ — پرایس اکشن، قسمت ۲: مقدمه"],["خرید","Buy","معامله با انتظار بالا رفتن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"]],"k":{"بازیگرانبازار":0,"marketactors":0,"بروکر":1,"broker":1,"شاخصها":2,"indices":2,"بیتکوین":3,"bitcoin(btc)":3,"bitcoin":3,"بانکمرکزی":4,"centralbank":4,"اهرمسیاستی":5,"policytool":5,"نرخبهره":6,"interestrate":6,"سخنرانیها":7,"speeches":7,"محدودنگهداشتنقیمت":8,"pricecapping":8,"کاهشکمی/تسهیلکمی":9,"quantitativeeasing(qe)":9,"quantitativeeasing":9,"سیاستپولی":10,"monetarypolicy":10,"ینژاپن":11,"japaneseyen(jpy)":11,"japaneseyen":11,"بانکهایبزرگ":12,"majorbanks":12,"بازاربینبانکی":13,"interbankmarket":13,"مؤسساتمالی":14,"financialinstitutions":14,"سودانباشته":15,"retainedearnings":15,"صورتمالی":16,"financialstatement":16,"نتیجهمبادلاتارزی":17,"fxtradingresult":17,"شرکتهایتجاری":18,"commercialcompanies":18,"هجکردن/پوششریسک":19,"hedging":19,"حوزهیورو":20,"eurozone":20,"حاشیهسود":21,"profitmargin":21,"اهرم":22,"leverage":22,"لات":23,"lot":23,"اسپرد":24,"spread":24,"معاملهگرانوسرمایهگذاران":25,"traders&investors":25,"مردمعادی":26,"retailtraders":26,"حجممعاملات":27,"tradingvolume":27,"بورسایران":28,"tehranstockexchange":28,"btc":-4,"کاهشکمی":9,"تسهیلکمی":9,"qe":-10,"jpy":-12,"هجکردن":19,"پوششریسک":19,"focus":29,"buy":30},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(معامله[\\s\\u200c]*گران[\\s\\u200c]*و[\\s\\u200c]*سرما[یيى]ه[\\s\\u200c]*گذاران|Quantitative\\s+Easing\\s+\\(QE\\)|Financial\\s+Institutions|Tehran\\s+Stock\\s+Exchange|[کك]اهش[\\s\\u200c]*[کك]م[یيى][\\s\\u200c]*\\/[\\s\\u200c]*تسه[یيى]ل[\\s\\u200c]*[کك]مّ[یيى]|Commercial\\s+Companies|محدود[\\s\\u200c]*نگه[\\s\\u200c]*داشتن[\\s\\u200c]*ق[یيى]مت|Financial\\s+Statement|Quantitative\\s+Easing|Traders\\s+&\\s+Investors|هج[\\s\\u200c]*[کك]ردن[\\s\\u200c]*\\/[\\s\\u200c]*پوشش[\\s\\u200c]*ر[یيى]س[کك]|Japanese\\s+Yen\\s+\\(JPY\\)|نت[یيى]جه[\\s\\u200c]*مبادلات[\\s\\u200c]*ارز[یيى]|FX\\s+Trading\\s+Result|Retained\\s+Earnings|Interbank\\s+Market|Monetary\\s+Policy|بازار[\\s\\u200c]*ب[یيى]ن[\\s\\u200c]*بان[کك][یيى]|Retail\\s+Traders|Trading\\s+Volume|باز[یيى]گران[\\s\\u200c]*بازار|شر[کك]ت[\\s\\u200c]*ها[یيى][\\s\\u200c]*تجار[یيى]|Bitcoin\\s+\\(BTC\\)|Interest\\s+Rate|Market\\s+Actors|Price\\s+Capping|Profit\\s+Margin|بان[کك][\\s\\u200c]*ها[یيى][\\s\\u200c]*بزرگ|Central\\s+Bank|Japanese\\s+Yen|Major\\s+Banks|Policy\\s+Tool|اهرم[\\s\\u200c]*س[یيى]است[یيى]|حجم[\\s\\u200c]*معاملات|سود[\\s\\u200c]*انباشته|مؤسسات[\\s\\u200c]*مال[یيى]|بان[کك][\\s\\u200c]*مر[کك]ز[یيى]|بورس[\\s\\u200c]*ا[یيى]ران|تسه[یيى]ل[\\s\\u200c]*[کك]مّ[یيى]|سخنران[یيى][\\s\\u200c]*ها|س[یيى]است[\\s\\u200c]*پول[یيى]|حاش[یيى]ه[\\s\\u200c]*سود|حوزه[\\s\\u200c]*[یيى]ورو|صورت[\\s\\u200c]*مال[یيى]|مردم[\\s\\u200c]*عاد[یيى]|پوشش[\\s\\u200c]*ر[یيى]س[کك]|Eurozone|Leverage|Speeches|ب[یيى]ت[\\s\\u200c]*[کك]و[یيى]ن|نرخ[\\s\\u200c]*بهره|[کك]اهش[\\s\\u200c]*[کك]م[یيى]|Bitcoin|Hedging|Indices|شاخص[\\s\\u200c]*ها|هج[\\s\\u200c]*[کك]ردن|[یيى]ن[\\s\\u200c]*ژاپن|Broker|Spread|Focus|اسپرد|برو[کك]ر|اهرم|BTC|Buy|JPY|Lot|لات|QE)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

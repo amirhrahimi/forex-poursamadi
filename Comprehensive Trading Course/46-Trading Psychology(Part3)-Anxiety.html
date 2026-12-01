@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -349,5 +366,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["روانشناسی معامله‌گری","Trading Psychology","شاخه‌ای از آموزش که حالات ذهنی معامله‌گر را بررسی می‌کند"],["اضطراب","Anxiety","حالتی که ذهن را پر می‌کند و به منطق جواب نمی‌دهد"],["پوزیشن","Position","معامله‌ی باز روی یک نماد"],["ترس","Fear","عامل اصلی ایجاد اضطراب"],["خودکنترلی","Self-Control","توان کنترل رفتار و تصمیم خود؛ شرط سودده بودن"],["حد ضرر","Stop Loss","سطح خروج از پیش تعیین‌شده برای محدود کردن ضرر"],["کال مارجین","Margin Call","هشدار کمبود مارجین و خطر بسته شدن اجباری معاملات"],["مدیریت سرمایه","Money Management","قواعد تعیین حجم و ریسک هر معامله"],["وحشت","Panic","مرحله‌ای که فقط ترس در ذهن می‌ماند"],["راه رد گم کردن","Diversion","پنهان شدن مشکل اصلی پشت اضطراب از یک معامله"],["کمبود سرمایه","Undercapitalization","سرمایه‌ی کم که هر ضرری را بزرگ جلوه می‌دهد"],["حجم معامله","Volume","اندازه‌ی پوزیشن"],["ریسک","Risk","درصدی از سرمایه که در یک معامله در خطر است"],["دلواپسی","Worry","نگرانی ساده‌ای که جایگزین روبه‌رو شدن با مسئله می‌شود"],["خودآگاهی","Self-Awareness","شناخت آگاهانه‌ی حالات و انگیزه‌های خود؛ نیازمند مهارت و تمرین"],["ناخودآگاه","Subconscious","بخشی از ذهن که فکرهای پنهان در آن تکرار می‌شود"],["بک‌تست","Backtest","آزمودن روش معاملاتی روی داده‌های گذشته"],["ریشه‌ی مشکل","Root Cause","علت اصلی پنهان پشت اضطراب"],["حواس‌پرتی","Distraction","فکرهایی که ذهن را از ریشه‌ی مشکل دور می‌کنند"],["سؤال روشنگر","Illuminating Question","«اگر درگیر این اضطراب نبودم، به چه باید فکر می‌کردم؟»"],["اضطراب اصلی و خاص","Genuine Anxiety","اضطرابی که به مسئله‌ی واقعی برمی‌گردد و باید به آن بها داد"],["اضطراب منحرف‌کننده","Diverting Anxiety","اضطرابی که ذهن را از مسیر اصلی منحرف می‌کند"],["دلیل ارزشمند","Worthwhile Reason","پشتوانه‌ی تحلیلی معامله که ضرر را به درس تبدیل می‌کند"],["تحلیل فاندامنتال","Fundamental Analysis","تحلیل بر پایه‌ی داده‌ها و اخبار اقتصادی"],["تحلیل تکنیکال","Technical Analysis","تحلیل بر پایه‌ی نمودار قیمت"],["تحلیل زمانی","Time Analysis","تحلیل زمان‌بندی حرکات بازار"],["احساسات دوگانه","Mixed Emotions","احساسات متضادی که باید با آن‌ها روبه‌رو شد"],["تمرین خودکنترلی","Self-Control Exercise","تمرین روزانه برای آرامش و افزایش خودآگاهی"],["یوگا","Yoga","یکی از روش‌های تمرین آرامش"],["امواج مغزی","Brainwaves","فرکانس‌های فعالیت الکتریکی مغز"],["دلتا","Delta",["","0.2–3 Hz","؛ خواب عمیق"]],["تتا","Theta",["","3–8 Hz","؛ خواب سبک"]],["آلفا","Alpha",["","8–12 Hz","؛ آرامش ذهنی و جسمی"]],["بتا","Beta",["","12–27 Hz","؛ هوشیاری"]],["گاما","Gamma",["بالای ","27 Hz","؛ عملکرد با تمرکز بالا"]],["تمرین آلفا ۲","Alpha 2 Exercise","تمرین صوتی برای رساندن ذهن به سطح آلفا"],["اسکلپ سریع","Fast Scalp","معاملات بسیار کوتاه‌مدت که تمرکز سطح گاما می‌خواهد"],["سوینگ‌گیری","Swing Trading","معامله روی نوسان‌های بزرگ‌تر؛ مناسب تازه‌کارها"],["فاندامنتال","Fundamental","عوامل اقتصادی و خبری مؤثر بر قیمت","جلسه ۴۷","47-Trading%20Psychology%28Part4%29-Fear.html#glossary","جلسه ۴۷ — روانشناسی معامله‌گری، قسمت ۴: ترس"]],"k":{"روانشناسیمعاملهگری":0,"tradingpsychology":0,"اضطراب":1,"anxiety":1,"پوزیشن":2,"position":2,"ترس":3,"fear":3,"خودکنترلی":4,"self-control":4,"حدضرر":5,"stoploss":5,"کالمارجین":6,"margincall":6,"مدیریتسرمایه":7,"moneymanagement":7,"وحشت":8,"panic":8,"راهردگمکردن":9,"diversion":9,"کمبودسرمایه":10,"undercapitalization":10,"حجممعامله":11,"volume":11,"ریسک":12,"risk":12,"دلواپسی":13,"worry":13,"خوداگاهی":14,"self-awareness":14,"ناخوداگاه":15,"subconscious":15,"بکتست":16,"backtest":16,"ریشهیمشکل":17,"rootcause":17,"حواسپرتی":18,"distraction":18,"سؤالروشنگر":19,"illuminatingquestion":19,"اضطراباصلیوخاص":20,"genuineanxiety":20,"اضطرابمنحرفکننده":21,"divertinganxiety":21,"دلیلارزشمند":22,"worthwhilereason":22,"تحلیلفاندامنتال":23,"fundamentalanalysis":23,"تحلیلتکنیکال":24,"technicalanalysis":24,"تحلیلزمانی":25,"timeanalysis":25,"احساساتدوگانه":26,"mixedemotions":26,"تمرینخودکنترلی":27,"self-controlexercise":27,"یوگا":28,"yoga":28,"امواجمغزی":29,"brainwaves":29,"دلتا":30,"delta":30,"تتا":31,"theta":31,"الفا":32,"alpha":32,"بتا":33,"beta":33,"گاما":34,"gamma":34,"تمرینالفا2":35,"alpha2exercise":35,"اسکلپسریع":36,"fastscalp":36,"سوینگگیری":37,"swingtrading":37,"fundamental":38},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Illuminating\\s+Question|Self-Control\\s+Exercise|Fundamental\\s+Analysis|روانشناس[یيى][\\s\\u200c]*معامله[\\s\\u200c]*گر[یيى]|Undercapitalization|Technical\\s+Analysis|Trading\\s+Psychology|اضطراب[\\s\\u200c]*منحرف[\\s\\u200c]*[کك]ننده|Diverting\\s+Anxiety|Worthwhile\\s+Reason|اضطراب[\\s\\u200c]*اصل[یيى][\\s\\u200c]*و[\\s\\u200c]*خاص|Alpha\\s+[2۲٢]\\s+Exercise|Money\\s+Management|تحل[یيى]ل[\\s\\u200c]*فاندامنتال|Genuine\\s+Anxiety|تمر[یيى]ن[\\s\\u200c]*خود[کك]نترل[یيى]|Mixed\\s+Emotions|Self-Awareness|احساسات[\\s\\u200c]*دوگانه|راه[\\s\\u200c]*رد[\\s\\u200c]*گم[\\s\\u200c]*[کك]ردن|Swing\\s+Trading|Time\\s+Analysis|تحل[یيى]ل[\\s\\u200c]*ت[کك]ن[یيى][کك]ال|مد[یيى]ر[یيى]ت[\\s\\u200c]*سرما[یيى]ه|Self-Control|Subconscious|تمر[یيى]ن[\\s\\u200c]*آلفا[\\s\\u200c]*[2۲٢]|دل[یيى]ل[\\s\\u200c]*ارزشمند|[کك]مبود[\\s\\u200c]*سرما[یيى]ه|Distraction|Fundamental|Margin\\s+Call|تحل[یيى]ل[\\s\\u200c]*زمان[یيى]|ر[یيى]شه[\\s\\u200c]*[یيى][\\s\\u200c]*مش[کك]ل|سؤال[\\s\\u200c]*روشنگر|Brainwaves|Fast\\s+Scalp|Root\\s+Cause|اس[کك]لپ[\\s\\u200c]*سر[یيى]ع|امواج[\\s\\u200c]*مغز[یيى]|حجم[\\s\\u200c]*معامله|سو[یيى]نگ[\\s\\u200c]*گ[یيى]ر[یيى]|[کك]ال[\\s\\u200c]*مارج[یيى]ن|Diversion|Stop\\s+Loss|حواس[\\s\\u200c]*پرت[یيى]|خود[کك]نترل[یيى]|ناخودآگاه|Backtest|Position|خودآگاه[یيى]|Anxiety|دلواپس[یيى]|Volume|اضطراب|ب[کك][\\s\\u200c]*تست|حد[\\s\\u200c]*ضرر|پوز[یيى]شن|Alpha|Delta|Gamma|Panic|Theta|Worry|Beta|Fear|Risk|Yoga|آلفا|دلتا|ر[یيى]س[کك]|وحشت|گاما|[یيى]وگا|بتا|تتا|ترس)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

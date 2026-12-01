@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -379,5 +396,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["کانال","Channel","حرکت قیمت بین دو خط موازی یا تقریباً موازی"],["سایه","Shadow (Wick)","بخش باریک کندل بیرون از بدنه"],["شکست کاذب","Failed Breakout","تلاش ناموفق قیمت برای عبور از یک سطح"],["محدوده معاملاتی","Trading Range (TR)","بازار بی‌جهت با پولبک‌های دوطرفه"],["اصلاح قیمت","Correction","حرکت موقت خلاف جهت روند"],["انگالفینگ بار","Engulfing Bar","کندلی که بدنه کندل قبلی را کامل پوشش می‌دهد"],["اسکلپ","Scalping","معامله کوتاه‌مدت برای حرکت‌های کوچک"],["اسکلپ سریع","Fast Scalp","گرفتن حرکت در یکی دو کندل"],["گوه نزولی","Falling Wedge","گوه‌ای که در انتهای ریزش شکل می‌گیرد"],["برگشت روند اصلی","Major Trend Reversal (MTR)","الگوی تغییر جهت روند اصلی"],["سیگنال بار / کی بار","Signal Bar / Key Bar","کندل‌های تأییدکننده ورود"],["داجی","Doji","کندل با بدنه بسیار کوچک؛ بی‌تصمیمی"],["پین‌بار","Pin Bar","کندل با سایه بلند و بدنه کوچک"],["ریوارد","Reward","سود هدف بر حسب مضربی از ریسک"],["شکست صعودی","Bullish Breakout","شکست سطح به سمت بالا"],["کانال صعودی","Bullish Channel","کانال با سقف‌ها و کف‌های بالاتر"],["خط روند","Trend Line","خطی که کف‌ها یا سقف‌های روند را به هم وصل می‌کند"],["پرچم","Flag","الگوی ادامه‌دهنده کوچک"],["میانگین متحرک","Moving Average","میانگین قیمت در چند کندل اخیر"],["سوینگ‌گیری","Swing Trading","گرفتن موج‌های بزرگ‌تر قیمت"],["پولبک","Pullback",["کندلی که از ","Low"," قبلی (در صعود) پایین‌تر برود"]],["شکست نزولی","Bearish Breakout","شکست سطح به سمت پایین"],["کانال نزولی","Bearish Channel","کانال با سقف‌ها و کف‌های پایین‌تر"],["حد سود","Take Profit (TP)","سطح خروج با سود"],["اسپایک","Spike","حرکت تند بدون پولبک"],["کانتکست","Context","سابقه و شرایط کلی چارت"],["قانون ۶۰–۴۰","60-40 Rule","در نظر گرفتن سناریوی محتمل‌تر (۶۰٪)"],["حد ضرر","Stop Loss","سطح خروج با ضرر"],["کف بخر، سقف بفروش","Buy Low Sell High (BLSH)","روش معامله در محدوده معاملاتی"],["کانال گسترش‌یافته","Extended Channel","کانالی که امتداد یافته و تندتر شده است"],["گپ ادامه روند","Continuation Gap","شکافی که ادامه روند را نشان می‌دهد"],["بی‌تصمیمی بازار","Indecision","حالتی که بازار جهت مشخصی ندارد"],["الگوی V","V Pattern","برگشت سریع قیمت در انتهای حرکت"],["تحلیل زمانی","Time Analysis","انتخاب زمان مناسب ورود به بازار"],["کانال افقی","Horizontal Channel","کانال بدون شیب، شبیه محدوده معاملاتی"],["بازگشت به نقطه ورود","Break Even","برگشت قیمت به قیمت ورود"],["کانال مورب","Diagonal Channel","کانال با شیب، مثل روند یا گوه"],["گوه","Wedge","الگوی همگرا با شیب"],["کانال در حال گسترش","Expanding Channel","کانالی که دو لبه آن از هم دور می‌شوند"],["مثلث در حال گسترش","Expanding Triangle","الگوی کلاسیک با سقف‌های بالاتر و کف‌های پایین‌تر"],["کانال جمع‌شونده","Contracting Channel","کانالی که فشرده می‌شود"],["مثلث","Triangle","الگوی همگرای کلاسیک"],["حجم معاملات","Trading Volume","میزان معامله در هر کندل"],["سشن توکیو","Tokyo Session","ساعات فعالیت بازار آسیا"],["سشن لندن","London Session","ساعات فعالیت بازار اروپا"],["میکروکانال","Micro Channel","کانال بسیار فشرده با پولبک‌های اندک"],["بک‌تست","Backtest","آزمودن روش روی داده‌های گذشته"],["کمترین قیمت","Low","پایین‌ترین قیمت دیده‌شده در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["قیمت بسته شدن","Close","آخرین قیمت معامله در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["بیشترین قیمت","High","بالاترین قیمت دیده‌شده در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["اسکلپ","Scalp","معامله کوتاه با هدف کم","جلسه ۴۰","40-PriceAction%28Part21%29-Gaps.html#glossary","جلسه ۴۰ — پرایس اکشن، قسمت ۲۱: گپ‌ها (شکاف‌های قیمتی)"],["بولیش (گاو)","Bullish (Bull)","صعودی","جلسه ۲۰","20-PriceAction%28Part6%29-%20Channel%28Part1%29.html#glossary","جلسه ۲۰ — پرایس‌اکشن، قسمت ۶: کانال‌ها (بخش ۱)"],["شکست","Breakout","معادل یک چرخه، نه فقط شکستن سطح","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["کف بالاتر","Higher Low (HL)","کفی بالاتر از کف قبلی","جلسه ۱۶","16-PriceAction%28Part2%29-Intro.html#glossary","جلسه ۱۶ — پرایس اکشن، قسمت ۲: مقدمه"],["بریش (خرس)","Bearish (Bear)","نزولی","جلسه ۲۰","20-PriceAction%28Part6%29-%20Channel%28Part1%29.html#glossary","جلسه ۲۰ — پرایس‌اکشن، قسمت ۶: کانال‌ها (بخش ۱)"],["روند","Trend","حرکت جهت‌دار قیمت با آغاز، کانال و پایان","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["خرید / فروش","Buy (Long) / Sell (Short)","دو جهت پوزیشن معاملاتی","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["تایم‌فریم","Time Frame","بازه زمانی هر کندل","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["اسپایک و کانال","Spike and Channel","اسپایک و سپس کانال در همان جهت","جلسه ۴۰","40-PriceAction%28Part21%29-Gaps.html#glossary","جلسه ۴۰ — پرایس اکشن، قسمت ۲۱: گپ‌ها (شکاف‌های قیمتی)"],["سیگنال دوم","Second Signal","دومین نشانه ورود؛ برای روندهای ضعیف","جلسه ۳۶","36-PriceAction%28Part17%29-%20Micro%20Channels.html#glossary","جلسه ۳۶ — پرایس اکشن، قسمت ۱۷: میکروکانال‌ها"]],"k":{"کانال":0,"channel":0,"سایه":1,"shadow(wick)":1,"shadow":1,"شکستکاذب":2,"failedbreakout":2,"محدودهمعاملاتی":3,"tradingrange(tr)":3,"tradingrange":3,"اصلاحقیمت":4,"correction":4,"انگالفینگبار":5,"engulfingbar":5,"اسکلپ":6,"scalping":6,"اسکلپسریع":7,"fastscalp":7,"گوهنزولی":8,"fallingwedge":8,"برگشترونداصلی":9,"majortrendreversal(mtr)":9,"majortrendreversal":9,"سیگنالبار/کیبار":10,"signalbar/keybar":10,"داجی":11,"doji":11,"پینبار":12,"pinbar":12,"ریوارد":13,"reward":13,"شکستصعودی":14,"bullishbreakout":14,"کانالصعودی":15,"bullishchannel":15,"خطروند":16,"trendline":16,"پرچم":17,"flag":17,"میانگینمتحرک":18,"movingaverage":18,"سوینگگیری":19,"swingtrading":19,"پولبک":20,"pullback":20,"شکستنزولی":21,"bearishbreakout":21,"کانالنزولی":22,"bearishchannel":22,"حدسود":23,"takeprofit(tp)":23,"takeprofit":23,"اسپایک":24,"spike":24,"کانتکست":25,"context":25,"قانون60–40":26,"60-40rule":26,"حدضرر":27,"stoploss":27,"کفبخر،سقفبفروش":28,"buylowsellhigh(blsh)":28,"buylowsellhigh":28,"کانالگسترشیافته":29,"extendedchannel":29,"گپادامهروند":30,"continuationgap":30,"بیتصمیمیبازار":31,"indecision":31,"الگویv":32,"vpattern":32,"تحلیلزمانی":33,"timeanalysis":33,"کانالافقی":34,"horizontalchannel":34,"بازگشتبهنقطهورود":35,"breakeven":35,"کانالمورب":36,"diagonalchannel":36,"گوه":37,"wedge":37,"کانالدرحالگسترش":38,"expandingchannel":38,"مثلثدرحالگسترش":39,"expandingtriangle":39,"کانالجمعشونده":40,"contractingchannel":40,"مثلث":41,"triangle":41,"حجممعاملات":42,"tradingvolume":42,"سشنتوکیو":43,"tokyosession":43,"سشنلندن":44,"londonsession":44,"میکروکانال":45,"microchannel":45,"بکتست":46,"backtest":46,"wick":1,"tr":-4,"mtr":-10,"سیگنالبار":10,"کیبار":10,"signalbar":10,"keybar":10,"tp":-24,"blsh":-29,"low":47,"close":48,"high":49,"scalp":50,"bull":51,"breakout":52,"higherlow":53,"bear":54,"trend":55,"long":56,"timeframe":57,"spikeandchannel":58,"secondsignal":59},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Major\\s+Trend\\s+Reversal\\s+\\(MTR\\)|Buy\\s+Low\\s+Sell\\s+High\\s+\\(BLSH\\)|Major\\s+Trend\\s+Reversal|Signal\\s+Bar\\s+\\/\\s+Key\\s+Bar|Contracting\\s+Channel|بازگشت[\\s\\u200c]*به[\\s\\u200c]*نقطه[\\s\\u200c]*ورود|س[یيى]گنال[\\s\\u200c]*بار[\\s\\u200c]*\\/[\\s\\u200c]*[کك][یيى][\\s\\u200c]*بار|Expanding\\s+Triangle|Horizontal\\s+Channel|Trading\\s+Range\\s+\\(TR\\)|[کك]انال[\\s\\u200c]*در[\\s\\u200c]*حال[\\s\\u200c]*گسترش|Buy\\s+Low\\s+Sell\\s+High|Expanding\\s+Channel|Spike\\s+and\\s+Channel|مثلث[\\s\\u200c]*در[\\s\\u200c]*حال[\\s\\u200c]*گسترش|[کك]انال[\\s\\u200c]*گسترش[\\s\\u200c]*[یيى]افته|[کك]ف[\\s\\u200c]*بخر،[\\s\\u200c]*سقف[\\s\\u200c]*بفروش|Bearish\\s+Breakout|Bullish\\s+Breakout|Continuation\\s+Gap|Diagonal\\s+Channel|Extended\\s+Channel|Take\\s+Profit\\s+\\(TP\\)|Bearish\\s+Channel|Bullish\\s+Channel|Failed\\s+Breakout|برگشت[\\s\\u200c]*روند[\\s\\u200c]*اصل[یيى]|ب[یيى][\\s\\u200c]*تصم[یيى]م[یيى][\\s\\u200c]*بازار|محدوده[\\s\\u200c]*معاملات[یيى]|[کك]انال[\\s\\u200c]*جمع[\\s\\u200c]*شونده|London\\s+Session|Moving\\s+Average|Trading\\s+Volume|Engulfing\\s+Bar|Falling\\s+Wedge|Micro\\s+Channel|Second\\s+Signal|Shadow\\s+\\(Wick\\)|Swing\\s+Trading|Time\\s+Analysis|Tokyo\\s+Session|Trading\\s+Range|انگالف[یيى]نگ[\\s\\u200c]*بار|م[یيى]انگ[یيى]ن[\\s\\u200c]*متحر[کك]|گپ[\\s\\u200c]*ادامه[\\s\\u200c]*روند|Take\\s+Profit|تحل[یيى]ل[\\s\\u200c]*زمان[یيى]|حجم[\\s\\u200c]*معاملات|قانون[\\s\\u200c]*[6۶٦][0۰٠]–[4۴٤][0۰٠]|[کك]انال[\\s\\u200c]*صعود[یيى]|[کك]انال[\\s\\u200c]*نزول[یيى]|[6۶٦][0۰٠]-[4۴٤][0۰٠]\\s+Rule|Break\\s+Even|Correction|Fast\\s+Scalp|Higher\\s+Low|Indecision|Signal\\s+Bar|Time\\s+Frame|Trend\\s+Line|اس[کك]لپ[\\s\\u200c]*سر[یيى]ع|اصلاح[\\s\\u200c]*ق[یيى]مت|سو[یيى]نگ[\\s\\u200c]*گ[یيى]ر[یيى]|س[یيى]گنال[\\s\\u200c]*بار|ش[کك]ست[\\s\\u200c]*صعود[یيى]|ش[کك]ست[\\s\\u200c]*نزول[یيى]|م[یيى][کك]رو[کك]انال|[کك]انال[\\s\\u200c]*افق[یيى]|[کك]انال[\\s\\u200c]*مورب|Stop\\s+Loss|V\\s+Pattern|سشن[\\s\\u200c]*تو[کك][یيى]و|ش[کك]ست[\\s\\u200c]*[کك]اذب|گوه[\\s\\u200c]*نزول[یيى]|Backtest|Breakout|Pullback|Scalping|Triangle|سشن[\\s\\u200c]*لندن|Channel|Context|Key\\s+Bar|Pin\\s+Bar|الگو[یيى][\\s\\u200c]*V|خط[\\s\\u200c]*روند|پ[یيى]ن[\\s\\u200c]*بار|[کك]انت[کك]ست|Reward|Shadow|اسپا[یيى][کك]|ب[کك][\\s\\u200c]*تست|حد[\\s\\u200c]*سود|حد[\\s\\u200c]*ضرر|ر[یيى]وارد|[کك][یيى][\\s\\u200c]*بار|Close|Scalp|Spike|Trend|Wedge|اس[کك]لپ|پولب[کك]|[کك]انال|BLSH|Bear|Bull|Doji|Flag|High|Long|Wick|داج[یيى]|سا[یيى]ه|مثلث|پرچم|Low|MTR|گوه|TP|TR)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

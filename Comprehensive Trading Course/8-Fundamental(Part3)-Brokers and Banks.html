@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -341,5 +358,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["کارگزاری","Broker","واسطه و رابط معامله‌گر با بازار"],["فارکس","Forex (Foreign Exchange)","بازار جهانی تبادل ارز"],["اهرم","Leverage","ضریبی که کارگزاری بر اساس آن اعتبار معاملاتی می‌دهد"],["اعتبار","Credit","قدرت خریدی که کارگزاری در اختیار شما می‌گذارد"],["حساب معاملاتی","Trading Account","حسابی در کارگزاری که با آن معامله می‌کنید"],["پرفکت مانی","Perfect Money","کیف پول الکترونیکی برای واریز و برداشت"],["وب‌مانی","WebMoney","کیف پول الکترونیکی برای واریز و برداشت"],["واریز و برداشت ریالی","Rial Deposit / Withdrawal","جابه‌جایی پول از طریق نماینده در ایران"],["صرافی","Exchange Office","نماینده امین کارگزاری برای انتقال پول"],["متاتریدر ۴","MetaTrader 4 (MT4)","نرم‌افزار معاملاتی اصلی دوره"],["نهاد نظارتی","Regulator / Regulatory Body","سازمانی که قوانین را بر کارگزاری‌ها اعمال می‌کند"],["سازمان بورس و اوراق بهادار","Securities & Exchange Organization (SEO)","ناظر بازار سرمایه ایران"],["FINRA","Financial Industry Regulatory Authority","نهاد نظارتی صنعت مالی"],["FCA","Financial Conduct Authority","نهاد نظارتی بریتانیا"],["FSA","Financial Services Agency","آژانس خدمات مالی"],["FINMA","Swiss Financial Market Supervisory Authority","ناظر بازار مالی سوئیس"],["BaFin","Federal Financial Supervisory Authority","ناظر مالی فدرال آلمان"],["CySEC","Cyprus Securities and Exchange Commission","کمیسیون بورس قبرس"],["کمیسیون / کارمزد","Commission","هزینه‌ای که کارگزاری بابت هر معامله می‌گیرد"],["بورس ایران","Tehran Stock Exchange","بورس اوراق بهادار تهران"],["فرابورس","Iran Fara Bourse (IFB)","بازار دوم سرمایه ایران"],["شرکت سپرده‌گذاری","Central Depository","شرکتی که بابت نگهداری سهام کارمزد می‌گیرد"],["مالیات","Taxes","در بورس ایران فقط از فروش گرفته می‌شود"],["سواپ","Swap","هزینه یا درآمد باز ماندن معامله تا روز بعد"],["اسپرد","Spread","فاصله قیمت خرید و فروش؛ حق کارگزار"],["قیمت فروش (تقاضا)","Bid","خط پایین؛ قیمتی که با آن می‌فروشید"],["قیمت خرید (عرضه)","Ask","خط بالا؛ قیمتی که با آن می‌خرید"],["عرضه و تقاضا","Supply & Demand","عامل حرکت قیمت در بازار"],["پیپ","Pip","واحد تغییر قیمت"],["لات","Lot","واحد حجم معامله؛ با ۱ لات هر واحد = ۱۰ دلار"],["پشتیبانی فارسی","Persian Support","پاسخ‌گویی کارگزاری به زبان فارسی"],["سابقه و نظرات معامله‌گران","Track Record & Trader Reviews","تجربه مشتریان قبلی کارگزاری"],["پلتفرم معاملاتی","Trading Platform","نرم‌افزاری که در آن معامله می‌کنید"],["تریدینگ‌ویو","TradingView","سایت نمودار و تحلیل با امکانات بصری قوی"],["فارکس‌فکتوری","Forex Factory","سایت اخبار و تقویم اقتصادی فارکس"],["تقویم اقتصادی","Economic Calendar","زمان‌بندی انتشار اخبار و رویدادهای اقتصادی"],["بانک مرکزی","Central Bank","نهاد سیاست‌گذار پولی هر کشور"],["فدرال رزرو","Federal Reserve Board (FED)","بانک مرکزی آمریکا"],["بانک مرکزی اروپا","European Central Bank (ECB)","بانک مرکزی حوزه یورو"],["بانک مرکزی ژاپن","Bank of Japan (BOJ)","بانک مرکزی ژاپن"],["بانک مرکزی انگلیس","Bank of England (BOE)","بانک مرکزی بریتانیا"],["بانک مرکزی کانادا","Bank of Canada (BOC)","بانک مرکزی کانادا"],["بانک مرکزی استرالیا","Reserve Bank of Australia (RBA)","بانک مرکزی استرالیا"],["بانک مرکزی نیوزلند","Reserve Bank of New Zealand (RBNZ)","بانک مرکزی نیوزلند"],["بانک مرکزی سوئیس","Swiss National Bank (SNB)","بانک مرکزی سوئیس"],["مردم عادی","Retail Traders","معامله‌گران خرد با حساب کوچک","جلسه ۳","3-Fundamental%28Part2%29-Actors.html#glossary","جلسه ۳ — تحلیل فاندامنتال، قسمت ۲: بازیگران بازار"],["بازار","Market","موضوع ویدیو ۲","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["شماره حساب","Login (Account Number)","شناسه حساب معاملاتی","جلسه ۱۲","12-Softwares%28Part2%29-MT4%28Part1%29-Install%20and%20%20Files.html#glossary","جلسه ۱۲ — نرم‌افزارها، قسمت ۲ — متاتریدر ۴ (بخش ۱): نصب و منوی File"],["متاتریدر","MetaTrader","نرم‌افزار معاملاتی دوره","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["معامله‌گری","Trading","کسب سود از خرید و فروش در بازار","جلسه ۴","4-Definitions%28Part2%29-Make%20Money%20Solutions.html#glossary","جلسه ۴ — تعاریف، قسمت ۲: راه‌های درآمدزایی از بازارهای مالی"],["بازار جهانی","Global Market","بازار مالی بین‌المللی (ارز، سهام، کالا)","جلسه ۲","2-Definitions%28Part1%29-Market.html#glossary","جلسه ۲ — تعاریف، قسمت ۱: بازار جهانی چیست؟"],["خرید","Buy","معامله با انتظار بالا رفتن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["فروش","Sell","معامله با انتظار پایین آمدن قیمت","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["حجم معامله","Volume / Lot Size","تعداد لات در یک معامله","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["ین ژاپن","Japanese Yen (JPY)","ارز ژاپن؛ موضوع مثال کاهش نرخ بهره","جلسه ۳","3-Fundamental%28Part2%29-Actors.html#glossary","جلسه ۳ — تحلیل فاندامنتال، قسمت ۲: بازیگران بازار"],["ارزها","Currencies","جفت‌ارزهای فارکس","جلسه ۵۲","52-%20How%20To%20Trade%28Part3%29-MultiTimeFrame.html#glossary","جلسه ۵۲ — چگونه معامله کنیم، قسمت ۳: معامله چندتایم‌فریمی"],["نرخ بهره","Interest Rate","ابزار اصلی سیاست پولی","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"]],"k":{"کارگزاری":0,"broker":0,"فارکس":1,"forex(foreignexchange)":1,"forex":1,"اهرم":2,"leverage":2,"اعتبار":3,"credit":3,"حسابمعاملاتی":4,"tradingaccount":4,"پرفکتمانی":5,"perfectmoney":5,"وبمانی":6,"webmoney":6,"واریزوبرداشتریالی":7,"rialdeposit/withdrawal":7,"صرافی":8,"exchangeoffice":8,"متاتریدر4":9,"metatrader4(mt4)":9,"metatrader4":9,"نهادنظارتی":10,"regulator/regulatorybody":10,"سازمانبورسواوراقبهادار":11,"securities&exchangeorganization(seo)":11,"securities&exchangeorganization":11,"finra":-13,"financialindustryregulatoryauthority":12,"fca":-14,"financialconductauthority":13,"fsa":-15,"financialservicesagency":14,"finma":-16,"swissfinancialmarketsupervisoryauthority":15,"bafin":16,"federalfinancialsupervisoryauthority":16,"cysec":17,"cyprussecuritiesandexchangecommission":17,"کمیسیون/کارمزد":18,"commission":18,"بورسایران":19,"tehranstockexchange":19,"فرابورس":20,"iranfarabourse(ifb)":20,"iranfarabourse":20,"شرکتسپردهگذاری":21,"centraldepository":21,"مالیات":22,"taxes":22,"سواپ":23,"swap":23,"اسپرد":24,"spread":24,"قیمتفروش(تقاضا)":25,"قیمتفروش":25,"bid":25,"قیمتخرید(عرضه)":26,"قیمتخرید":26,"ask":26,"عرضهوتقاضا":27,"supply&demand":27,"پیپ":28,"pip":28,"لات":29,"lot":29,"پشتیبانیفارسی":30,"persiansupport":30,"سابقهونظراتمعاملهگران":31,"trackrecord&traderreviews":31,"پلتفرممعاملاتی":32,"tradingplatform":32,"تریدینگویو":33,"tradingview":33,"فارکسفکتوری":34,"forexfactory":34,"تقویماقتصادی":35,"economiccalendar":35,"بانکمرکزی":36,"centralbank":36,"فدرالرزرو":37,"federalreserveboard(fed)":37,"federalreserveboard":37,"بانکمرکزیاروپا":38,"europeancentralbank(ecb)":38,"europeancentralbank":38,"بانکمرکزیژاپن":39,"bankofjapan(boj)":39,"bankofjapan":39,"بانکمرکزیانگلیس":40,"bankofengland(boe)":40,"bankofengland":40,"بانکمرکزیکانادا":41,"bankofcanada(boc)":41,"bankofcanada":41,"بانکمرکزیاسترالیا":42,"reservebankofaustralia(rba)":42,"reservebankofaustralia":42,"بانکمرکزینیوزلند":43,"reservebankofnewzealand(rbnz)":43,"reservebankofnewzealand":43,"بانکمرکزیسوئیس":44,"swissnationalbank(snb)":44,"swissnationalbank":44,"foreignexchange":1,"rialdeposit":7,"mt4":-10,"regulatorybody":10,"seo":-12,"کمیسیون":18,"کارمزد":18,"ifb":-21,"تقاضا":25,"عرضه":26,"fed":-38,"ecb":-39,"boj":-40,"boe":-41,"boc":-42,"rba":-43,"rbnz":-44,"snb":-45,"retailtraders":45,"market":46,"accountnumber":47,"metatrader":48,"trading":49,"globalmarket":50,"buy":51,"sell":52,"volume/lotsize":53,"jpy":-55,"currencies":55,"interestrate":56},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(Swiss\\s+Financial\\s+Market\\s+Supervisory\\s+Authority|Cyprus\\s+Securities\\s+and\\s+Exchange\\s+Commission|Securities\\s+&\\s+Exchange\\s+Organization\\s+\\(SEO\\)|Federal\\s+Financial\\s+Supervisory\\s+Authority|Financial\\s+Industry\\s+Regulatory\\s+Authority|Reserve\\s+Bank\\s+of\\s+New\\s+Zealand\\s+\\(RBNZ\\)|Securities\\s+&\\s+Exchange\\s+Organization|Reserve\\s+Bank\\s+of\\s+Australia\\s+\\(RBA\\)|Track\\s+Record\\s+&\\s+Trader\\s+Reviews|European\\s+Central\\s+Bank\\s+\\(ECB\\)|Federal\\s+Reserve\\s+Board\\s+\\(FED\\)|Financial\\s+Conduct\\s+Authority|Regulator\\s+\\/\\s+Regulatory\\s+Body|Reserve\\s+Bank\\s+of\\s+New\\s+Zealand|سازمان[\\s\\u200c]*بورس[\\s\\u200c]*و[\\s\\u200c]*اوراق[\\s\\u200c]*بهادار|Financial\\s+Services\\s+Agency|Reserve\\s+Bank\\s+of\\s+Australia|Rial\\s+Deposit\\s+\\/\\s+Withdrawal|Swiss\\s+National\\s+Bank\\s+\\(SNB\\)|سابقه[\\s\\u200c]*و[\\s\\u200c]*نظرات[\\s\\u200c]*معامله[\\s\\u200c]*گران|Forex\\s+\\(Foreign\\s+Exchange\\)|Iran\\s+Fara\\s+Bourse\\s+\\(IFB\\)|Bank\\s+of\\s+England\\s+\\(BOE\\)|European\\s+Central\\s+Bank|Federal\\s+Reserve\\s+Board|Tehran\\s+Stock\\s+Exchange|Bank\\s+of\\s+Canada\\s+\\(BOC\\)|وار[یيى]ز[\\s\\u200c]*و[\\s\\u200c]*برداشت[\\s\\u200c]*ر[یيى]ال[یيى]|Bank\\s+of\\s+Japan\\s+\\(BOJ\\)|Swiss\\s+National\\s+Bank|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*استرال[یيى]ا|Central\\s+Depository|MetaTrader\\s+[4۴٤]\\s+\\(MT[4۴٤]\\)|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*ن[یيى]وزلند|Economic\\s+Calendar|Volume\\s+\\/\\s+Lot\\s+Size|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*انگل[یيى]س|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*[کك]انادا|ق[یيى]مت[\\s\\u200c]*فروش[\\s\\u200c]*\\(تقاضا\\)|Foreign\\s+Exchange|Iran\\s+Fara\\s+Bourse|Trading\\s+Platform|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*اروپا|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*سوئ[یيى]س|شر[کك]ت[\\s\\u200c]*سپرده[\\s\\u200c]*گذار[یيى]|ق[یيى]مت[\\s\\u200c]*خر[یيى]د[\\s\\u200c]*\\(عرضه\\)|[کك]م[یيى]س[یيى]ون[\\s\\u200c]*\\/[\\s\\u200c]*[کك]ارمزد|Bank\\s+of\\s+England|Exchange\\s+Office|Persian\\s+Support|Regulatory\\s+Body|Supply\\s+&\\s+Demand|Trading\\s+Account|بان[کك][\\s\\u200c]*مر[کك]ز[یيى][\\s\\u200c]*ژاپن|پلتفرم[\\s\\u200c]*معاملات[یيى]|Account\\s+Number|Bank\\s+of\\s+Canada|Retail\\s+Traders|پشت[یيى]بان[یيى][\\s\\u200c]*فارس[یيى]|Bank\\s+of\\s+Japan|Forex\\s+Factory|Global\\s+Market|Interest\\s+Rate|Perfect\\s+Money|تقو[یيى]م[\\s\\u200c]*اقتصاد[یيى]|حساب[\\s\\u200c]*معاملات[یيى]|Central\\s+Bank|MetaTrader\\s+[4۴٤]|Rial\\s+Deposit|عرضه[\\s\\u200c]*و[\\s\\u200c]*تقاضا|فار[کك]س[\\s\\u200c]*ف[کك]تور[یيى]|TradingView|تر[یيى]د[یيى]نگ[\\s\\u200c]*و[یيى]و|نهاد[\\s\\u200c]*نظارت[یيى]|Commission|Currencies|MetaTrader|بان[کك][\\s\\u200c]*مر[کك]ز[یيى]|بورس[\\s\\u200c]*ا[یيى]ران|فدرال[\\s\\u200c]*رزرو|متاتر[یيى]در[\\s\\u200c]*[4۴٤]|پرف[کك]ت[\\s\\u200c]*مان[یيى]|ق[یيى]مت[\\s\\u200c]*خر[یيى]د|ق[یيى]مت[\\s\\u200c]*فروش|Leverage|WebMoney|[کك]ارگزار[یيى]|Trading|فرابورس|وب[\\s\\u200c]*مان[یيى]|[کك]م[یيى]س[یيى]ون|Broker|Credit|Market|Spread|اعتبار|مال[یيى]ات|[کك]ارمزد|BaFin|CySEC|FINMA|FINRA|Forex|Taxes|اسپرد|تقاضا|صراف[یيى]|فار[کك]س|RBNZ|Sell|Swap|اهرم|سواپ|عرضه|Ask|BOC|BOE|BOJ|Bid|Buy|ECB|FCA|FED|FSA|IFB|JPY|Lot|MT[4۴٤]|Pip|RBA|SEO|SNB|لات|پ[یيى]پ)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>

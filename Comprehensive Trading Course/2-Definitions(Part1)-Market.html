@@ -106,6 +106,23 @@ table.gloss td:nth-child(2) .en{white-space:normal}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 @media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
 @media print{.hn-top,.hn-pager{display:none!important}}
+
+.gt{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.gt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.gt-pop{position:absolute;z-index:50;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:8px 14px 9px;box-shadow:0 10px 30px rgba(20,10,30,.25);font-size:.9rem;font-weight:400;line-height:1.8;text-align:right;direction:rtl;white-space:normal}
+.gt-pop[hidden]{display:none}
+.gt-pop:focus{outline:none}
+.gt-pop::before{content:"";position:absolute;top:-9px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+.gt-pop.up{border-top:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gt-pop.up::before{top:auto;bottom:-9px;border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.gt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.gt-fa{color:var(--accent);font-size:1rem}
+.gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
+.gt-d{margin:2px 0 0}
+.gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+.gt-f a{color:var(--gold);font-weight:700}
+.gt-f a:hover{text-decoration:underline}
+@media print{.gt{background:none}.gt-pop{display:none!important}}
 </style>
 <!-- handouts-nav:style:end -->
 </head>
@@ -398,5 +415,83 @@ let _st=[];
 window.addEventListener('beforeprint',()=>{_st=[...qs()].map(d=>d.open);qs().forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>{qs().forEach((d,i)=>d.open=_st[i]);});
 </script>
+<!-- handouts-nav:terms:start -->
+<script>(function(){"use strict";
+var D={"e":[["بازار جهانی","Global Market","بازار مالی بین‌المللی (ارز، سهام، کالا)"],["بازار مالی","Financial Market","بازاری برای مبادله دارایی‌های مالی"],["فارکس","Forex (Foreign Exchange)","بازار تبادل ارز"],["معامله‌گر","Trader","کسی که با خرید و فروش از نوسان قیمت سود می‌برد"],["دی‌تریدر","Day Trader","معامله‌گری که هر روز معامله می‌کند"],["نوسان","Volatility","بالا و پایین شدن قیمت"],["نظام برتون وودز","Bretton Woods System","نظام پولی پس از جنگ جهانی دوم بر پایه طلا–دلار"],["صندوق بین‌المللی پول","International Monetary Fund (IMF)","نهاد حاصل از برتون وودز"],["گروه بانک جهانی","World Bank Group","نهاد حاصل از برتون وودز"],["پایه طلا–دلار","Gold–Dollar Standard","وابستگی ارزها به طلا و دلار"],["مداخله بانک مرکزی","Central Bank Intervention","خرید یا فروش ارز برای کنترل نرخ"],["ذخایر طلا","Gold Reserves","طلای پشتوانه ارز"],["تراز پرداخت‌ها","Balance of Payments","خلاصه تراکنش‌های مالی یک کشور با جهان"],["نرخ ارز شناور","Floating Exchange Rate","نرخ ارزی که عرضه و تقاضا تعیین می‌کند"],["نرخ ارز شناور مدیریت‌شده","Managed Floating Exchange Rate","نرخ شناور با امکان دخالت محدود"],["عرضه و تقاضا","Supply & Demand","عامل تعیین قیمت در بازار آزاد"],["صندوق سرمایه‌گذاری","Investment Fund","راه غیرمستقیم اتصال افراد به بازار"],["کمیسیون","Commission","کارمزد معامله"],["اسپرد","Spread","اختلاف قیمت خرید و فروش"],["سشن معاملاتی","Trading Session","بازه فعالیت یک مرکز مالی (اقیانوسیه، توکیو، نیویورک…)"],["سوینگ‌گیری","Swing Trading","گرفتن بخشی از موج روزانه در چند ساعت"],["شاخص داوجونز","Dow Jones","شاخص سهام آمریکا"],["چارت","Chart","نمودار قیمت"],["حجم معاملات","Trading Volume","مقدار پولی که در بازار مبادله می‌شود"],["بازار بین‌بانکی","Interbank Market","بازاری که بانک‌ها در آن با هم معامله می‌کنند"],["ارزش بازار","Market Capitalization","ارزش کل دارایی‌های یک بازار (متفاوت با حجم تراکنش)"],["جفت‌ارز","Currency Pair","نرخ یک ارز در برابر ارز دیگر"],["جفت‌ارز کراس","Cross Pair","جفت‌ارز بدون دلار آمریکا"],["متاتریدر","MetaTrader","نرم‌افزار معاملاتی دوره"],["سهام","Stocks","سهم شرکت‌ها"],["سی‌اف‌دی","CFD (Contract for Difference)","قرارداد مابه‌التفاوت روی دارایی"],["شاخص بورس","Stock Index",["شاخص مجموعه‌ای از سهام (مانند ","DAX",")"]],["نفت برنت / نفت خام","Brent / Crude Oil","ابزارهای معاملاتی انرژی"],["اونس جهانی طلا","XAUUSD","قیمت هر اونس طلا به دلار"],["حساب دمو","Demo Account","حساب آزمایشی با پول مجازی"],["حساب واقعی","Real Account","حساب با پول واقعی"],["نمودار سودآوری","Track Record","سابقه عملکرد برای جذب سرمایه"],["جذب سرمایه","Investor Funding","معامله با سرمایه سرمایه‌گذار و تقسیم سود"],["لوریج (ضریب)","Leverage","ضریب اعتبار معاملاتی نسبت به سرمایه"],["اعتبار","Credit","حجم قابل معامله ناشی از لوریج"],["بروکر","Broker","کارگزار واسط بین معامله‌گر و بازار"],["حد ضرر","Stop Loss","سطح خروج با زیان محدود"],["حد سود","Take Profit","سطح خروج با سود"],["بازار دوطرفه","Two-way Market","بازاری که هم با خرید و هم با فروش سود می‌دهد"],["خرید / فروش","Buy (Long) / Sell (Short)","دو جهت پوزیشن معاملاتی"],["بیت‌کوین","Bitcoin (BTC)","رمزارز؛ مثال روند نزولی"],["تورم","Inflation","افزایش عمومی سطح قیمت‌ها","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["بازار","Market","موضوع ویدیو ۲","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["سشن نیویورک","New York Session","ساعات فعالیت بازار آمریکا","جلسه ۱۹","19-PriceAction%28Part5%29-Support%20and%20Resistance.html#glossary","جلسه ۱۹ — پرایس اکشن، قسمت ۵: سطوح حمایت و مقاومت"],["طلا","Gold (XAUUSD)","طلا در برابر دلار","جلسه ۱۹","19-PriceAction%28Part5%29-Support%20and%20Resistance.html#glossary","جلسه ۱۹ — پرایس اکشن، قسمت ۵: سطوح حمایت و مقاومت"],["دریافت‌گر","Perceiving (P)","قطب مقابل قضاوت‌گر؛ قسمت بعد","جلسه ۲۵","25-Trading%20Psychology%28Part1%29-MBTI%20%28Part1%29.html#glossary","جلسه ۲۵ — روانشناسی معامله‌گری، قسمت ۱: تیپ‌های شخصیتی MBTI (بخش اول)"],["بیشترین قیمت","High","بالاترین قیمت دیده‌شده در دوره","جلسه ۱۱","11-Definitions%28Part7%29-Candle%20and%20TimeFrame.html#glossary","جلسه ۱۱ — تعاریف، قسمت ۷: کندل و تایم‌فریم"],["بورس","Stock Market","بازار سرمایه‌گذاری در سهام","جلسه ۱","1-Fundamental%28Part1%29-Cycle.html#glossary","جلسه ۱ — تحلیل فاندامنتال، قسمت ۱: چرخه اقتصادی"],["بورس ایران","Tehran Stock Exchange","بازار کوچک داخلی؛ مقایسه با بازار جهانی","جلسه ۳","3-Fundamental%28Part2%29-Actors.html#glossary","جلسه ۳ — تحلیل فاندامنتال، قسمت ۲: بازیگران بازار"],["ین ژاپن","Japanese Yen (JPY)","ارز ژاپن؛ موضوع مثال کاهش نرخ بهره","جلسه ۳","3-Fundamental%28Part2%29-Actors.html#glossary","جلسه ۳ — تحلیل فاندامنتال، قسمت ۲: بازیگران بازار"],["شاخص‌ها","Indices","موضوع ویدیو ۵۰","جلسه ۰","0-%20Intro.html#glossary","جلسه ۰ — مقدمه دوره: نقشه راه دوره جامع معامله‌گری"],["شاخص بورس آلمان","DAX (GER30)","شاخص ۳۰ شرکت بزرگ آلمان","جلسه ۱۲","12-Softwares%28Part2%29-MT4%28Part1%29-Install%20and%20%20Files.html#glossary","جلسه ۱۲ — نرم‌افزارها، قسمت ۲ — متاتریدر ۴ (بخش ۱): نصب و منوی File"],["سرمایه","Capital","کل پولی که برای معامله در نظر گرفته‌اید","جلسه ۶","6-Definitions%28Part4%29-Leverage.html#glossary","جلسه ۶ — تعاریف، قسمت ۴: لوریج (اهرم)"],["استاپ اوت","Stop Out","بستن خودکار پوزیشن‌ها توسط بروکر","جلسه ۵","5-Definitions%28Part3%29-Main%20Concepts.html#glossary","جلسه ۵ — تعاریف، قسمت ۳: مفاهیم اصلی"],["مارجین کال","Margin Call","هشدار کمبود وثیقه","جلسه ۵","5-Definitions%28Part3%29-Main%20Concepts.html#glossary","جلسه ۵ — تعاریف، قسمت ۳: مفاهیم اصلی"]],"k":{"بازارجهانی":0,"globalmarket":0,"بازارمالی":1,"financialmarket":1,"فارکس":2,"forex(foreignexchange)":2,"forex":2,"معاملهگر":3,"trader":3,"دیتریدر":4,"daytrader":4,"نوسان":5,"volatility":5,"نظامبرتونوودز":6,"brettonwoodssystem":6,"صندوقبینالمللیپول":7,"internationalmonetaryfund(imf)":7,"internationalmonetaryfund":7,"گروهبانکجهانی":8,"worldbankgroup":8,"پایهطلا–دلار":9,"gold–dollarstandard":9,"مداخلهبانکمرکزی":10,"centralbankintervention":10,"ذخایرطلا":11,"goldreserves":11,"ترازپرداختها":12,"balanceofpayments":12,"نرخارزشناور":13,"floatingexchangerate":13,"نرخارزشناورمدیریتشده":14,"managedfloatingexchangerate":14,"عرضهوتقاضا":15,"supply&demand":15,"صندوقسرمایهگذاری":16,"investmentfund":16,"کمیسیون":17,"commission":17,"اسپرد":18,"spread":18,"سشنمعاملاتی":19,"tradingsession":19,"سوینگگیری":20,"swingtrading":20,"شاخصداوجونز":21,"dowjones":21,"چارت":22,"chart":22,"حجممعاملات":23,"tradingvolume":23,"بازاربینبانکی":24,"interbankmarket":24,"ارزشبازار":25,"marketcapitalization":25,"جفتارز":26,"currencypair":26,"جفتارزکراس":27,"crosspair":27,"متاتریدر":28,"metatrader":28,"سهام":29,"stocks":29,"سیافدی":30,"cfd(contractfordifference)":30,"cfd":-31,"شاخصبورس":31,"stockindex":31,"نفتبرنت/نفتخام":32,"brent/crudeoil":32,"اونسجهانیطلا":33,"xauusd":-34,"حسابدمو":34,"demoaccount":34,"حسابواقعی":35,"realaccount":35,"نمودارسوداوری":36,"trackrecord":36,"جذبسرمایه":37,"investorfunding":37,"لوریج(ضریب)":38,"لوریج":38,"leverage":38,"اعتبار":39,"credit":39,"بروکر":40,"broker":40,"حدضرر":41,"stoploss":41,"حدسود":42,"takeprofit":42,"بازاردوطرفه":43,"two-waymarket":43,"خرید/فروش":44,"buy(long)/sell(short)":44,"buy/sell":44,"بیتکوین":45,"bitcoin(btc)":45,"bitcoin":45,"foreignexchange":2,"imf":-8,"contractfordifference":30,"نفتبرنت":32,"نفتخام":32,"crudeoil":32,"ضریب":38,"خرید":44,"فروش":44,"long":44,"buy":44,"short":44,"sell":44,"btc":-46,"inflation":46,"market":47,"newyorksession":48,"gold":49,"perceiving":50,"high":51,"stockmarket":52,"tehranstockexchange":53,"jpy":-55,"indices":55,"dax":-57,"capital":57,"stopout":58,"margincall":59},"re":"(^|[^A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])(International\\s+Monetary\\s+Fund\\s+\\(IMF\\)|Managed\\s+Floating\\s+Exchange\\s+Rate|CFD\\s+\\(Contract\\s+for\\s+Difference\\)|International\\s+Monetary\\s+Fund|Buy\\s+\\(Long\\)\\s+\\/\\s+Sell\\s+\\(Short\\)|Central\\s+Bank\\s+Intervention|Forex\\s+\\(Foreign\\s+Exchange\\)|نرخ[\\s\\u200c]*ارز[\\s\\u200c]*شناور[\\s\\u200c]*مد[یيى]ر[یيى]ت[\\s\\u200c]*شده|Contract\\s+for\\s+Difference|Floating\\s+Exchange\\s+Rate|Market\\s+Capitalization|Tehran\\s+Stock\\s+Exchange|Bretton\\s+Woods\\s+System|Gold–Dollar\\s+Standard|صندوق[\\s\\u200c]*ب[یيى]ن[\\s\\u200c]*الملل[یيى][\\s\\u200c]*پول|Balance\\s+of\\s+Payments|صندوق[\\s\\u200c]*سرما[یيى]ه[\\s\\u200c]*گذار[یيى]|نفت[\\s\\u200c]*برنت[\\s\\u200c]*\\/[\\s\\u200c]*نفت[\\s\\u200c]*خام|Brent\\s+\\/\\s+Crude\\s+Oil|مداخله[\\s\\u200c]*بان[کك][\\s\\u200c]*مر[کك]ز[یيى]|Financial\\s+Market|Foreign\\s+Exchange|Interbank\\s+Market|Investor\\s+Funding|New\\s+York\\s+Session|World\\s+Bank\\s+Group|Investment\\s+Fund|Supply\\s+&\\s+Demand|Trading\\s+Session|بازار[\\s\\u200c]*ب[یيى]ن[\\s\\u200c]*بان[کك][یيى]|نظام[\\s\\u200c]*برتون[\\s\\u200c]*وودز|گروه[\\s\\u200c]*بان[کك][\\s\\u200c]*جهان[یيى]|Trading\\s+Volume|Two-way\\s+Market|اونس[\\s\\u200c]*جهان[یيى][\\s\\u200c]*طلا|تراز[\\s\\u200c]*پرداخت[\\s\\u200c]*ها|نمودار[\\s\\u200c]*سودآور[یيى]|Bitcoin\\s+\\(BTC\\)|Currency\\s+Pair|Global\\s+Market|Gold\\s+Reserves|Swing\\s+Trading|نرخ[\\s\\u200c]*ارز[\\s\\u200c]*شناور|پا[یيى]ه[\\s\\u200c]*طلا–دلار|Demo\\s+Account|Real\\s+Account|Stock\\s+Market|Track\\s+Record|بازار[\\s\\u200c]*دوطرفه|جفت[\\s\\u200c]*ارز[\\s\\u200c]*[کك]راس|سشن[\\s\\u200c]*معاملات[یيى]|شاخص[\\s\\u200c]*داوجونز|عرضه[\\s\\u200c]*و[\\s\\u200c]*تقاضا|لور[یيى]ج[\\s\\u200c]*\\(ضر[یيى]ب\\)|Margin\\s+Call|Stock\\s+Index|Take\\s+Profit|بازار[\\s\\u200c]*جهان[یيى]|حجم[\\s\\u200c]*معاملات|خر[یيى]د[\\s\\u200c]*\\/[\\s\\u200c]*فروش|Buy\\s+\\/\\s+Sell|Commission|Cross\\s+Pair|Day\\s+Trader|MetaTrader|Perceiving|Volatility|ارزش[\\s\\u200c]*بازار|بازار[\\s\\u200c]*مال[یيى]|جذب[\\s\\u200c]*سرما[یيى]ه|حساب[\\s\\u200c]*واقع[یيى]|سو[یيى]نگ[\\s\\u200c]*گ[یيى]ر[یيى]|Crude\\s+Oil|Dow\\s+Jones|Inflation|Stop\\s+Loss|ذخا[یيى]ر[\\s\\u200c]*طلا|شاخص[\\s\\u200c]*بورس|معامله[\\s\\u200c]*گر|Leverage|Stop\\s+Out|ب[یيى]ت[\\s\\u200c]*[کك]و[یيى]ن|حساب[\\s\\u200c]*دمو|د[یيى][\\s\\u200c]*تر[یيى]در|س[یيى][\\s\\u200c]*اف[\\s\\u200c]*د[یيى]|متاتر[یيى]در|نفت[\\s\\u200c]*برنت|Bitcoin|Capital|Indices|جفت[\\s\\u200c]*ارز|نفت[\\s\\u200c]*خام|[کك]م[یيى]س[یيى]ون|Broker|Credit|Market|Spread|Stocks|Trader|XAUUSD|اعتبار|حد[\\s\\u200c]*سود|حد[\\s\\u200c]*ضرر|Chart|Forex|Short|اسپرد|برو[کك]ر|فار[کك]س|لور[یيى]ج|نوسان|Gold|High|Long|Sell|خر[یيى]د|سهام|ضر[یيى]ب|فروش|چارت|BTC|Buy|CFD|DAX|IMF|JPY)([\\u064B-\\u065F\\u0670]*(?:\\u200c?(?:هایی|های|ها)|\\u200c(?:ترین|تر|ای|ی|اش|شان)|e?s)?)(?![A-Za-z0-9\\u0621-\\u064A\\u066E-\\u06D3\\u06D5\\u06F0-\\u06FF\\u200c])","g":"../glossary.html"},main=document.querySelector("main.wrap");
+if(!main||!main.closest||!D.e.length)return;
+var RE=new RegExp(D.re,"gi"),SKIP=/^(SCRIPT|STYLE|NAV|HEADER|A|BUTTON|SUMMARY|H1|H2|TH|SELECT|TEXTAREA|INPUT|SVG)$/,
+ SKIPC=["gloss","tl","formula","chip","qbar","lbl","foot"],has=Object.prototype.hasOwnProperty;
+function key(s){return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\s]/g,"")
+ .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ةۀ]/g,"ه").replace(/[أإٱآ]/g,"ا")
+ .replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0;})
+ .replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660;});}
+function skip(el){if(SKIP.test(el.tagName.toUpperCase()))return true;
+ for(var i=0;i<SKIPC.length;i++)if(el.classList.contains(SKIPC[i]))return true;return false;}
+var items=[],sec=0,seen={};
+(function walk(el){for(var n=el.firstChild;n;n=n.nextSibling){
+ if(n.nodeType===3){if(/\S/.test(n.data))items.push([n,sec]);}
+ else if(n.nodeType===1){if(n.tagName==="H2")sec++;if(!skip(n))walk(n);}}})(main);
+items.forEach(function(it){
+ var node=it[0],t=node.data,hits=[],m,s,v,k;
+ RE.lastIndex=0;
+ while((m=RE.exec(t))){
+  s=m.index+m[1].length;k=key(m[2]);v=has.call(D.k,k)?D.k[k]:null;
+  if(v===null||(v<0&&/[a-z]/.test(m[2]))){RE.lastIndex=s+1;continue;}
+  if(v<0)v=-v-1;
+  if(seen[it[1]+"/"+v])continue;
+  seen[it[1]+"/"+v]=1;hits.push([s,s+m[2].length+(m[3]||"").length,v]);}
+ if(!hits.length)return;
+ var f=document.createDocumentFragment(),p=0;
+ hits.forEach(function(h){
+  if(h[0]>p)f.appendChild(document.createTextNode(t.slice(p,h[0])));
+  var g=document.createElement("span");g.className="gt";g.tabIndex=0;g.setAttribute("role","button");
+  g.setAttribute("aria-haspopup","dialog");g.setAttribute("aria-expanded","false");g.setAttribute("data-g",h[2]);
+  g.textContent=t.slice(h[0],h[1]);f.appendChild(g);p=h[1];});
+ if(p<t.length)f.appendChild(document.createTextNode(t.slice(p)));
+ node.parentNode.replaceChild(f,node);});
+var pop=document.createElement("div"),cur=null;
+pop.className="gt-pop";pop.id="gt-pop";pop.hidden=true;pop.tabIndex=-1;
+pop.setAttribute("role","dialog");pop.setAttribute("aria-labelledby","gt-pop-t");
+document.body.appendChild(pop);
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e;}
+function rich(d,parent){(typeof d==="string"?[d]:d).forEach(function(s,i){if(i%2)el("bdi","",s,parent).dir="ltr";else if(s)parent.appendChild(document.createTextNode(s));});}
+function fill(e){
+ pop.textContent="";
+ var h=el("div","gt-h","",pop),f,a;
+ el("b","gt-fa",e[0],h).id="gt-pop-t";el("span","gt-en",e[1],h);rich(e[2],el("p","gt-d","",pop));
+ f=el("div","gt-f","",pop);
+ if(e[3]){a=el("a","","تعریف از "+e[3],f);a.href=e[4];a.title=e[5];}
+ a=el("a","","جستجو در واژه‌نامه",f);a.href=D.g+"#q="+encodeURIComponent(e[1].replace(/\s*\([^)]*\)/g,"").trim());}
+function place(t,y){
+ var rs=t.getClientRects(),r=rs[0]||t.getBoundingClientRect(),i;
+ for(i=0;i<rs.length;i++)if(y>=rs[i].top&&y<=rs[i].bottom){r=rs[i];break;}
+ var vw=document.documentElement.clientWidth,vh=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight,
+  x=Math.max(8,Math.min(r.right-w,vw-w-8)),up=r.bottom+h+14>vh&&r.top>h+14;
+ pop.classList.toggle("up",up);
+ pop.style.left=x+window.pageXOffset+"px";
+ pop.style.top=(up?r.top-h-10:r.bottom+10)+window.pageYOffset+"px";
+ pop.style.setProperty("--ax",Math.max(14,Math.min(w-14,(r.left+r.right)/2-x))+"px");}
+function open(t,y,focus){
+ if(cur)cur.setAttribute("aria-expanded","false");
+ cur=t;fill(D.e[+t.getAttribute("data-g")]);pop.hidden=false;place(t,y);
+ t.setAttribute("aria-expanded","true");t.setAttribute("aria-controls","gt-pop");
+ if(focus)pop.focus({preventScroll:true});}
+function close(back){if(!cur)return;var t=cur;cur=null;pop.hidden=true;t.setAttribute("aria-expanded","false");if(back)t.focus();}
+document.addEventListener("click",function(e){
+ var t=e.target.closest&&e.target.closest(".gt");
+ if(t){if(t===cur)close(false);else open(t,e.clientY,false);return;}
+ if(cur&&!pop.contains(e.target))close(false);});
+document.addEventListener("keydown",function(e){
+ var t=e.target,L;
+ if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("gt")){
+  e.preventDefault();if(t===cur)close(true);else open(t,t.getBoundingClientRect().top+1,true);return;}
+ if(!cur)return;
+ if(e.key==="Escape"){e.preventDefault();close(true);}
+ else if(e.key==="Tab"&&pop.contains(t)){L=pop.querySelectorAll("a");
+  if(e.shiftKey?(t===pop||t===L[0]):t===L[L.length-1]){e.preventDefault();close(true);}}});
+window.addEventListener("resize",function(){if(cur)place(cur,cur.getBoundingClientRect().top+1);});
+window.addEventListener("beforeprint",function(){close(false);});
+})();</script>
+<!-- handouts-nav:terms:end -->
 </body>
 </html>
