@@ -93,7 +93,7 @@ python tools/build_index.py --remove-nav # remove the navigation and tooltips fr
 
 Running it again only rewrites files that actually change. `--remove-nav` returns every handout to exactly its original content.
 
-The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `REPO_URL`, `FAVICON_SVG`), and so are the site address (`SITE_URL`), the risk notice on the home page (`RISK_NOTICE`) and the visit counter (`ANALYTICS_TOKEN`). If the site address changes, update `SITE_URL` and run the script again, because link previews, search engines and the visit counter depend on it.
+The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `REPO_URL`, `FAVICON_SVG`), and so are the site address (`SITE_URL`), the two notes on the home page (`ABOUT_NOTE`, `RISK_NOTICE`) and the visit counter (`ANALYTICS_TOKEN`). If the site address changes, update `SITE_URL` and run the script again, because link previews, search engines and the visit counter depend on it.
 
 ### Adding a handout
 
