@@ -9,9 +9,10 @@ Usage (from anywhere, Python 3.8+ standard library only):
 Outputs, in the repository root:
     index.html     home page: search, lesson-order / topic views, reading progress
     glossary.html  merged Persian-English glossary built from every _glossary_master.tsv
+    search-index.js  text of every handout, loaded by the home page when someone searches
 
 Every handout also gets a small navigation block (index, glossary, previous/next,
-mark-as-read), the tab icon, link preview tags, the visit counter, a "report a mistake"
+mark-as-read), the shared font, the tab icon, link preview tags, the visit counter, a "report a mistake"
 link, the developer credit and click-to-explain term tooltips
 between "handouts-nav" marker comments. Tooltip explanations come from each handout's own glossary table, plus
 English labels of terms explained in other handouts. Re-running replaces those
@@ -49,6 +50,8 @@ COLLECTIONS = [
 GLOSSARY_TSV = "_glossary_master.tsv"
 INDEX_FILE = "index.html"
 GLOSSARY_FILE = "glossary.html"
+SEARCH_FILE = "search-index.js"  # a script, not JSON, because browsers block fetch() on pages opened from a folder
+FONT_FILE = "fonts/Vazirmatn-33.0.3.woff2"  # keep the version in the name: browsers cache it for a year (_headers)
 READ_KEY = "handouts.read.v1"
 LAST_KEY = "handouts.last.v1"
 VIEW_KEY = "handouts.view.v1"
@@ -74,12 +77,15 @@ NAV_BLOCK_RE = re.compile(
 )
 GLOSS_TABLE_RE = re.compile(r'<table class="gloss">(.*?)</table>', re.S)
 ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+HEADING_RE = re.compile(r'<h2\b([^>]*)>(.*?)</h2>', re.S)
+BLOCK_END_RE = re.compile(r"</?(?:address|blockquote|details|div|figcaption|figure|h[1-6]|li|ol|p|summary|table|tbody|thead|tr|ul)\b[^>]*>")
 CELL_RE = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 EN_SPAN_RE = re.compile(r'<span class="en">(.*?)</span>', re.S)
 TAG_RE = re.compile(r"<[^>]+>")
 NUM_RE = re.compile(r"^\s*(\d+)\s*-\s*(.*)$")
 TOPIC_RE = re.compile(r"^([A-Za-z][A-Za-z ]*?)\s*\(\s*Part\s*(\d+)\s*\)")
 LATIN_RE = re.compile(r"([A-Za-z][A-Za-z0-9.&/+-]*(?: [A-Za-z0-9][A-Za-z0-9.&/+-]*)*)")
+CELL_GAP = "·"  # between the cells of a table row in the search text
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 # Keep in sync with norm() in NORM_JS below.
@@ -101,6 +107,15 @@ def ltr_segments(fragment):
     parts = [re.sub(r"\s+", " ", html.unescape(TAG_RE.sub("", p))) for p in EN_SPAN_RE.split(fragment)]
     parts[0], parts[-1] = parts[0].lstrip(), parts[-1].rstrip()
     return parts[0] if len(parts) == 1 else parts
+
+
+def text_blocks(fragment):
+    """Readable text of a piece of a handout, one line per paragraph, list item or table row."""
+    text = re.sub(r"\s+", " ", re.sub(r"<(script|style|button)\b.*?</\1>", " ", fragment, flags=re.S))
+    text = re.sub(r"</t[dh]>\s*<t[dh]\b[^>]*>", f" {CELL_GAP} ", text)
+    text = re.sub(r'<br\b[^>]*>|<span class="(?:sub|lbl)">', " ", BLOCK_END_RE.sub("\n", text))
+    lines = (re.sub(r"\s+", " ", html.unescape(TAG_RE.sub("", line))).strip() for line in text.split("\n"))
+    return [line for line in lines if line.strip(f" {CELL_GAP}")]
 
 
 def norm(text):
@@ -331,6 +346,7 @@ class Handout:
         body = src[max(start, 0):end if end > 0 else len(src)]
         body = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S)
         self.text = re.sub(r"\s+", " ", html.unescape(TAG_RE.sub(" ", body)))
+        self.sections = self._sections(body)
 
         if self.coll["order"] is None:
             m = NUM_RE.match(self.stem)
@@ -342,6 +358,27 @@ class Handout:
             else:
                 warn(f"{self.id}: file name does not start with a lesson number")
                 self.topic = "Other"
+
+    def _sections(self, body):
+        """[anchor, title, English title, video time, text] for each <h2>, for the full-text search.
+        The timeline only repeats the section titles, so it is left out."""
+        def part(cls, inner):
+            m = re.search(rf'<span class="{cls}">(.*?)</span>(?=\s*<span class="(?:t|ten|chip)">|\s*$)', inner, re.S)
+            return plain(m.group(1)) if m else ""
+
+        heads, out = list(HEADING_RE.finditer(body)), []
+        for i, m in enumerate(heads):
+            chunk = body[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(body)]
+            if '<table class="tl">' in chunk:
+                continue
+            anchor = re.search(r'\bid="([^"]+)"', m.group(1))
+            title = part("t", m.group(2)) or plain(m.group(2))
+            text = "\n".join(text_blocks(chunk))
+            if text:
+                out.append([anchor.group(1) if anchor else "", title, part("ten", m.group(2)), part("chip", m.group(2)), text])
+        if not out:
+            warn(f"{self.id}: no <h2> sections found, its text is not searchable")
+        return out
 
     @property
     def is_lesson(self):
@@ -560,6 +597,14 @@ def credit_html():
     return f'<div class="credit" lang="en"><span>Developed by <b>{esc(DEVELOPER)}</b></span>{link}{repo}</div>\n'
 
 
+def font_css(prefix=""):
+    """Vazirmatn (all weights in one file), shared by every page and downloaded once."""
+    return (
+        f'@font-face{{font-family:"Vazirmatn";src:url("{prefix}{FONT_FILE}") format("woff2");'
+        "font-weight:100 900;font-style:normal;font-display:swap}\n"
+    )
+
+
 BASE_CSS = r"""
 :root{--ink:#231a2b;--muted:#6e6378;--accent:#2d1a3d;--gold:#b07a12;--chip:#fdf1da;--chipink:#8a5a00;--soft:#f4eef8;--line:#e6deec;--bg:#fff;--card:#2d1a3d;--cardink:#fff;--cardhi:#ffc861;--ok:#1f8a55}
 @media (prefers-color-scheme: dark){:root{--ink:#ece6f1;--muted:#a99fb3;--accent:#d9c8ea;--gold:#f0b54a;--chip:#3a2f1c;--chipink:#f6cf86;--soft:#2a2233;--line:#3a3044;--bg:#17121c;--card:#2a1f36;--cardink:#f3eef7;--cardhi:#ffc861;--ok:#2fae6d}}
@@ -624,7 +669,7 @@ def page(title, description, path, body_attrs, css, body, script):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {meta_html(title, description, path, "website")}{FAVICON}
-<style>{BASE_CSS}{CREDIT_CSS}{css}</style>
+<style>{font_css()}{BASE_CSS}{CREDIT_CSS}{css}</style>
 </head>
 <body{body_attrs}>
 <main class="wrap">
@@ -679,13 +724,29 @@ body[data-view="order"] .v-topic,body[data-view="topic"] .v-order{display:none}
 .grp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:1.05rem;color:var(--accent);margin:22px 0 10px}
 .grp-h .en{font-size:.78rem;font-weight:500;color:var(--muted)}
 .grp-h .gm{margin-right:auto;font-size:.75rem;font-weight:500;color:var(--muted)}
+.sum{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.sum a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#text{scroll-margin-top:80px}
+.res{list-style:none;margin:0;padding:0}
+.res>li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+.res .rh{display:flex;gap:10px;align-items:baseline;font-weight:700;color:var(--accent);line-height:1.65}
+.res .rh .num{color:var(--gold);font-weight:800}
+.res .rh a:hover,.hit:hover .ht{text-decoration:underline;text-underline-offset:4px}
+.hit{display:block;margin-top:6px;padding:5px 12px;border-right:3px solid var(--line)}
+.hit:hover,.hit:focus-visible{background:var(--soft);border-color:var(--gold)}
+.hit .ht{font-size:.84rem;font-weight:700;color:var(--accent)}
+.hit .tm{font-size:.72rem;color:var(--muted);margin-right:8px}
+.hit .sn{display:block;font-size:.86rem;line-height:1.8;overflow-wrap:anywhere}
+mark{background:var(--chip);color:var(--chipink);font-weight:700;border-radius:3px}
+.more-b{font:inherit;font-size:.8rem;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:1px 14px;margin-top:8px;cursor:pointer}
+.more-b:hover{border-color:var(--accent)}
 @media print{.card .rd{display:none}.card{break-inside:avoid}}
 """
 
 INDEX_JS = r"""
 var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
-var cards=$$(".card"),q=$("#q"),unread=$("#unread"),state={q:[],topic:"",unread:false},ids=[];
-cards.forEach(function(c){if(ids.indexOf(c.dataset.id)<0)ids.push(c.dataset.id);});
+var cards=$$(".card"),q=$("#q"),unread=$("#unread"),state={q:[],topic:"",unread:false},ids=[],byId={};
+cards.forEach(function(c){if(ids.indexOf(c.dataset.id)<0){ids.push(c.dataset.id);byId[c.dataset.id]=c;}});
 function has(r,id){return r.indexOf(id)>=0;}
 function paint(){
  var r=readList(),n=ids.filter(function(id){return has(r,id);}).length;
@@ -709,19 +770,128 @@ function filter(){
   c.hidden=!ok;});
  $$(".grp").forEach(function(g){g.hidden=!$$(".card",g).some(function(c){return !c.hidden;});});
  $$(".coll").forEach(function(s){var scope=$(view==="topic"?".v-topic":".v-order",s)||s,k=$$(".card",scope).filter(function(c){return !c.hidden;}).length;s.hidden=!k;total+=k;});
- $("#empty").hidden=total>0;
+ searchText(total);
 }
+/* Full-text search. The handouts' text is loaded the first time the search box is used. */
+var T=null,loading=0,timer=0,SHOWN=10,HITS=3,shown=SHOWN,box=$("#text"),sum=$("#sum"),
+ LET="A-Za-z0-9\\u0621-\\u064A\\u0660-\\u0669\\u066E-\\u06D3\\u06F0-\\u06F9",MARKS="[\\u064B-\\u065F\\u0670\\u0640\\u200B-\\u200F]*",
+ FORMS={"ی":"یيى","ک":"کك","ه":"هةۀ","ا":"اأإٱآ"},LATIN=/([A-Za-z][A-Za-z0-9.&\/+-]*(?: [A-Za-z0-9][A-Za-z0-9.&\/+-]*)*)/;
+function load(){
+ if(loading)return;loading=1;
+ var s=document.createElement("script");s.src=__SEARCH__;
+ s.onload=function(){T=window.HANDOUT_TEXT||null;loading=T?2:3;filter();};
+ s.onerror=function(){loading=3;s.parentNode.removeChild(s);filter();};
+ document.head.appendChild(s);}
+/* Pattern for normalized text that also finds the other spellings norm() treats as equal, in the original text.
+   Matches start at a word; a longer word also matches when the text has a space inside it. */
+function pattern(t){
+ var gap=MARKS+(t.replace(/ /g,"").length>4?" ?"+MARKS:"");
+ return (new RegExp("["+LET+"]").test(t.charAt(0))?"(^|[^"+LET+"])":"()")+"("+t.split("").map(function(c){
+  if(c===" ")return "[\\s\\u200c]+";
+  if(/\d/.test(c))return "["+c+String.fromCharCode(0x6F0+ +c)+String.fromCharCode(0x660+ +c)+"]";
+  return FORMS[c]?"["+FORMS[c]+"]":c.replace(/[\\^$.|?*+()[\]{}\/-]/g,"\\$&");}).join(gap)+")";}
+function ranges(re,s){var out=[],m;re.lastIndex=0;while((m=re.exec(s))){var a=m.index+m[1].length;out.push([a,a+m[2].length]);if(re.lastIndex===m.index)re.lastIndex++;}return out;}
+function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+/* Writes text with the matches marked and Latin runs isolated, so mixed Persian and English keep their order. */
+function rich(s,marks,parent){
+ var at=0;
+ s.split(LATIN).forEach(function(run,i){
+  if(!run)return;
+  var end=at+run.length,to=i%2?el("bdi","","",parent):parent,p=at;if(i%2)to.dir="ltr";
+  marks.forEach(function(r){var a=Math.max(r[0],p),b=Math.min(r[1],end);if(a>=b)return;
+   if(a>p)to.appendChild(document.createTextNode(s.slice(p,a)));el("mark","",s.slice(a,b),to);p=b;});
+  if(p<end)to.appendChild(document.createTextNode(s.slice(p,end)));at=end;});}
+function merge(list){list.sort(function(a,b){return a[0]-b[0]||b[1]-a[1];});var out=[];list.forEach(function(r){var l=out[out.length-1];if(l&&r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else out.push(r.slice());});return out;}
+function cut(s,i,dir){while(i>0&&i<s.length&&s.charAt(dir<0?i-1:i)!==" ")i+=dir;return i;}
+/* The paragraph that fits the search best: the exact phrase first, then the most search words. */
+function snippet(text,q){
+ var best=null;
+ text.split("\n").forEach(function(line){
+  var score=(q.phrase&&count(q.phrase,line)?100:0)+q.words.filter(function(re){return count(re,line);}).length;
+  if(score&&(!best||score>best.score))best={score:score,line:line,marks:marks(line,q)};});
+ if(!best)best={line:text.split("\n")[0],marks:[]};
+ var s=best.line,m=best.marks[0]||[0,0],a=m[0]>70?cut(s,m[0]-60,-1):0,b=s.length-a>230?cut(s,Math.max(a+200,m[1]),1):s.length;
+ best.text=(a?"… ":"")+s.slice(a,b)+(b<s.length?" …":"");
+ var shift=(a?2:0)-a;
+ best.show=best.marks.filter(function(r){return r[1]<=b;}).map(function(r){return [r[0]+shift,r[1]+shift];});
+ /* A few words around the match, for a link that scrolls to them (ignored by browsers without support). */
+ if(best.marks.length){
+  var lo=s.lastIndexOf(" · ",m[0]),hi=s.indexOf(" · ",m[1]);lo=lo<0?0:lo+3;hi=hi<0?s.length:hi;
+  best.near=s.slice(Math.max(lo,cut(s,Math.max(lo,m[0]-15),-1)),Math.min(hi,cut(s,Math.min(hi,m[1]+25),1))).trim();}
+ return best;}
+function count(re,s){var m;re.lastIndex=0;m=s.match(re);return m?m.length:0;}
+function find(q){
+ var r=readList(),out=[];
+ T.forEach(function(h){
+  var c=byId[h[0]];
+  if(!c||(state.topic&&c.dataset.topic!==state.topic)||(state.unread&&has(r,h[0])))return;
+  var hits=[];
+  h[1].forEach(function(s){
+   var head=s[1]+" "+s[2],score=0;
+   for(var i=0;i<q.words.length;i++){var a=count(q.words[i],head),b=count(q.words[i],s[4]);if(!a&&!b)return;score+=(a?15:0)+Math.min(b,8);}
+   if(q.phrase)score+=(count(q.phrase,head)?30:0)+Math.min(count(q.phrase,s[4]),8)*4;
+   hits.push({s:s,score:score});});
+  if(!hits.length)return;
+  hits.sort(function(a,b){return b.score-a.score;});
+  out.push({c:c,hits:hits,score:hits[0].score+Math.min(hits.length,10)});});
+ return out.sort(function(a,b){return b.score-a.score;});}
+function marks(s,q){var all=q.phrase?ranges(q.phrase,s):[];if(!all.length)q.words.forEach(function(re){all=all.concat(ranges(re,s));});return merge(all);}
+function hitLink(h,href,q,parent){
+ var s=h.s,sn=snippet(s[4],q),a=el("a","hit","",parent),t=el("span","ht","",a);
+ a.href=href+(s[0]||sn.near?"#"+s[0]:"")+(sn.near?":~:text="+encodeURIComponent(sn.near).replace(/-/g,"%2D"):"");
+ rich(s[1],marks(s[1],q),t);
+ var en=marks(s[2],q);if(en.length){t.appendChild(document.createTextNode(" · "));rich(s[2],en,t);}
+ if(s[3])el("bdi","tm",s[3],a).dir="ltr";
+ rich(sn.text,sn.show,el("span","sn","",a));}
+function button(text,parent,fn){var b=el("button","more-b",text,parent);b.type="button";b.addEventListener("click",fn);}
+function draw(res,q){
+ var ul=$(".res",box),more=$("#more");ul.textContent="";more.textContent="";
+ res.slice(0,shown).forEach(function(x){
+  var li=el("li","","",ul),head=el("div","rh","",li),href=$(".lnk",x.c).getAttribute("href"),a;
+  el("span","num",$(".num",x.c).textContent,head);a=el("a","","",head);a.href=href;rich(x.c.dataset.title,[],a);
+  x.hits.slice(0,HITS).forEach(function(h){hitLink(h,href,q,li);});
+  if(x.hits.length>HITS)button(fa(x.hits.length-HITS)+" بخش دیگر از این جزوه",li,function(e){
+   var b=e.currentTarget,f=document.createDocumentFragment();x.hits.slice(HITS).forEach(function(h){hitLink(h,href,q,f);});
+   var first=f.firstChild;li.replaceChild(f,b);first.focus();});});
+ if(res.length>shown)button("نمایش "+fa(Math.min(SHOWN,res.length-shown))+" جزوه دیگر",more,function(){
+  var i=shown;shown+=SHOWN;draw(res,q);$("a",ul.children[i]).focus();});}
+function searchText(titles){
+ var words=state.q.filter(function(w,i,a){return a.indexOf(w)===i;}),on=words.join("").length>1,res=[],q,n=0;
+ box.hidden=true;sum.textContent="";sum.hidden=!on;$("#empty").hidden=titles>0;
+ if(!on)return;
+ load();
+ if(loading===1){$("#empty").hidden=true;sum.textContent="در حال جستجو در متن جزوه‌ها…";return;}
+ if(loading===3)sum.textContent="متن جزوه‌ها بارگذاری نشد؛ فقط عنوان‌ها جستجو شد.";
+ else{
+  q={words:words.map(function(w){return new RegExp(pattern(w),"gi");}),phrase:state.q.length>1?new RegExp(pattern(state.q.join(" ")),"gi"):null};
+  res=find(q);res.forEach(function(x){n+=x.hits.length;});
+  $("#empty").hidden=titles>0||n>0;
+  if(n){box.hidden=false;$("#tcnt").textContent=fa(n)+" بخش در "+fa(res.length)+" جزوه";draw(res,q);}
+  sum.textContent="در عنوان‌ها: "+fa(titles)+" جزوه · در متن: ";
+  if(n){var a=el("a","",fa(n)+" بخش از "+fa(res.length)+" جزوه",sum);a.href="#text";a.addEventListener("click",function(e){e.preventDefault();box.scrollIntoView();});}
+  else sum.appendChild(document.createTextNode("موردی نیست"));}
+ sum.appendChild(document.createTextNode(" · "));
+ el("a","","جستجو در واژه‌نامه",sum).href=__GLOSSARY__+"#q="+encodeURIComponent(q0());}
+function q0(){return q.value.trim();}
+function setQuery(){state.q=tokens(q.value);shown=SHOWN;filter();}
+/* Keeps the search in the address when a result is opened, so Back returns to it. */
+document.addEventListener("click",function(e){
+ if(!e.target.closest||!e.target.closest(".lnk,.res a"))return;
+ try{history.replaceState(null,"",q0()?"#q="+encodeURIComponent(q0()):location.pathname+location.search);}catch(x){}},true);
+function fromHash(){var m=/^#q=(.*)$/.exec(location.hash);if(!m)return;try{q.value=decodeURIComponent(m[1]);}catch(e){q.value=m[1];}setQuery();}
+window.addEventListener("hashchange",fromHash);
 function setView(v){v=v==="topic"?"topic":"order";document.body.dataset.view=v;store(VIEW,v);$$(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.view===v?"true":"false");});filter();}
-q.addEventListener("input",function(){state.q=tokens(q.value);filter();});
+q.addEventListener("focus",load);
+q.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(setQuery,120);});
 unread.addEventListener("change",function(){state.unread=unread.checked;filter();});
 $$(".seg button").forEach(function(b){b.addEventListener("click",function(){setView(b.dataset.view);});});
 $$(".topics button").forEach(function(b){b.addEventListener("click",function(){state.topic=b.dataset.topic;$$(".topics button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});filter();});});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rd");if(!b)return;var id=b.closest(".card").dataset.id,r=readList(),i=r.indexOf(id);if(i<0)r.push(id);else r.splice(i,1);store(READ,JSON.stringify(r));paint();});
-document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus();}else if(e.key==="Escape"&&document.activeElement===q){q.value="";state.q=[];filter();}});
+document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus();}else if(e.key==="Escape"&&document.activeElement===q){q.value="";setQuery();}});
 $("#reset").addEventListener("click",function(){if(confirm("همه علامت‌های «خوانده‌شده» پاک شود؟")){store(READ,null);store(LAST,null);paint();}});
 window.addEventListener("storage",paint);
 window.addEventListener("pageshow",paint);
-setView(store(VIEW));paint();
+setView(store(VIEW));paint();fromHash();
 """
 
 
@@ -797,19 +967,28 @@ def build_index(by_coll, topics, glossary_count, instructor):
 <details class="note"><summary><span><b>فقط برای آموزش؛ توصیه مالی نیست.</b> <span class="more">بیشتر بخوانید</span></span></summary><p><b>درباره این مجموعه:</b> {esc(ABOUT_NOTE)}</p><p><b>هشدار ریسک:</b> {esc(RISK_NOTICE)}</p></details>
 <div class="progress"><b>پیشرفت مطالعه</b><span id="pcount"></span><span class="bar"><i id="pbar"></i></span><button type="button" id="reset">بازنشانی</button><div class="cont" id="cont"></div></div>
 <div class="toolbar">
-<input type="search" id="q" class="search" placeholder="جستجوی جزوه (فارسی یا English)" aria-label="جستجو در عنوان جزوه‌ها" autocomplete="off">
+<input type="search" id="q" class="search" placeholder="جستجو در عنوان و متن جزوه‌ها" aria-label="جستجو در عنوان و متن جزوه‌ها (فارسی یا English)" autocomplete="off">
 <div class="seg" role="group" aria-label="نحوه نمایش"><button type="button" data-view="order" aria-pressed="true">به ترتیب جلسات</button><button type="button" data-view="topic" aria-pressed="false">بر اساس موضوع</button></div>
 <label class="tog"><input type="checkbox" id="unread"> فقط نخوانده‌ها</label>
 </div>
 <div class="topics" role="group" aria-label="فیلتر موضوع">{"".join(chips)}</div>
+<p class="sum" id="sum" role="status" hidden></p>
 {"".join(sections)}
+<section id="text" hidden><h2 class="sec"><span class="t">در متن جزوه‌ها</span><span class="gm" id="tcnt"></span></h2><ul class="res"></ul><div id="more"></div></section>
 <p class="empty" id="empty" hidden>جزوه‌ای با این جستجو پیدا نشد.</p>
 <div class="foot">برای جستجوی سریع کلید <span class="en">/</span> را بزنید · <a href="{GLOSSARY_FILE}">واژه‌نامه</a></div>"""
     description = (
         f"{fa_num(len(handouts))} جزوه فارسی رایگان از دوره آموزش فارکس {instructor}: "
         "پرایس اکشن، تحلیل فاندامنتال، مدیریت سرمایه، روانشناسی معامله‌گری و استراتژی‌های معاملاتی، همراه با واژه‌نامه."
     )
-    return page("فهرست جزوه‌ها · دوره آموزش فارکس", description, INDEX_FILE, ' data-view="order"', INDEX_CSS, body, INDEX_JS)
+    return page("فهرست جزوه‌ها · دوره آموزش فارکس", description, INDEX_FILE, ' data-view="order"', INDEX_CSS, body,
+                INDEX_JS.replace("__SEARCH__", js_json(SEARCH_FILE)).replace("__GLOSSARY__", js_json(GLOSSARY_FILE)))
+
+
+def build_search(handouts):
+    """window.HANDOUT_TEXT = [[handout id, [[anchor, title, English title, video time, text], ...]], ...]"""
+    rows = ",\n".join(js_json([h.id, h.sections]) for h in handouts)
+    return f"/* Generated by tools/build_index.py. Do not edit by hand. */\nwindow.HANDOUT_TEXT=[\n{rows}\n];\n"
 
 
 # --------------------------------------------------------------------------- glossary.html
@@ -1125,7 +1304,7 @@ def nav_blocks(h):
     )
     style = (
         "<!-- handouts-nav:style:start -->\n"
-        f"{meta_html(h.title, shorten(h.summary or h.title), h.url)}{FAVICON}\n<style>{NAV_CSS}{TERMS_CSS}{CREDIT_CSS}</style>\n"
+        f"{meta_html(h.title, shorten(h.summary or h.title), h.url)}{FAVICON}\n<style>{font_css("../")}{NAV_CSS}{TERMS_CSS}{CREDIT_CSS}</style>\n"
         "<!-- handouts-nav:style:end -->\n"
     )
     top = (
@@ -1205,7 +1384,11 @@ def main():
     outputs = {
         ROOT / INDEX_FILE: build_index(by_coll, topics, len(entries), instructor),
         ROOT / GLOSSARY_FILE: build_glossary(by_coll, topics, entries, handouts),
+        ROOT / SEARCH_FILE: build_search(handouts),
     }
+    print(f"search: {sum(len(h.sections) for h in handouts)} sections")
+    if not (ROOT / FONT_FILE).exists():
+        warn(f"missing font: {FONT_FILE}")
     for path, text in outputs.items():
         if write_if_changed(path, text, args.dry_run):
             print(f"{'would write' if args.dry_run else 'wrote'} {path.name}")

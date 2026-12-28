@@ -1,8 +1,12 @@
-# Publish only .html files and the link preview picture; everything else in the repository stays private.
+# Publish only .html files, the font, the search data and the link preview picture; everything else in the
+# repository stays private.
 *
 !*/
 !*.html
 !/og-image.png
+!/search-index.js
+!/fonts/*.woff2
+!/fonts/OFL.txt
 .git
 .github
 .wrangler
