@@ -48,6 +48,7 @@ handouts/
 - A bar at the top links to the home page and the glossary and has a *mark as read* button.
 - Technical terms can be clicked (or reached with <kbd>Tab</kbd> and opened with <kbd>Enter</kbd>) to see their Persian and English names and a short explanation; click elsewhere or press <kbd>Esc</kbd> to close it. Terms have no underline or background highlight; a focus outline remains for keyboard navigation. Only the first mention of each term in a section is clickable. For a term explained in another handout, the tooltip links to that handout, and every tooltip links to the term in the glossary.
 - Previous / next links at the bottom follow the course order.
+- A *report a mistake* link at the bottom of every page opens a new GitHub issue with the page already filled in (it needs a GitHub account).
 - The bottom of every page credits the developer, with links to LinkedIn and this repository.
 - All of these are hidden when you print.
 
@@ -92,7 +93,7 @@ python tools/build_index.py --remove-nav # remove the navigation and tooltips fr
 
 Running it again only rewrites files that actually change. `--remove-nav` returns every handout to exactly its original content.
 
-The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `REPO_URL`, `FAVICON_SVG`).
+The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `REPO_URL`, `FAVICON_SVG`), and so are the site address (`SITE_URL`), the two notes on the home page (`ABOUT_NOTE`, `RISK_NOTICE`) and the visit counter (`ANALYTICS_TOKEN`). If the site address changes, update `SITE_URL` and run the script again, because link previews, search engines and the visit counter depend on it.
 
 ### Adding a handout
 
@@ -103,6 +104,7 @@ The developer credit and tab icon are set near the top of the script (`DEVELOPER
   - `<div class="h1en">` with the English subtitle
   - the `مدت:` (duration) chip inside `<div class="meta">`
   - `<main class="wrap">` and `<div class="foot">`, where the navigation is placed
+  - `<div class="box takeaways">`, whose first list item becomes the description in search results and link previews
   - an `id="glossary"` section, which the glossary links point to, containing a `<table class="gloss">` with the columns فارسی, English and توضیح کوتاه (short explanation)
 
   The script prints a warning if any of these are missing.
@@ -121,7 +123,9 @@ Then run the script again.
 The site is set up to be published on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static files, open to everyone. The repository itself can stay private. The course material belongs to its instructor and is published with his permission.
 
 - [`wrangler.jsonc`](wrangler.jsonc) holds the site's settings. Its `name` is also the first part of the web address (`forex-poursamadi.computer-school.workers.dev`; the middle part is the account subdomain, set in the Cloudflare dashboard) and must match the Worker's name in the Cloudflare dashboard.
-- [`.assetsignore`](.assetsignore) publishes only `.html` files. The README, glossary source files and `tools/` are not reachable on the site.
+- [`.assetsignore`](.assetsignore) publishes only `.html` files and [`og-image.png`](og-image.png), the picture shown when a link is shared. The README, glossary source files and `tools/` are not reachable on the site.
+
+Visits are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), which uses no cookies. The numbers are in the Cloudflare dashboard under **Web Analytics**. Only the public site is counted, not copies opened offline.
 
 To connect it the first time, open **Workers & Pages** in the Cloudflare dashboard, choose **Create application**, then **GitHub**, and pick this repository. Leave the build command empty and keep the default deploy command (`npx wrangler deploy`). After that, every push to `main` updates the site.
 
