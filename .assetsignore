@@ -1,0 +1,9 @@
+# Publish only .html files; everything else in the repository stays private.
+*
+!*/
+!*.html
+.git
+.github
+.wrangler
+node_modules
+tools
