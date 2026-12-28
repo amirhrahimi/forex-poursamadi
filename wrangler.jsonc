@@ -5,6 +5,8 @@
   "name": "forex-poursamadi",
   "compatibility_date": "2026-12-28",
   "workers_dev": true,
+  // Lets Cloudflare build a separate preview for each pull request.
+  "previews": {},
   "assets": {
     "directory": "."
   }
