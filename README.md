@@ -44,6 +44,7 @@ handouts/
 - A bar at the top links to the home page and the glossary and has a *mark as read* button.
 - Technical terms can be clicked (or reached with <kbd>Tab</kbd> and opened with <kbd>Enter</kbd>) to see their Persian and English names and a short explanation; click elsewhere or press <kbd>Esc</kbd> to close it. Terms have no underline or background highlight; a focus outline remains for keyboard navigation. Only the first mention of each term in a section is clickable. For a term explained in another handout, the tooltip links to that handout, and every tooltip links to the term in the glossary.
 - Previous / next links at the bottom follow the course order.
+- The bottom of every page credits the developer.
 - All of these are hidden when you print.
 
 **Keyboard**: <kbd>/</kbd> jumps to the search box; <kbd>Esc</kbd> clears it.
@@ -87,6 +88,8 @@ python tools/build_index.py --remove-nav # remove the navigation and tooltips fr
 
 Running it again only rewrites files that actually change. `--remove-nav` returns every handout to exactly its original content.
 
+The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `FAVICON_SVG`).
+
 ### Adding a handout
 
 - **Course lesson**: name the file `<lesson number>-<Topic>(Part<n>)-<Subject>.html`, for example `55-PriceAction(Part22)-Example.html`. The number sets the order and the topic sets the group. A new topic name creates a new group automatically, with its labels taken from the handout titles.
@@ -119,3 +122,11 @@ The site is set up to be published on [Cloudflare Workers](https://developers.cl
 To connect it the first time, open **Workers & Pages** in the Cloudflare dashboard, choose **Create application**, then **GitHub**, and pick this repository. Leave the build command empty and keep the default deploy command (`npx wrangler deploy`). After that, every push to `main` updates the site.
 
 To preview the published version on your own computer (needs Node.js), run `npx wrangler dev`.
+
+## Credits and license
+
+Developed by **Amir Hossein Rahimi**. The course is taught by Eng. Mohammad Ali Poursamadi.
+
+- **Code**: the build script and the HTML, CSS and JavaScript of the site are released under the [MIT License](LICENSE).
+- **Course material**: the MIT License does not cover the handouts' text and images or the glossary. They are based on the instructor's course, belong to him, and are published here with his permission. Ask him before reusing them elsewhere.
+- **Icons**: the tab icon was drawn for this site and is covered by the MIT License. The LinkedIn icon is from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT License, © The Bootstrap Authors).
