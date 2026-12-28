@@ -111,4 +111,11 @@ Then run the script again.
 
 ## Publishing
 
-The repository is private and GitHub Pages is not turned on. If you turn it on later, the site is public even though the repository is private. The course material belongs to its instructor, so make sure you are allowed to publish it first.
+The site is set up to be published on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static files, open to everyone. The repository itself can stay private. The course material belongs to its instructor and is published with his permission.
+
+- [`wrangler.jsonc`](wrangler.jsonc) holds the site's settings. Its `name` is also the first part of the web address (`forex-poursamadi.<your-subdomain>.workers.dev`) and must match the Worker's name in the Cloudflare dashboard.
+- [`.assetsignore`](.assetsignore) publishes only `.html` files. The README, glossary source files and `tools/` are not reachable on the site.
+
+To connect it the first time, open **Workers & Pages** in the Cloudflare dashboard, choose **Create application**, then **GitHub**, and pick this repository. Leave the build command empty and keep the default deploy command (`npx wrangler deploy`). After that, every push to `main` updates the site.
+
+To preview the published version on your own computer (needs Node.js), run `npx wrangler dev`.
