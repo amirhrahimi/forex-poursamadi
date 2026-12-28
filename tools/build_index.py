@@ -478,7 +478,9 @@ FAVICON = f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{quot
 ANALYTICS = (
     f"<script>if(location.hostname==={js_json(urlsplit(SITE_URL).hostname)}){{"
     'var s=document.createElement("script");s.type="module";'
-    f's.src="https://static.cloudflareinsights.com/beacon.min.js?token={ANALYTICS_TOKEN}";'
+    's.src="https://static.cloudflareinsights.com/beacon.min.js";'
+    # The counter finds its own tag by this attribute; "?token=" in the address doesn't work for module scripts.
+    f"s.setAttribute('data-cf-beacon','{js_json({'token': ANALYTICS_TOKEN})}');"
     "document.head.appendChild(s);}</script>\n"
     if ANALYTICS_TOKEN else ""
 )
