@@ -44,7 +44,7 @@ handouts/
 - A bar at the top links to the home page and the glossary and has a *mark as read* button.
 - Technical terms can be clicked (or reached with <kbd>Tab</kbd> and opened with <kbd>Enter</kbd>) to see their Persian and English names and a short explanation; click elsewhere or press <kbd>Esc</kbd> to close it. Terms have no underline or background highlight; a focus outline remains for keyboard navigation. Only the first mention of each term in a section is clickable. For a term explained in another handout, the tooltip links to that handout, and every tooltip links to the term in the glossary.
 - Previous / next links at the bottom follow the course order.
-- The bottom of every page credits the developer.
+- The bottom of every page credits the developer and links to this repository.
 - All of these are hidden when you print.
 
 **Keyboard**: <kbd>/</kbd> jumps to the search box; <kbd>Esc</kbd> clears it.
@@ -88,7 +88,7 @@ python tools/build_index.py --remove-nav # remove the navigation and tooltips fr
 
 Running it again only rewrites files that actually change. `--remove-nav` returns every handout to exactly its original content.
 
-The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `FAVICON_SVG`).
+The developer credit and tab icon are set near the top of the script (`DEVELOPER`, `LINKEDIN_URL`, `REPO_URL`, `FAVICON_SVG`).
 
 ### Adding a handout
 
@@ -129,4 +129,4 @@ Developed by **Amir Hossein Rahimi**. The course is taught by Eng. Mohammad Ali 
 
 - **Code**: the build script and the HTML, CSS and JavaScript of the site are released under the [MIT License](LICENSE).
 - **Course material**: the MIT License does not cover the handouts' text and images or the glossary. They are based on the instructor's course, belong to him, and are published here with his permission. Ask him before reusing them elsewhere.
-- **Icons**: the tab icon was drawn for this site and is covered by the MIT License. The LinkedIn icon is from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT License, © The Bootstrap Authors).
+- **Icons**: the tab icon was drawn for this site and is covered by the MIT License. The LinkedIn and GitHub icons are from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT License, © The Bootstrap Authors).
