@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static site: no server code, only the HTML files.
+  // .assetsignore decides which files are published.
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "forex-poursamadi",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "assets": {
+    "directory": "."
+  }
+}
