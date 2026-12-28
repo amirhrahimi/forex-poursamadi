@@ -1,7 +1,8 @@
-# Publish only .html files; everything else in the repository stays private.
+# Publish only .html files and the link preview picture; everything else in the repository stays private.
 *
 !*/
 !*.html
+!/og-image.png
 .git
 .github
 .wrangler
