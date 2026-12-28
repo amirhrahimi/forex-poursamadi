@@ -70,9 +70,10 @@ select.sel{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(-
 @media (prefers-color-scheme: dark){.credit a:not(.gh){color:#70b5f9}}
 @media print{.credit,.report{display:none!important}}
 
-.note{background:var(--chip);color:var(--chipink);border-radius:12px;padding:10px 16px;margin:0 0 14px;font-size:.86rem}
-.note p{margin:0}
-.note p+p{margin-top:6px}
+.note{background:var(--chip);color:var(--chipink);border-radius:12px;padding:3px 16px;margin:0 0 14px;font-size:.82rem}
+.note summary{cursor:pointer}
+.note .more{text-decoration:underline;text-underline-offset:4px}
+.note p{margin:4px 0 6px}
 .progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--card);color:var(--cardink);border-radius:12px;padding:12px 18px;margin:0 0 14px}
 .progress b{color:var(--cardhi)}
 .progress .bar{flex:1 1 200px;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
@@ -115,7 +116,7 @@ body[data-view="order"] .v-topic,body[data-view="topic"] .v-order{display:none}
 <div class="h1en"><span class="en">Handouts Index: Comprehensive Trading Course &amp; Trading Strategies</span></div>
 <div class="meta"><span class="m">مدرس: مهندس محمدعلی پورصمدی</span><span class="m">۵۹ جزوه</span><span class="m">مدت کل ویدیوها: ۳۵ ساعت و ۴۴ دقیقه</span><a class="m" href="glossary.html">واژه‌نامه فارسی–انگلیسی (۱٬۱۱۶ واژه) ←</a></div>
 </header>
-<div class="note" role="note"><p><b>درباره این مجموعه:</b> سازنده، این مجموعه را بر اساس ویدیوهای آموزشی مهندس محمدعلی پورصمدی، برای استفاده شخصی و به سلیقه خودش تهیه کرده و چون شاید برای دیگران هم مفید باشد، آن را منتشر کرده است.</p><p><b>هشدار ریسک:</b> این جزوه‌ها فقط جنبه آموزشی دارند و توصیه مالی یا پیشنهاد خرید و فروش نیستند. معامله در فارکس ریسک بالایی دارد و ممکن است کل سرمایه‌تان را از دست بدهید. مسئولیت هر معامله با خود شماست.</p></div>
+<details class="note"><summary><span><b>فقط برای آموزش؛ توصیه مالی نیست.</b> <span class="more">بیشتر بخوانید</span></span></summary><p><b>درباره این مجموعه:</b> سازنده، این مجموعه را بر اساس ویدیوهای آموزشی مهندس محمدعلی پورصمدی، برای استفاده شخصی و به سلیقه خودش تهیه کرده و چون شاید برای دیگران هم مفید باشد، آن را منتشر کرده است.</p><p><b>هشدار ریسک:</b> این جزوه‌ها فقط جنبه آموزشی دارند و توصیه مالی یا پیشنهاد خرید و فروش نیستند. معامله در فارکس ریسک بالایی دارد و ممکن است کل سرمایه‌تان را از دست بدهید. مسئولیت هر معامله با خود شماست.</p></details>
 <div class="progress"><b>پیشرفت مطالعه</b><span id="pcount"></span><span class="bar"><i id="pbar"></i></span><button type="button" id="reset">بازنشانی</button><div class="cont" id="cont"></div></div>
 <div class="toolbar">
 <input type="search" id="q" class="search" placeholder="جستجوی جزوه (فارسی یا English)" aria-label="جستجو در عنوان جزوه‌ها" autocomplete="off">
