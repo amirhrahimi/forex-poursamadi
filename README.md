@@ -1,5 +1,7 @@
 # Forex Trading Course Handouts · جزوه‌های دوره آموزش فارکس
 
+**Read online: <https://forex-poursamadi.computer-school.workers.dev>**
+
 Persian study handouts for the forex course taught by Eng. Mohammad Ali Poursamadi (مهندس محمدعلی پورصمدی):
 
 - **59 handouts**: 55 lessons from the Comprehensive Trading Course and 4 trading strategies, covering about 35 h 44 min of video.
@@ -8,6 +10,8 @@ Persian study handouts for the forex course taught by Eng. Mohammad Ali Poursama
 - **A home page** for finding handouts and tracking what you have read.
 
 ## Getting started
+
+To read online, open the [website](https://forex-poursamadi.computer-school.workers.dev). To read offline:
 
 1. Clone or download this repository. GitHub shows `.html` files as source code, so open them on your computer.
 2. Open [`index.html`](index.html) in any modern browser.
@@ -44,7 +48,7 @@ handouts/
 - A bar at the top links to the home page and the glossary and has a *mark as read* button.
 - Technical terms can be clicked (or reached with <kbd>Tab</kbd> and opened with <kbd>Enter</kbd>) to see their Persian and English names and a short explanation; click elsewhere or press <kbd>Esc</kbd> to close it. Terms have no underline or background highlight; a focus outline remains for keyboard navigation. Only the first mention of each term in a section is clickable. For a term explained in another handout, the tooltip links to that handout, and every tooltip links to the term in the glossary.
 - Previous / next links at the bottom follow the course order.
-- The bottom of every page credits the developer and links to this repository.
+- The bottom of every page credits the developer, with links to LinkedIn and this repository.
 - All of these are hidden when you print.
 
 **Keyboard**: <kbd>/</kbd> jumps to the search box; <kbd>Esc</kbd> clears it.
@@ -116,7 +120,7 @@ Then run the script again.
 
 The site is set up to be published on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static files, open to everyone. The repository itself can stay private. The course material belongs to its instructor and is published with his permission.
 
-- [`wrangler.jsonc`](wrangler.jsonc) holds the site's settings. Its `name` is also the first part of the web address (`forex-poursamadi.<your-subdomain>.workers.dev`) and must match the Worker's name in the Cloudflare dashboard.
+- [`wrangler.jsonc`](wrangler.jsonc) holds the site's settings. Its `name` is also the first part of the web address (`forex-poursamadi.computer-school.workers.dev`; the middle part is the account subdomain, set in the Cloudflare dashboard) and must match the Worker's name in the Cloudflare dashboard.
 - [`.assetsignore`](.assetsignore) publishes only `.html` files. The README, glossary source files and `tools/` are not reachable on the site.
 
 To connect it the first time, open **Workers & Pages** in the Cloudflare dashboard, choose **Create application**, then **GitHub**, and pick this repository. Leave the build command empty and keep the default deploy command (`npx wrangler deploy`). After that, every push to `main` updates the site.
@@ -125,7 +129,7 @@ To preview the published version on your own computer (needs Node.js), run `npx 
 
 ## Credits and license
 
-Developed by **Amir Hossein Rahimi**. The course is taught by Eng. Mohammad Ali Poursamadi.
+Developed by **Amir Hossein Rahimi** ([LinkedIn](https://www.linkedin.com/in/amir-h-rahimi/)). The course is taught by Eng. Mohammad Ali Poursamadi.
 
 - **Code**: the build script and the HTML, CSS and JavaScript of the site are released under the [MIT License](LICENSE).
 - **Course material**: the MIT License does not cover the handouts' text and images or the glossary. They are based on the instructor's course, belong to him, and are published here with his permission. Ask him before reusing them elsewhere.
