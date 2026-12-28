@@ -642,9 +642,10 @@ var READ={js_json(READ_KEY)},LAST={js_json(LAST_KEY)},VIEW={js_json(VIEW_KEY)};
 # --------------------------------------------------------------------------- index.html
 
 INDEX_CSS = r"""
-.note{background:var(--chip);color:var(--chipink);border-radius:12px;padding:10px 16px;margin:0 0 14px;font-size:.86rem}
-.note p{margin:0}
-.note p+p{margin-top:6px}
+.note{background:var(--chip);color:var(--chipink);border-radius:12px;padding:3px 16px;margin:0 0 14px;font-size:.82rem}
+.note summary{cursor:pointer}
+.note .more{text-decoration:underline;text-underline-offset:4px}
+.note p{margin:4px 0 6px}
 .progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--card);color:var(--cardink);border-radius:12px;padding:12px 18px;margin:0 0 14px}
 .progress b{color:var(--cardhi)}
 .progress .bar{flex:1 1 200px;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
@@ -791,7 +792,7 @@ def build_index(by_coll, topics, glossary_count, instructor):
 <div class="h1en"><span class="en">Handouts Index: {esc(" & ".join(c["en"] for c in COLLECTIONS))}</span></div>
 <div class="meta">{"".join(meta)}</div>
 </header>
-<div class="note" role="note"><p><b>درباره این مجموعه:</b> {esc(ABOUT_NOTE)}</p><p><b>هشدار ریسک:</b> {esc(RISK_NOTICE)}</p></div>
+<details class="note"><summary><span><b>فقط برای آموزش؛ توصیه مالی نیست.</b> <span class="more">بیشتر بخوانید</span></span></summary><p><b>درباره این مجموعه:</b> {esc(ABOUT_NOTE)}</p><p><b>هشدار ریسک:</b> {esc(RISK_NOTICE)}</p></details>
 <div class="progress"><b>پیشرفت مطالعه</b><span id="pcount"></span><span class="bar"><i id="pbar"></i></span><button type="button" id="reset">بازنشانی</button><div class="cont" id="cont"></div></div>
 <div class="toolbar">
 <input type="search" id="q" class="search" placeholder="جستجوی جزوه (فارسی یا English)" aria-label="جستجو در عنوان جزوه‌ها" autocomplete="off">
