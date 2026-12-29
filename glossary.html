@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 h1{font-size:1.85rem;color:var(--accent);margin-top:.2em}
 .h1en{direction:ltr;text-align:right;color:var(--muted);font-size:1.05rem}
 .h1en .en{white-space:normal}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
 .meta .m{background:var(--soft);border-radius:99px;padding:1px 12px;font-size:.8rem;color:var(--muted)}
 .meta a.m{color:var(--accent);font-weight:700;border:1px solid var(--line)}
 .meta a.m:hover{border-color:var(--accent)}
@@ -47,8 +47,9 @@ h2.sec .t{flex:1}
 h2.sec .ten{font-weight:500;font-size:.8rem;color:var(--muted);direction:ltr;unicode-bidi:isolate}
 h2.sec .gm{font-weight:500;font-size:.8rem;color:var(--muted)}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.search{flex:1 1 260px;min-width:0;font:inherit;font-size:.95rem;padding:5px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);outline:none}
-.search:focus{border-color:var(--accent)}
+.search{flex:1 1 260px;min-width:0;font:inherit;font-size:1rem;padding:6px 46px 6px 16px;border:2px solid var(--accent);border-radius:99px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b07a12' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") right 15px center/21px 21px no-repeat;color:var(--ink);outline:none}
+.search::placeholder{color:var(--muted);opacity:1}
+.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--chip)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .seg button{font:inherit;font-size:.8rem;background:none;border:0;padding:3px 14px;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:700}
@@ -59,7 +60,7 @@ select.sel{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(-
 .foot{margin-top:40px;font-size:.78rem;color:var(--muted);text-align:center}
 .foot a{color:var(--accent);font-weight:700}
 @media (max-width:640px){.wrap{padding:18px 14px 40px}h1{font-size:1.45rem}h2.sec{display:block}h2.sec .ten,h2.sec .gm{display:inline-block;margin-left:10px}h2.sec .t+.gm{margin-right:10px}
-html{scroll-padding-top:124px}.toolbar{gap:8px}.seg button{padding:3px 9px}select.sel{min-width:0}}
+html{scroll-padding-top:124px}.toolbar{gap:8px}.search{flex-basis:100%}.seg button{padding:3px 9px}select.sel{min-width:0}}
 @media (max-width:359px){html{scroll-padding-top:164px}}
 /* Fingers: bigger targets, and 16px fields because iPhones zoom the page in on anything smaller. */
 @media (pointer:coarse){.search,select.sel{font-size:16px}select.sel{padding-top:2px;padding-bottom:2px}.seg button,.tog{min-height:36px}.meta a.m{padding-top:4px;padding-bottom:4px}.foot a,.report a{display:inline-block;padding:4px 0}.tog input{width:20px;height:20px}}
@@ -94,7 +95,7 @@ a.ref.st{background:var(--chip);color:var(--chipink);border-color:transparent}
 .legend{font-size:.78rem;color:var(--muted);margin:8px 0 0}
 @media (pointer:coarse){.letters{gap:6px}.letters a{min-width:36px;line-height:36px}a.ref{min-width:36px;line-height:30px;font-size:.8rem;margin:2px 0 2px 5px}}
 /* Phones: each term becomes a small block (both names, then the explanation, then the handouts) instead of a wide row. */
-@media (max-width:640px){.search{flex-basis:140px}select.sel{flex:0 1 140px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:7px 0;border-bottom:1px solid var(--line)}td{padding:0;border:0;overflow-wrap:anywhere}td.en{text-align:left}td.d,td.refs{grid-column:1/-1;min-width:0}td.d:empty{display:none}tr.lt{display:block;padding:0;border:0}tr.lt th{display:block}tbody tr:hover td{background:none}}
+@media (max-width:640px){select.sel{flex:1 1 120px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:7px 0;border-bottom:1px solid var(--line)}td{padding:0;border:0;overflow-wrap:anywhere}td.en{text-align:left}td.d,td.refs{grid-column:1/-1;min-width:0}td.d:empty{display:none}tr.lt{display:block;padding:0;border:0}tr.lt th{display:block}tbody tr:hover td{background:none}}
 </style>
 </head>
 <body>
@@ -109,9 +110,8 @@ a.ref.st{background:var(--chip);color:var(--chipink);border-color:transparent}
 <input type="search" id="q" class="search" placeholder="جستجوی واژه (فارسی یا English)" aria-label="جستجوی واژه" autocomplete="off">
 <select id="grp" class="sel" aria-label="فیلتر موضوع"><option value="">همه موضوعات</option><option value="Intro">مقدمه دوره</option><option value="Fundamental">تحلیل فاندامنتال</option><option value="Definitions">تعاریف</option><option value="Softwares">نرم‌افزارها</option><option value="PriceAction">پرایس اکشن</option><option value="TradingPsychology">روانشناسی معامله‌گری</option><option value="MoneyManagement">مدیریت سرمایه</option><option value="TimeAnalysis">تحلیل زمانی</option><option value="HowToTrade">چگونه معامله کنیم</option><option value="strategies">استراتژی‌های معاملاتی</option></select>
 <div class="seg" role="group" aria-label="ترتیب"><button type="button" data-sort="fa" aria-pressed="true">الفبای فارسی</button><button type="button" data-sort="en" aria-pressed="false">English A–Z</button></div>
-<span class="cnt" id="cnt"></span>
 </div>
-<p class="legend">شماره‌ها جلسه دوره جامع را نشان می‌دهند و برچسب‌های زرد، استراتژی‌ها را؛ با کلیک، بخش واژه‌نامه همان جزوه باز می‌شود.</p>
+<p class="legend"><b class="cnt" id="cnt" role="status"></b> · شماره‌ها جلسه دوره جامع را نشان می‌دهند و برچسب‌های زرد، استراتژی‌ها را؛ با کلیک، بخش واژه‌نامه همان جزوه باز می‌شود.</p>
 <nav class="letters" id="letters" aria-label="حروف"></nav>
 <div class="tw"><table><thead><tr><th>فارسی</th><th>English</th><th>توضیح</th><th>جزوه‌ها</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="empty" id="empty" hidden>واژه‌ای پیدا نشد.</p>
