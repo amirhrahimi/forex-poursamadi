@@ -605,6 +605,12 @@ def font_css(prefix=""):
     )
 
 
+# A fade at the cut-off edge of a table that is wider than the screen, so readers know it scrolls sideways.
+SCROLL_CUE_CSS = r"""
+.tw{background:linear-gradient(to right,var(--bg) 30%,transparent) 0 0/44px 100% no-repeat local,linear-gradient(to left,var(--bg) 30%,transparent) 100% 0/44px 100% no-repeat local,linear-gradient(to right,var(--muted),transparent) 0 0/12px 100% no-repeat scroll,linear-gradient(to left,var(--muted),transparent) 100% 0/12px 100% no-repeat scroll}
+@media print{.tw{background:none}}
+"""
+
 BASE_CSS = r"""
 :root{--ink:#231a2b;--muted:#6e6378;--accent:#2d1a3d;--gold:#b07a12;--chip:#fdf1da;--chipink:#8a5a00;--soft:#f4eef8;--line:#e6deec;--bg:#fff;--card:#2d1a3d;--cardink:#fff;--cardhi:#ffc861;--ok:#1f8a55}
 @media (prefers-color-scheme: dark){:root{--ink:#ece6f1;--muted:#a99fb3;--accent:#d9c8ea;--gold:#f0b54a;--chip:#3a2f1c;--chipink:#f6cf86;--soft:#2a2233;--line:#3a3044;--bg:#17121c;--card:#2a1f36;--cardink:#f3eef7;--cardhi:#ffc861;--ok:#2fae6d}}
@@ -621,7 +627,7 @@ a{color:inherit;text-decoration:none}
 h1{font-size:1.85rem;color:var(--accent);margin-top:.2em}
 .h1en{direction:ltr;text-align:right;color:var(--muted);font-size:1.05rem}
 .h1en .en{white-space:normal}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
 .meta .m{background:var(--soft);border-radius:99px;padding:1px 12px;font-size:.8rem;color:var(--muted)}
 .meta a.m{color:var(--accent);font-weight:700;border:1px solid var(--line)}
 .meta a.m:hover{border-color:var(--accent)}
@@ -630,8 +636,9 @@ h2.sec .t{flex:1}
 h2.sec .ten{font-weight:500;font-size:.8rem;color:var(--muted);direction:ltr;unicode-bidi:isolate}
 h2.sec .gm{font-weight:500;font-size:.8rem;color:var(--muted)}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.search{flex:1 1 260px;min-width:0;font:inherit;font-size:.95rem;padding:5px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);outline:none}
-.search:focus{border-color:var(--accent)}
+.search{flex:1 1 260px;min-width:0;font:inherit;font-size:1rem;padding:6px 46px 6px 16px;border:2px solid var(--accent);border-radius:99px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b07a12' stroke-width='2.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") right 15px center/21px 21px no-repeat;color:var(--ink);outline:none}
+.search::placeholder{color:var(--muted);opacity:1}
+.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--chip)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .seg button{font:inherit;font-size:.8rem;background:none;border:0;padding:3px 14px;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:700}
@@ -641,7 +648,11 @@ select.sel{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(-
 .empty{text-align:center;color:var(--muted);margin:40px 0}
 .foot{margin-top:40px;font-size:.78rem;color:var(--muted);text-align:center}
 .foot a{color:var(--accent);font-weight:700}
-@media (max-width:640px){.wrap{padding:18px 14px 40px}h1{font-size:1.45rem}h2.sec{display:block}h2.sec .ten,h2.sec .gm{display:inline-block;margin-left:10px}}
+@media (max-width:640px){.wrap{padding:18px 14px 40px}h1{font-size:1.45rem}h2.sec{display:block}h2.sec .ten,h2.sec .gm{display:inline-block;margin-left:10px}h2.sec .t+.gm{margin-right:10px}
+html{scroll-padding-top:124px}.toolbar{gap:8px}.search{flex-basis:100%}.seg button{padding:3px 9px}select.sel{min-width:0}}
+@media (max-width:359px){html{scroll-padding-top:164px}}
+/* Fingers: bigger targets, and 16px fields because iPhones zoom the page in on anything smaller. */
+@media (pointer:coarse){.search,select.sel{font-size:16px}select.sel{padding-top:2px;padding-bottom:2px}.seg button,.tog{min-height:36px}.meta a.m{padding-top:4px;padding-bottom:4px}.foot a,.report a{display:inline-block;padding:4px 0}.tog input{width:20px;height:20px}}
 @media print{.toolbar,.topics,.progress,.letters{display:none!important}}
 """
 
@@ -727,6 +738,7 @@ body[data-view="order"] .v-topic,body[data-view="topic"] .v-order{display:none}
 .sum{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 .sum a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #text{scroll-margin-top:80px}
+@media (max-width:640px){#text{scroll-margin-top:0}}
 .res{list-style:none;margin:0;padding:0}
 .res>li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
 .res .rh{display:flex;gap:10px;align-items:baseline;font-weight:700;color:var(--accent);line-height:1.65}
@@ -740,6 +752,7 @@ body[data-view="order"] .v-topic,body[data-view="topic"] .v-order{display:none}
 mark{background:var(--chip);color:var(--chipink);font-weight:700;border-radius:3px}
 .more-b{font:inherit;font-size:.8rem;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:1px 14px;margin-top:8px;cursor:pointer}
 .more-b:hover{border-color:var(--accent)}
+@media (pointer:coarse){.topics{gap:8px}.topics button,.more-b,.progress button{min-height:36px}.card{padding-left:54px}.card .rd{left:6px;top:6px;width:40px;height:40px;font-size:1.1rem}}
 @media print{.card .rd{display:none}.card{break-inside:avoid}}
 """
 
@@ -1011,7 +1024,9 @@ a.ref{display:inline-block;min-width:1.9em;text-align:center;font-size:.72rem;li
 a.ref:hover{border-color:var(--accent)}
 a.ref.st{background:var(--chip);color:var(--chipink);border-color:transparent}
 .legend{font-size:.78rem;color:var(--muted);margin:8px 0 0}
-@media (max-width:640px){td.refs{min-width:120px}}
+@media (pointer:coarse){.letters{gap:6px}.letters a{min-width:36px;line-height:36px}a.ref{min-width:36px;line-height:30px;font-size:.8rem;margin:2px 0 2px 5px}}
+/* Phones: each term becomes a small block (both names, then the explanation, then the handouts) instead of a wide row. */
+@media (max-width:640px){select.sel{flex:1 1 120px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:7px 0;border-bottom:1px solid var(--line)}td{padding:0;border:0;overflow-wrap:anywhere}td.en{text-align:left}td.d,td.refs{grid-column:1/-1;min-width:0}td.d:empty{display:none}tr.lt{display:block;padding:0;border:0}tr.lt th{display:block}tbody tr:hover td{background:none}}
 """
 
 GLOSSARY_JS = r"""
@@ -1070,9 +1085,8 @@ def build_glossary(by_coll, topics, entries, handouts):
 <input type="search" id="q" class="search" placeholder="جستجوی واژه (فارسی یا English)" aria-label="جستجوی واژه" autocomplete="off">
 <select id="grp" class="sel" aria-label="فیلتر موضوع">{"".join(options)}</select>
 <div class="seg" role="group" aria-label="ترتیب"><button type="button" data-sort="fa" aria-pressed="true">الفبای فارسی</button><button type="button" data-sort="en" aria-pressed="false">English A–Z</button></div>
-<span class="cnt" id="cnt"></span>
 </div>
-<p class="legend">شماره‌ها جلسه دوره جامع را نشان می‌دهند و برچسب‌های زرد، استراتژی‌ها را؛ با کلیک، بخش واژه‌نامه همان جزوه باز می‌شود.</p>
+<p class="legend"><b class="cnt" id="cnt" role="status"></b> · شماره‌ها جلسه دوره جامع را نشان می‌دهند و برچسب‌های زرد، استراتژی‌ها را؛ با کلیک، بخش واژه‌نامه همان جزوه باز می‌شود.</p>
 <nav class="letters" id="letters" aria-label="حروف"></nav>
 <div class="tw"><table><thead><tr><th>فارسی</th><th>English</th><th>توضیح</th><th>جزوه‌ها</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="empty" id="empty" hidden>واژه‌ای پیدا نشد.</p>
@@ -1101,7 +1115,11 @@ NAV_CSS = r"""
 .hn-ttl{display:block;font-size:.86rem;line-height:1.6;color:var(--accent)}
 .hn-next{text-align:left}
 .hn-mid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
-@media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}}
+@media (max-width:640px){.hn-pager{grid-template-columns:1fr 1fr}.hn-mid{grid-column:1/-1;order:-1;flex-direction:row}
+.en{white-space:normal}
+/* The handout's glossary table: names on one line, the explanation under them. */
+table.gloss,table.gloss tbody{display:block}table.gloss tr:has(th){display:none}table.gloss tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:7px 0;border-bottom:1px solid var(--line)}table.gloss td{padding:0;border:0;overflow-wrap:anywhere}table.gloss td:nth-child(1){white-space:normal}table.gloss td:nth-child(2){text-align:left}table.gloss td:nth-child(n+3){grid-column:1/-1}}
+@media (pointer:coarse){.hn-btn,.hn-read,.qbar button{padding-top:5px;padding-bottom:5px}.report a{display:inline-block;padding:4px 0}}
 @media print{.hn-top,.hn-pager{display:none!important}}
 """
 
@@ -1126,6 +1144,7 @@ TERMS_CSS = r"""
 .gt-en{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem;font-weight:600}
 .gt-d{margin:2px 0 0}
 .gt-f{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;padding-top:4px;border-top:1px dashed var(--line);font-size:.75rem}
+@media (pointer:coarse){.gt-f{font-size:.82rem}.gt-f a{padding:5px 0}}
 .gt-f a{color:var(--gold);font-weight:700}
 .gt-f a:hover{text-decoration:underline}
 @media print{.gt{background:none}.gt-pop{display:none!important}}
@@ -1304,7 +1323,7 @@ def nav_blocks(h):
     )
     style = (
         "<!-- handouts-nav:style:start -->\n"
-        f"{meta_html(h.title, shorten(h.summary or h.title), h.url)}{FAVICON}\n<style>{font_css("../")}{NAV_CSS}{TERMS_CSS}{CREDIT_CSS}</style>\n"
+        f"{meta_html(h.title, shorten(h.summary or h.title), h.url)}{FAVICON}\n<style>{font_css("../")}{SCROLL_CUE_CSS}{NAV_CSS}{TERMS_CSS}{CREDIT_CSS}</style>\n"
         "<!-- handouts-nav:style:end -->\n"
     )
     top = (
