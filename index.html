@@ -58,7 +58,11 @@ select.sel{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(-
 .empty{text-align:center;color:var(--muted);margin:40px 0}
 .foot{margin-top:40px;font-size:.78rem;color:var(--muted);text-align:center}
 .foot a{color:var(--accent);font-weight:700}
-@media (max-width:640px){.wrap{padding:18px 14px 40px}h1{font-size:1.45rem}h2.sec{display:block}h2.sec .ten,h2.sec .gm{display:inline-block;margin-left:10px}}
+@media (max-width:640px){.wrap{padding:18px 14px 40px}h1{font-size:1.45rem}h2.sec{display:block}h2.sec .ten,h2.sec .gm{display:inline-block;margin-left:10px}h2.sec .t+.gm{margin-right:10px}
+html{scroll-padding-top:124px}.toolbar{gap:8px}.seg button{padding:3px 9px}select.sel{min-width:0}}
+@media (max-width:359px){html{scroll-padding-top:164px}}
+/* Fingers: bigger targets, and 16px fields because iPhones zoom the page in on anything smaller. */
+@media (pointer:coarse){.search,select.sel{font-size:16px}select.sel{padding-top:2px;padding-bottom:2px}.seg button,.tog{min-height:36px}.meta a.m{padding-top:4px;padding-bottom:4px}.foot a,.report a{display:inline-block;padding:4px 0}.tog input{width:20px;height:20px}}
 @media print{.toolbar,.topics,.progress,.letters{display:none!important}}
 
 .report{margin:12px 0 0;text-align:center;font-size:.8rem;color:var(--muted)}
@@ -109,6 +113,7 @@ body[data-view="order"] .v-topic,body[data-view="topic"] .v-order{display:none}
 .sum{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 .sum a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #text{scroll-margin-top:80px}
+@media (max-width:640px){#text{scroll-margin-top:0}}
 .res{list-style:none;margin:0;padding:0}
 .res>li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
 .res .rh{display:flex;gap:10px;align-items:baseline;font-weight:700;color:var(--accent);line-height:1.65}
@@ -122,6 +127,7 @@ body[data-view="order"] .v-topic,body[data-view="topic"] .v-order{display:none}
 mark{background:var(--chip);color:var(--chipink);font-weight:700;border-radius:3px}
 .more-b{font:inherit;font-size:.8rem;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:1px 14px;margin-top:8px;cursor:pointer}
 .more-b:hover{border-color:var(--accent)}
+@media (pointer:coarse){.topics{gap:8px}.topics button,.more-b,.progress button{min-height:36px}.card{padding-left:54px}.card .rd{left:6px;top:6px;width:40px;height:40px;font-size:1.1rem}}
 @media print{.card .rd{display:none}.card{break-inside:avoid}}
 </style>
 </head>

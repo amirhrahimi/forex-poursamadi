@@ -54,6 +54,8 @@ handouts/
 - The bottom of every page credits the developer, with links to LinkedIn and this repository.
 - All of these are hidden when you print.
 
+**Phones and tablets**: every page fits screens down to 320 px wide. On a phone, glossary entries are shown as blocks instead of a wide table, and other wide tables scroll sideways, with a shadow on the side that has more.
+
 **Keyboard**: <kbd>/</kbd> jumps to the search box; <kbd>Esc</kbd> clears it.
 
 > Reading progress is saved in your browser (`localStorage`). It is separate for each browser and device, and clearing the browser's site data resets it. The *Reset* button on the home page clears it too.
